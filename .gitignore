@@ -1,0 +1,14 @@
+# Local Netlify folder
+.netlify
+
+# Installed dependencies
+node_modules/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Netlify local configuration
+.netlify/
+

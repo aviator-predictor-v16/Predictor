@@ -1,0 +1,843 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101014">
+<link rel="manifest" href="/manifest.webmanifest">
+<title>Aviator Predictor V16 Pro</title>
+
+<style>
+:root {
+  --bg: #050807;
+  --panel: rgba(15, 20, 18, .88);
+  --text: #fff;
+  --muted: #aaa;
+  --red: #ff172e;
+  --gold: #d9a52e;
+  --green: #20d879;
+  --border: rgba(217,165,46,.35);
+  --green-glow: rgba(0,220,100,.15);
+}
+
+[data-theme="light"] {
+  --bg: #e9ecea;
+  --panel: rgba(255,255,255,.94);
+  --text: #171717;
+  --muted: #666;
+  --red: #d90020;
+  --gold: #a87916;
+  --green: #078e4b;
+  --border: rgba(168,121,22,.35);
+  --green-glow: rgba(0,150,65,.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 15% 20%, rgba(255,0,30,.10), transparent 40%),
+    radial-gradient(ellipse at 85% 80%, var(--green-glow), transparent 45%),
+    linear-gradient(135deg,#030504,#07150e 45%,#020806 100%);
+  transition: background .4s, color .4s;
+}
+
+button, input {
+  font: inherit;
+}
+
+.top-bar {
+  position: relative;
+  margin: 15px 15px 0;
+  padding: 14px 65px;
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: white;
+  border-radius: 9px;
+  background: linear-gradient(110deg,#850014,#ff102b,#9b0018);
+  border: 1px solid rgba(255,190,90,.7);
+  box-shadow: 0 0 20px rgba(255,0,30,.25),
+              inset 0 1px rgba(255,255,255,.3);
+}
+
+.top-controls {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 6px;
+}
+
+.top-controls button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 8px;
+  background: rgba(0,0,0,.3);
+  color: white;
+  cursor: pointer;
+}
+
+.main {
+  width: min(100%, 600px);
+  margin: auto;
+  padding: 55px 20px 30px;
+  text-align: center;
+}
+
+.logo-animation {
+  animation: appear 1s ease both;
+}
+
+.plane {
+  display: inline-block;
+  font-size: 52px;
+  color: var(--red);
+  text-shadow: 0 0 15px var(--red), 0 0 35px rgba(255,0,30,.5);
+  animation: floating 3s ease-in-out infinite;
+}
+
+.logo-text {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: clamp(34px,7vw,48px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2px;
+  color: var(--red);
+  text-shadow: 0 0 20px rgba(255,0,30,.4);
+}
+
+.logo-tag {
+  display: block;
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo-line {
+  width: 110px;
+  height: 2px;
+  margin: 15px auto;
+  background: linear-gradient(90deg,transparent,var(--red),var(--gold),var(--red),transparent);
+  box-shadow: 0 0 12px rgba(255,0,30,.5);
+}
+
+.intro {
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.predict-wrap {
+  margin: 55px auto 20px;
+  width: 215px;
+  height: 215px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle,#173c29 0%,#07180f 65%,#020604 100%);
+  box-shadow: 0 0 0 8px rgba(32,216,121,.06),
+              0 0 35px rgba(32,216,121,.18),
+              inset 0 0 25px rgba(0,0,0,.8);
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.predict-button {
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  border: 3px solid #8affb9;
+  color: white;
+  font-size: 23px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 25%,#75ffac,#12b85e 45%,#056c35 100%);
+  box-shadow: 0 9px 0 #034c27,
+              0 15px 25px rgba(0,0,0,.65),
+              0 0 30px rgba(32,216,121,.45),
+              inset 0 4px 10px rgba(255,255,255,.45);
+  text-shadow: 0 2px 5px rgba(0,0,0,.45);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.predict-button.generated {
+  color: #35f28b;
+  background: radial-gradient(circle at 35% 25%, #101713, #050806 72%);
+  border-color: #20d879;
+  box-shadow: 0 0 0 5px rgba(32,216,121,.08),
+              0 0 28px rgba(32,216,121,.28),
+              inset 0 0 18px rgba(32,216,121,.08);
+  text-shadow: 0 0 12px rgba(32,216,121,.35);
+}
+
+.predict-button:disabled {
+  cursor: wait;
+  opacity: .82;
+}
+
+.predict-status {
+  min-height: 18px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: .6px;
+}
+
+.simulation-link {
+  display: none;
+  width: fit-content;
+  margin: 12px auto 0;
+  padding: 10px 15px;
+  border: 1px solid rgba(32,216,121,.4);
+  border-radius: 8px;
+  color: var(--green);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.simulation-link.show {
+  display: block;
+}
+
+.predict-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 0 #034c27,
+              0 20px 30px rgba(0,0,0,.6),
+              0 0 40px rgba(32,216,121,.6);
+}
+
+.predict-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 3px 0 #034c27;
+}
+
+.footer-note {
+  margin-top: 35px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* Initial loader */
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050807;
+  transition: opacity .5s, visibility .5s;
+}
+
+.loader.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-content h2 {
+  color: var(--red);
+  font-style: italic;
+  font-size: 27px;
+}
+
+.loader-content p {
+  color: var(--gold);
+  margin-top: 7px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  margin: 20px auto;
+  border: 3px solid rgba(255,255,255,.12);
+  border-top-color: var(--red);
+  border-right-color: var(--gold);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+/* OTP modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(12px);
+}
+
+.modal-overlay.show {
+  display: flex;
+  animation: fadeIn .3s ease;
+}
+
+.activation-modal {
+  position: relative;
+  overflow: hidden;
+  width: min(100%,410px);
+  padding: 35px 27px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--panel);
+  box-shadow: 0 20px 70px rgba(0,0,0,.65),
+              0 0 35px rgba(255,0,30,.10);
+  animation: modalUp .4s ease;
+}
+
+.modal-glow {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  width: 220px;
+  height: 180px;
+  transform: translateX(-50%);
+  background: rgba(255,0,30,.15);
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+.modal-logo {
+  position: relative;
+  color: var(--red);
+  font-size: 35px;
+  font-weight: 1000;
+  font-style: italic;
+  text-shadow: 0 0 20px rgba(255,0,30,.5);
+}
+
+.modal-tag {
+  position: relative;
+  margin-top: 3px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.activation-modal h2 {
+  position: relative;
+  margin-top: 27px;
+  font-size: 21px;
+}
+
+.modal-description {
+  position: relative;
+  margin: 9px 0 23px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.code-label {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.code-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 15px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(0,0,0,.35);
+}
+
+.code-prefix {
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#otpInput {
+  width: 95px;
+  padding: 5px;
+  border: none;
+  outline: none;
+  color: var(--green);
+  background: transparent;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-align: center;
+}
+
+#otpInput::placeholder {
+  color: rgba(255,255,255,.3);
+  letter-spacing: 2px;
+}
+
+#submitBtn {
+  width: 100%;
+  margin-top: 20px;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(110deg,#9b0018,#ff172e,#9b0018);
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(255,0,30,.2);
+}
+
+#submitBtn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.message {
+  min-height: 20px;
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.message.error {
+  color: #ff5263;
+}
+
+.message.success {
+  color: var(--green);
+}
+
+.contact-admin {
+  display: block;
+  margin-top: 20px;
+  padding: 12px;
+  border: 1px solid rgba(32,216,121,.3);
+  border-radius: 10px;
+  color: var(--green);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.contact-admin:hover {
+  background: rgba(32,216,121,.08);
+}
+
+.modal-footer {
+  margin-top: 17px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Flight animation */
+
+.flight-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 80%,rgba(255,0,30,.17),transparent 55%),
+    linear-gradient(180deg,#020504,#101a16 60%,#020504);
+}
+
+.flight-screen.show {
+  display: flex;
+}
+
+.flight-title {
+  z-index: 2;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  animation: fadeIn 1s ease;
+}
+
+.flight-plane {
+  z-index: 2;
+  margin-top: 30px;
+  color: #ff263c;
+  font-size: 100px;
+  text-shadow: 0 0 25px rgba(255,0,30,.8),
+               0 0 60px rgba(255,0,30,.4);
+  transform: rotate(-15deg);
+  animation: takeoff 3.5s ease-in forwards;
+}
+
+.flight-trail {
+  position: absolute;
+  left: 50%;
+  bottom: 20%;
+  width: 5px;
+  height: 0;
+  transform: translateX(-50%) rotate(15deg);
+  background: linear-gradient(transparent,#ff172e,transparent);
+  filter: blur(8px);
+  animation: trail 3.5s ease-in forwards;
+}
+
+.flight-message {
+  z-index: 2;
+  margin-top: 35px;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: .8;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floating {
+  0%,100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-10px) rotate(-3deg); }
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalUp {
+  from { opacity: 0; transform: translateY(25px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes takeoff {
+  0% { transform: translate(0,0) rotate(-15deg) scale(1); opacity: 1; }
+  70% { transform: translate(90px,-180px) rotate(-15deg) scale(.8); opacity: 1; }
+  100% { transform: translate(180px,-450px) rotate(-15deg) scale(.35); opacity: 0; }
+}
+
+@keyframes trail {
+  0% { height: 0; opacity: 0; }
+  30% { height: 180px; opacity: .8; }
+  100% { height: 450px; opacity: 0; }
+}
+
+@media(max-width:480px) {
+  .top-bar {
+    margin: 10px 10px 0;
+    padding: 13px 65px 13px 12px;
+  }
+
+  .main {
+    padding-top: 42px;
+  }
+
+  .predict-wrap {
+    margin-top: 45px;
+  }
+
+  .activation-modal {
+    padding: 30px 20px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  Get Odd
+  <div class="top-controls">
+    <button id="soundToggle" aria-label="Toggle sound">â™ª</button>
+    <button id="themeToggle" aria-label="Toggle theme">â˜€</button>
+  </div>
+</div>
+
+<main class="main">
+  <div class="logo-animation">
+    <div class="plane">âœˆ</div>
+    <br>
+    <span class="logo-text">Aviator</span>
+    <span class="logo-tag">PREDICTOR V16 PRO</span>
+    <div class="logo-line"></div>
+  </div>
+
+  <p class="intro">YOUR NEXT FLIGHT STARTS HERE</p>
+	
+  <div class="predict-wrap">
+    <button class="predict-button" id="predictButton">
+      PREDICT
+    </button>
+  </div>
+
+  <p class="predict-status" id="predictStatus" role="status" aria-live="polite">
+    <!--DEMO MODE â€” VALUES ARE RANDOM SHOWCASE OUTPUTS-->
+  </p>
+  <a class="simulation-link" id="simulationLink" href="bet.html"><!--OPEN FLIGHT SIMULATION--></a>
+
+  <p class="footer-note">AVIATOR PREDICTOR V16 PRO</p>
+</main>
+
+<!-- Initial page loader -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <h2>Aviator</h2>
+    <p>PREDICTOR V16 PRO</p>
+    <div class="spinner"></div>
+  </div>
+</div>
+
+
+
+<script>
+/* =====================================
+   THEME SETTINGS
+===================================== */
+
+const themeToggle = document.getElementById("themeToggle");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  themeToggle.textContent = theme === "dark" ? "â˜€" : "â˜¾";
+
+  try {
+    localStorage.setItem("aviator-theme", theme);
+  } catch (error) {}
+}
+
+let savedTheme = "dark";
+
+try {
+  savedTheme = localStorage.getItem("aviator-theme") || "dark";
+} catch (error) {}
+
+setTheme(savedTheme);
+
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  setTheme(current === "dark" ? "light" : "dark");
+  playSound(550);
+});
+
+
+/* =====================================
+   SOUND SETTINGS
+===================================== */
+
+let soundEnabled = false;
+let audioContext;
+
+const soundToggle = document.getElementById("soundToggle");
+
+try {
+  soundEnabled = localStorage.getItem("aviator-sound") === "true";
+} catch (error) {}
+
+soundToggle.textContent = soundEnabled ? "â™«" : "â™ª";
+
+function playSound(frequency) {
+  if (!soundEnabled) return;
+
+  try {
+    const AudioClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioClass) return;
+
+    audioContext ||= new AudioClass();
+
+    if (audioContext.state === "suspended") {
+      audioContext.resume();
+    }
+
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.frequency.value = frequency;
+    oscillator.type = "sine";
+
+    gain.gain.setValueAtTime(.04, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      .001,
+      audioContext.currentTime + .18
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime + .18);
+  } catch (error) {
+    console.warn("Audio unavailable.");
+  }
+}
+
+soundToggle.addEventListener("click", () => {
+  soundEnabled = !soundEnabled;
+  soundToggle.textContent = soundEnabled ? "â™«" : "â™ª";
+
+  try {
+    localStorage.setItem("aviator-sound", String(soundEnabled));
+  } catch (error) {}
+
+  playSound(550);
+});
+
+
+/* =====================================
+   DEMO ROUND GENERATION
+   Uses the shared Netlify Function so
+   bet.html can read the same round.
+===================================== */
+
+const ODDS_API = "/.netlify/functions/odds";
+const predictButton = document.getElementById("predictButton");
+const predictStatus = document.getElementById("predictStatus");
+const simulationLink = document.getElementById("simulationLink");
+let isGenerating = false;
+
+function showInitialPredict(message) {
+  predictButton.textContent = "PREDICT";
+  predictButton.classList.remove("generated");
+  predictButton.disabled = false;
+  simulationLink.classList.remove("show");
+  predictStatus.textContent = message || "";
+}
+
+function showGeneratedRound(round) {
+  predictButton.textContent = `${Number(round.multiplier).toFixed(2)}X`;
+  predictButton.classList.add("generated");
+  predictButton.disabled = false;
+  simulationLink.classList.add("show");
+  predictStatus.textContent = "PREDICTION GENERATED â€” GO AND STAKE NOW";
+}
+
+function showActiveRound(round) {
+  predictButton.textContent = `${Number(round.multiplier).toFixed(2)}X`;
+  predictButton.classList.add("generated");
+  predictButton.disabled = true;
+  simulationLink.classList.add("show");
+  predictStatus.textContent = "A ROUND IS ALREADY IN PROGRESS";
+}
+
+async function syncRound() {
+  if (isGenerating) return;
+
+  try {
+    const response = await fetch(ODDS_API, { cache: "no-store" });
+    if (!response.ok) throw new Error("Could not read the current round.");
+
+    const round = await response.json();
+
+    if (round.status === "ready" && round.multiplier !== null) {
+      showGeneratedRound(round);
+    } else if (round.status === "flying" && round.multiplier !== null) {
+      showActiveRound(round);
+    } else {
+      showInitialPredict("");
+    }
+  } catch (error) {
+    predictStatus.textContent = "CONNECT TO THE INTERNET TO GENERATE PREDICTION";
+  }
+}
+
+predictButton.addEventListener("click", async () => {
+  if (isGenerating) return;
+
+  isGenerating = true;
+  predictButton.disabled = true;
+  predictButton.classList.remove("generated");
+  predictButton.textContent = "WAIT...";
+  predictStatus.textContent = "GENERATING PREDICTION...";
+  simulationLink.classList.remove("show");
+  playSound(720);
+
+  try {
+    const response = await fetch(ODDS_API, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "generate" })
+    });
+
+    const round = await response.json();
+
+    if (!response.ok) {
+      throw new Error(round.error || "Unable to generate prediction.");
+    }
+
+    showGeneratedRound(round);
+    playSound(880);
+  } catch (error) {
+    predictButton.disabled = false;
+    predictButton.textContent = "PREDICT";
+    predictStatus.textContent = error.message || "GENERATION FAILED â€” PLEASE TRY AGAIN";
+  } finally {
+    isGenerating = false;
+  }
+});
+
+// Hide the initial loader after the page has finished loading.
+window.addEventListener("load", () => {
+  window.setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+  }, 500);
+});
+
+// Keep this page in sync when the separate simulation page ends a round.
+syncRound();
+window.setInterval(syncRound, 3000);
+
+</script>
+
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error)); }</script>
+</body>
+</html>
+

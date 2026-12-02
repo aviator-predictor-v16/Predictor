@@ -1,0 +1,20 @@
+﻿{
+  "id": "/predict.html",
+  "name": "Aviator Predictor V16 Pro",
+  "short_name": "Aviator V16",
+  "description": "Aviator prediction interface and virtual flight simulation.",
+  "start_url": "/predict.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050807",
+  "theme_color": "#101014",
+  "icons": [
+    {
+      "src": "/icons/aviator.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

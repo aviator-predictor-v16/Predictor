@@ -1,0 +1,23 @@
+{
+  "name": "proof-page",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12"
+  },
+  "devDependencies": {
+    "netlify-cli": "^27.22.0"
+  },
+  "allowScripts": {
+    "netlify-cli@27.22.0": true,
+    "esbuild@0.28.1": true
+  }
+}
