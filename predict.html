@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101014">
 <link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 <title>Aviator Predictor V16 Pro</title>
 
 <style>
@@ -41,7 +42,8 @@
 
 body {
   min-height: 100vh;
-  overflow: hidden;
+  overflow-x: hidden;
+	overflow-y: auto;
   font-family: "Segoe UI", Arial, sans-serif;
   color: var(--text);
   background:
@@ -581,6 +583,10 @@ button, input {
   .activation-modal {
     padding: 30px 20px;
   }
+  
+  .footer {
+  margin-top: 25px;
+}
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -590,6 +596,83 @@ button, input {
     transition-duration: .01ms !important;
   }
 }
+
+/* Predict Next button */
+
+.predict-next {
+  display: none;
+  width: 190px;
+  margin: 22px auto 0;
+  padding: 14px 20px;
+  border: 1px solid #8affb9;
+  border-radius: 10px;
+  color: #fff;
+  background: linear-gradient(110deg, #08783b, #12b85e, #056c35);
+  box-shadow: 0 5px 18px rgba(32,216,121,.2);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.predict-next.show {
+  display: block;
+  animation: appear .35s ease both;
+}
+
+.predict-next:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(32,216,121,.35);
+}
+
+.predict-next:active {
+  transform: translateY(2px);
+}
+
+/* Telegram footer */
+
+.footer {
+  width: min(100% - 40px, 420px);
+  margin: 35px auto 25px;
+  padding: 17px;
+  text-align: center;
+  border: 1px solid rgba(217,165,46,.3);
+  border-radius: 12px;
+  /*background: var(--panel);*/
+  box-shadow: 0 5px 20px rgba(0,0,0,.2);
+}
+
+.footer p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 20px;
+  border: 1px solid rgba(32,216,121,.45);
+  border-radius: 8px;
+  color: #fff;
+  background: linear-gradient(110deg,#08783b,#12b85e);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .8px;
+  box-shadow: 0 4px 14px rgba(32,216,121,.18);
+  transition: .2s;
+}
+
+.footer a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(32,216,121,.3);
+}
 </style>
 </head>
 
@@ -598,14 +681,14 @@ button, input {
 <div class="top-bar">
   Get Odd
   <div class="top-controls">
-    <button id="soundToggle" aria-label="Toggle sound">â™ª</button>
-    <button id="themeToggle" aria-label="Toggle theme">â˜€</button>
+    <button id="soundToggle" aria-label="Toggle sound"><i class="fas fa-volume-up" aria-hidden="true"></i></button>
+    <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun" aria-hidden="true"></i></button>
   </div>
 </div>
 
 <main class="main">
   <div class="logo-animation">
-    <div class="plane">âœˆ</div>
+    <div class="plane"><i class="fa-solid fa-plane" aria-hidden="true"></i></div>
     <br>
     <span class="logo-text">Aviator</span>
     <span class="logo-tag">PREDICTOR V16 PRO</span>
@@ -614,20 +697,32 @@ button, input {
 
   <p class="intro">YOUR NEXT FLIGHT STARTS HERE</p>
 	
-  <div class="predict-wrap">
-    <button class="predict-button" id="predictButton">
-      PREDICT
-    </button>
-  </div>
+ <div class="predict-wrap">
+  <button class="predict-button" id="predictButton">
+    PREDICT
+  </button>
+</div>
+
+<button class="predict-next" id="predictNext" type="button">
+  <i class="fas fa-forward" aria-hidden="true"></i>
+  PREDICT NEXT
+</button>
 
   <p class="predict-status" id="predictStatus" role="status" aria-live="polite">
-    <!--DEMO MODE â€” VALUES ARE RANDOM SHOWCASE OUTPUTS-->
   </p>
   <a class="simulation-link" id="simulationLink" href="bet.html"><!--OPEN FLIGHT SIMULATION--></a>
 
-  <p class="footer-note">AVIATOR PREDICTOR V16 PRO</p>
+          
 </main>
-
+		<footer class="footer">
+		  <p>JOIN OUR TELEGRAM COMMUNITY</p>
+		  <a href="https://t.me/gabriell_anthonie"
+			 target="_blank"
+			 rel="noopener noreferrer">
+			<i class="fab fa-telegram-plane" aria-hidden="true"></i>
+			@gabriell_anthonie
+		  </a>
+		</footer>
 <!-- Initial page loader -->
 <div class="loader" id="loader">
   <div class="loader-content">
@@ -640,15 +735,21 @@ button, input {
 
 
 <script>
+
 /* =====================================
    THEME SETTINGS
 ===================================== */
 
 const themeToggle = document.getElementById("themeToggle");
+const themeIcon = themeToggle.querySelector("i");
 
 function setTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  themeToggle.textContent = theme === "dark" ? "â˜€" : "â˜¾";
+
+  // Keep the Font Awesome icon instead of replacing it with text.
+  themeIcon.className = theme === "dark"
+    ? "fas fa-sun"
+    : "fas fa-moon";
 
   try {
     localStorage.setItem("aviator-theme", theme);
@@ -661,13 +762,11 @@ try {
   savedTheme = localStorage.getItem("aviator-theme") || "dark";
 } catch (error) {}
 
-setTheme(savedTheme);
+if (!["dark", "light"].includes(savedTheme)) {
+  savedTheme = "dark";
+}
 
-themeToggle.addEventListener("click", () => {
-  const current = document.documentElement.dataset.theme;
-  setTheme(current === "dark" ? "light" : "dark");
-  playSound(550);
-});
+setTheme(savedTheme);
 
 
 /* =====================================
@@ -678,12 +777,19 @@ let soundEnabled = false;
 let audioContext;
 
 const soundToggle = document.getElementById("soundToggle");
+const soundIcon = soundToggle.querySelector("i");
+
+function updateSoundIcon() {
+  soundIcon.className = soundEnabled
+    ? "fas fa-volume-up"
+    : "fas fa-volume-mute";
+}
 
 try {
   soundEnabled = localStorage.getItem("aviator-sound") === "true";
 } catch (error) {}
 
-soundToggle.textContent = soundEnabled ? "â™«" : "â™ª";
+updateSoundIcon();
 
 function playSound(frequency) {
   if (!soundEnabled) return;
@@ -720,9 +826,15 @@ function playSound(frequency) {
   }
 }
 
+themeToggle.addEventListener("click", () => {
+  const current = document.documentElement.dataset.theme;
+  setTheme(current === "dark" ? "light" : "dark");
+  playSound(550);
+});
+
 soundToggle.addEventListener("click", () => {
   soundEnabled = !soundEnabled;
-  soundToggle.textContent = soundEnabled ? "â™«" : "â™ª";
+  updateSoundIcon();
 
   try {
     localStorage.setItem("aviator-sound", String(soundEnabled));
@@ -733,107 +845,243 @@ soundToggle.addEventListener("click", () => {
 
 
 /* =====================================
-   DEMO ROUND GENERATION
-   Uses the shared Netlify Function so
-   bet.html can read the same round.
+   PREDICTION SYSTEM
+   Uses the shared Netlify Function.
 ===================================== */
 
 const ODDS_API = "/.netlify/functions/odds";
+
 const predictButton = document.getElementById("predictButton");
+const predictNext = document.getElementById("predictNext");
 const predictStatus = document.getElementById("predictStatus");
 const simulationLink = document.getElementById("simulationLink");
+
 let isGenerating = false;
 
-function showInitialPredict(message) {
+// Once a prediction is displayed, polling cannot replace it.
+let predictionLocked = false;
+let lastGeneratedRound = null;
+
+
+function showInitialPredict(message = "") {
+  predictionLocked = false;
+  lastGeneratedRound = null;
+
   predictButton.textContent = "PREDICT";
   predictButton.classList.remove("generated");
   predictButton.disabled = false;
+
+  predictNext.classList.remove("show");
   simulationLink.classList.remove("show");
-  predictStatus.textContent = message || "";
+
+  predictStatus.textContent = message;
 }
 
-function showGeneratedRound(round) {
-  predictButton.textContent = `${Number(round.multiplier).toFixed(2)}X`;
+
+function showGeneratedRound(round, lockPrediction = false) {
+  const multiplier = Number(round.multiplier);
+
+  if (!Number.isFinite(multiplier)) {
+    throw new Error("The server returned an invalid prediction.");
+  }
+
+  lastGeneratedRound = round;
+  predictionLocked = lockPrediction;
+
+  predictButton.textContent = `${multiplier.toFixed(2)}X`;
   predictButton.classList.add("generated");
   predictButton.disabled = false;
+
+  // Show Predict Next only after a prediction is generated
+  // by the user's Predict button.
+  predictNext.classList.toggle("show", lockPrediction);
+
+  simulationLink.textContent = "OPEN FLIGHT SIMULATION";
   simulationLink.classList.add("show");
-  predictStatus.textContent = "PREDICTION GENERATED â€” GO AND STAKE NOW";
+
+  predictStatus.textContent = "PREDICTION GENERATED - GO AND STAKE NOW";
 }
 
+
 function showActiveRound(round) {
-  predictButton.textContent = `${Number(round.multiplier).toFixed(2)}X`;
+  const multiplier = Number(round.multiplier);
+
+  if (!Number.isFinite(multiplier)) {
+    showInitialPredict("");
+    return;
+  }
+
+  predictionLocked = false;
+  lastGeneratedRound = round;
+
+  predictButton.textContent = `${multiplier.toFixed(2)}X`;
   predictButton.classList.add("generated");
   predictButton.disabled = true;
+
+  predictNext.classList.remove("show");
+
+  simulationLink.textContent = "OPEN FLIGHT SIMULATION";
   simulationLink.classList.add("show");
+
   predictStatus.textContent = "A ROUND IS ALREADY IN PROGRESS";
 }
 
+
+/* =====================================
+   SYNC WITH THE SHARED ROUND
+===================================== */
+
 async function syncRound() {
-  if (isGenerating) return;
+  // Do not poll while generating or while the user
+  // is viewing a prediction they have not advanced.
+  if (isGenerating || predictionLocked) return;
 
   try {
-    const response = await fetch(ODDS_API, { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not read the current round.");
+    const response = await fetch(ODDS_API, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Could not read the current round.");
+    }
 
     const round = await response.json();
 
+    // Check again because the user may have generated
+    // a prediction while this request was in progress.
+    if (isGenerating || predictionLocked) return;
+
     if (round.status === "ready" && round.multiplier !== null) {
-      showGeneratedRound(round);
+      showGeneratedRound(round, false);
+
     } else if (round.status === "flying" && round.multiplier !== null) {
       showActiveRound(round);
+
     } else {
       showInitialPredict("");
     }
+
   } catch (error) {
-    predictStatus.textContent = "CONNECT TO THE INTERNET TO GENERATE PREDICTION";
+    if (!predictionLocked && !isGenerating) {
+      predictStatus.textContent =
+        "CONNECT TO THE INTERNET TO GENERATE PREDICTION";
+    }
   }
 }
 
-predictButton.addEventListener("click", async () => {
+
+/* =====================================
+   GENERATE A PREDICTION
+===================================== */
+
+async function generatePrediction(isNext = false) {
   if (isGenerating) return;
 
+  // The main Predict button cannot generate another
+  // prediction while the current one is locked.
+  if (predictionLocked && !isNext) return;
+
+  const previousRound = lastGeneratedRound;
+
   isGenerating = true;
+
+  if (isNext) {
+    predictionLocked = false;
+    predictNext.classList.remove("show");
+  }
+
   predictButton.disabled = true;
   predictButton.classList.remove("generated");
   predictButton.textContent = "WAIT...";
+
   predictStatus.textContent = "GENERATING PREDICTION...";
   simulationLink.classList.remove("show");
+
   playSound(720);
 
   try {
     const response = await fetch(ODDS_API, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "generate" })
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        action: "generate"
+      })
     });
 
     const round = await response.json();
 
     if (!response.ok) {
-      throw new Error(round.error || "Unable to generate prediction.");
+      throw new Error(
+        round.error || "Unable to generate prediction."
+      );
     }
 
-    showGeneratedRound(round);
+    // Lock the new result until Predict Next is clicked.
+    showGeneratedRound(round, true);
+
     playSound(880);
+
   } catch (error) {
-    predictButton.disabled = false;
-    predictButton.textContent = "PREDICT";
-    predictStatus.textContent = error.message || "GENERATION FAILED â€” PLEASE TRY AGAIN";
+    // If Predict Next fails, restore the previous result
+    // so it is not lost.
+    if (isNext && previousRound) {
+      showGeneratedRound(previousRound, true);
+
+    } else {
+      predictionLocked = false;
+      predictButton.disabled = false;
+      predictButton.textContent = "PREDICT";
+      predictButton.classList.remove("generated");
+
+      predictNext.classList.remove("show");
+      simulationLink.classList.remove("show");
+
+      predictStatus.textContent =
+        error.message || "GENERATION FAILED - PLEASE TRY AGAIN";
+    }
+
   } finally {
     isGenerating = false;
   }
+}
+
+
+/* =====================================
+   BUTTON EVENTS
+===================================== */
+
+predictButton.addEventListener("click", () => {
+  generatePrediction(false);
 });
 
-// Hide the initial loader after the page has finished loading.
+predictNext.addEventListener("click", () => {
+  generatePrediction(true);
+});
+
+
+/* =====================================
+   INITIAL LOADER
+===================================== */
+
 window.addEventListener("load", () => {
   window.setTimeout(() => {
     document.getElementById("loader").classList.add("hide");
   }, 500);
 });
 
-// Keep this page in sync when the separate simulation page ends a round.
+
+/* =====================================
+   ROUND SYNCHRONIZATION
+===================================== */
+
+// Initial synchronization.
 syncRound();
+
+// Keep synchronization, but never overwrite a locked prediction.
 window.setInterval(syncRound, 3000);
+
 
 </script>
 

@@ -5,64 +5,201 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#101014">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer">
 <title>Aviator | V16 Pro</title>
 
 <style>
-:root {
-    --bg: #101014;
-    --panel: #1b1b22;
-    --panel2: #24242c;
-    --red: #ed1c35;
-    --green: #00c875;
-    --text: #ffffff;
-    --muted: #92929d;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    min-height: 100vh;
-}
-button, input, select { font: inherit; }
-button { cursor: pointer; }
-.topbar {
-    min-height: 65px;
-    padding: 12px 4%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    background: #19191f;
-    border-bottom: 1px solid #303039;
-}
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 21px;
-    font-weight: 900;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-.brand-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--red);
-    display: grid;
-    place-items: center;
-    font-size: 29px;
-}
-.brand span { color: var(--red); }
-.player-info {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 12px;
-    color: var(--muted);
-}
-.player-name { color: white; font-weight: bold; }
+	:root {
+		--bg: #101014;
+		--panel: #1b1b22;
+		--panel2: #24242c;
+		--red: #ed1c35;
+		--green: #00c875;
+		--text: #ffffff;
+		--muted: #92929d;
+	}
+	* { box-sizing: border-box; margin: 0; padding: 0; }
+	body {
+		background: var(--bg);
+		color: var(--text);
+		font-family: Arial, Helvetica, sans-serif;
+		min-height: 100vh;
+	}
+	button, input, select { font: inherit; }
+	button { cursor: pointer; }
+	.topbar {
+		min-height: 65px;
+		padding: 12px 4%;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 15px;
+		background: #19191f;
+		border-bottom: 1px solid #303039;
+	}
+	.brand {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 21px;
+		font-weight: 900;
+		letter-spacing: 1px;
+		white-space: nowrap;
+	}
+	.brand-icon {
+		width: 34px;
+		height: 34px;
+		border-radius: 50%;
+		background: var(--red);
+		display: grid;
+		place-items: center;
+		font-size: 29px;
+	}
+	.brand span { color: var(--red); }
+	.player-info {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		font-size: 12px;
+		color: var(--muted);
+	}
+	.player-name { color: white; font-weight: bold; }
+	.top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px;
+            overflow-x: auto;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            scrollbar-width: thin;
+        }
+
+        .top span {
+            flex-shrink: 0;
+            padding: 8px 12px;
+            background: #222a38;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .color-red { color: #ff526b; }
+        .color-blue { color: #39a5ff; }
+        .color-navy-blue { color: #758cff; }
+        .color-purple { color: #c17aff; }
+        .color-pink { color: #ff83bb; }
+        .color-brown { color: #d7a078; }
+        .color-indigo { color: #9992ff; }
+        .color-black { color: #fff; }
+
+	/* NOTIFICATION */
+
+        .hidden {
+            display: none !important;
+        }
+
+        .pop-up-notification {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-width: 300px;
+            max-width: calc(100vw - 30px);
+            padding: 15px 17px;
+            background: rgba(17,25,32,.97);
+            border: 1px solid rgba(0,214,143,.35);
+            border-radius: 13px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 12px 40px rgba(0,0,0,.4);
+            animation: notification-in .3s ease;
+        }
+
+        .position-left,
+        .position-center {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .position-left .action {
+            color: var(--green);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .cash-out-odd {
+            color: white;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .button-style {
+            padding-left: 15px;
+            border-left: 1px solid var(--border);
+        }
+
+        .selected-currency {
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .cash-out-amount {
+            color: var(--green);
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .position-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            margin-left: auto;
+            flex-shrink: 0;
+            border-radius: 7px;
+            background: #29323e;
+            color: #c7d0df;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .position-right:hover {
+            background: var(--red);
+            color: white;
+        }
+
+        @keyframes notification-in {
+            from {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SCROLLBAR */
+
+        .top::-webkit-scrollbar {
+            height: 5px;
+        }
+
+        .top::-webkit-scrollbar-thumb {
+            background: #394456;
+            border-radius: 20px;
+        }
+
+
 .account-controls {
     display: flex;
     align-items: center;
@@ -318,6 +455,16 @@ button { cursor: pointer; }
     .quick-amounts { flex-wrap: wrap; }
     .quick-amounts button { min-width: 40%; }
     .plane { width: 85px; }
+	.top {
+                padding: 9px;
+                gap: 7px;
+            }
+
+            .top span {
+                padding: 7px 10px;
+                font-size: 11px;
+            }
+
 }
 @media(max-width:420px) {
     .topbar { flex-wrap: wrap; align-items: center; }
@@ -331,7 +478,7 @@ button { cursor: pointer; }
 }
 
 
-/* BETWAY-INSPIRED AVIATOR LAYOUT â€” CSS override only */
+/* BETWAY-INSPIRED AVIATOR LAYOUT — CSS override only */
 :root {
     --bg: #05070b;
     --panel: #26343a;
@@ -839,13 +986,563 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
     filter: drop-shadow(0 0 7px var(--plane-color));
 }
 
+.stage-grid {
+    display: block;
+    position: absolute;
+    inset: 0;
+    opacity: 0.16;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(90, 150, 255, .25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90, 150, 255, .25) 1px, transparent 1px);
+    background-size: 45px 45px;
+    z-index: 0;
+}
+
+.stake-row {
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+}
+
+.stake-adjust-btn {
+    width: 42px;
+    min-width: 42px;
+    border: 1px solid #40515a;
+    border-radius: 7px;
+    background: #303d44;
+    color: #fff;
+    font-size: 23px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.stake-adjust-btn:hover {
+    background: #00b95e;
+    border-color: #00d96f;
+}
+
+.stake-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
 </style>
+
+<style id="aviator-visual-refinements">
+/* Visual refinements merged into the original page structure. */
+:root { --visual-glow: rgba(24, 112, 255, .28); }
+body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); }
+.topbar { box-shadow: 0 8px 28px rgba(0,0,0,.22); }
+.brand-icon { display:grid; place-items:center; color:#fff; }
+.brand-icon .fa-plane { font-size:17px; transform:rotate(-12deg); }
+.partner-aviator .fa-plane { margin-right:5px; }
+.partner-spribe .fa-circle-dot { margin-right:4px; }
+.partner-check .fa-circle-check { color:#22d879; }
+.game-stage {
+  isolation:isolate;
+  box-shadow: inset 0 0 70px rgba(0,0,0,.24), 0 12px 34px rgba(0,0,0,.18);
+}
+.game-stage::before {
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  background: radial-gradient(ellipse at 62% 45%, var(--visual-glow), transparent 52%),
+              linear-gradient(135deg, rgba(255,255,255,.025), transparent 48%);
+}
+.flight-content, .plane { z-index:2; }
+.history-chip { 
+	transition: transform .15s ease, 
+	background .15s ease; 
+	}
+.history-chip:hover { 
+	transform: translateY(-1px); 
+	}
+.bet-panel { 
+	box-shadow: 0 10px 26px rgba(0,0,0,.16); 
+	}
+.action-button { 
+	transition: filter .15s ease, 
+	transform .15s ease; 
+	}
+.action-button:not(:disabled):hover { 
+	filter:brightness(1.08); 
+	transform:translateY(-1px); 
+	}
+.brand-icon i, .partner-aviator i, .partner-spribe i, .partner-check i { line-height:1; }
+@media (prefers-reduced-motion: reduce) {
+  .history-chip, .action-button { transition:none; }
+}
+
+ .players {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 8px 12px;
+        background: #171d22;
+        border-radius: 9px;
+      }
+      .player-avatars {
+        display: flex;
+        align-items: center;
+        padding-left: 5px;
+      }
+      .player-avatar {
+        display: block;
+        width: 27px;
+        height: 27px;
+        margin-left: -6px;
+        object-fit: cover;
+        border: 2px solid #171d22;
+        border-radius: 50%;
+        background: #303b46;
+      }
+	  /* FINAL LAYOUT CORRECTIONS */
+
+.main {
+    grid-template-columns: minmax(225px, 29%) minmax(0, 1fr);
+
+    grid-template-areas:
+        "heading heading"
+        "history ticker"
+        "history stage"
+        "history players"
+        "history status"
+        "history bets"
+        "notice notice";
+}
+
+.game-heading { grid-area: heading; }
+.history { grid-area: history; }
+.top { grid-area: ticker; min-width: 0; }
+.game-stage { grid-area: stage; }
+.players { grid-area: players; }
+.status-line { grid-area: status; }
+.betting-area { grid-area: bets; }
+.notice { grid-area: notice; }
+
+@media(max-width:760px) {
+    .main {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "heading"
+            "ticker"
+            "stage"
+            "players"
+            "status"
+            "bets"
+            "history"
+            "notice";
+    }
+}
+
+/* ODDS TICKER — FIT ABOVE THE FLIGHT PANEL */
+
+.top {
+    grid-area: ticker;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 6px;
+    padding: 9px;
+    overflow: hidden;
+    background: #111a20;
+    border: 1px solid #263640;
+    border-radius: 10px;
+}
+
+.top span {
+    min-width: 0;
+    text-align: center;
+    padding: 8px 3px;
+    border-radius: 6px;
+    background: #202b34;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+@media(max-width:760px) {
+    .top {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .top span {
+        padding: 7px 2px;
+        font-size: 10px;
+    }
+}
+
+@media(max-width:430px) {
+    .top {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+}
+
+/* GREEN NOTIFICATION */
+
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+
+    width: max-content;
+    min-width: 280px;
+    max-width: calc(100vw - 30px);
+
+    padding: 13px 14px;
+
+    background: #102c21;
+    border: 1px solid #00d96f;
+    border-left: 4px solid #00d96f;
+    border-radius: 10px;
+
+    color: #eafff3;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.4);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+
+    transition: .25s ease;
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#toastMessage {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-close {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px;
+
+    color: white;
+    font-size: 21px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.toast-close:hover {
+    background: #ed1c35;
+    border-color: #ed1c35;
+}
+
+@media(max-width:600px) {
+    .toast {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+}
+
+/* BET BUTTON */
+
+.action-button {
+    width: 100%;
+    background: #00c875;
+    color: #07150e;
+    border: 0;
+    border-radius: 9px;
+    padding: 15px 10px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* CASH OUT BUTTON */
+
+.action-button.cashout {
+    background: #ff9700;
+    color: #fff;
+}
+
+/* CANCEL BUTTON */
+
+.action-button.cancel {
+    background: #ed1c35;
+    color: #fff;
+}
+
+/* DISABLED BUTTON */
+
+.action-button:disabled {
+    background: #414b50;
+    color: #aab4b8;
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+/* AMOUNT DISPLAY UNDER BUTTON */
+
+.bet-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 11px;
+    padding: 9px 10px;
+    background: #101a20;
+    border: 1px solid #29383f;
+    border-radius: 7px;
+    color: #aab7bd;
+    font-size: 10px;
+}
+
+.bet-summary strong {
+    color: #00d96f;
+    font-size: 12px;
+    font-weight: 900;
+}
+/* BETTING AREA — ALWAYS TWO PANELS SIDE BY SIDE */
+
+.betting-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.bet-panel {
+    min-width: 0;
+    width: 100%;
+}
+
+@media (max-width: 430px) {
+    .betting-area {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .bet-panel {
+        padding: 9px;
+    }
+
+    .stake-adjust-btn {
+        width: 29px;
+        min-width: 29px;
+        font-size: 18px;
+    }
+
+    .stake-input {
+        padding: 9px 3px;
+        font-size: 12px;
+    }
+
+    .quick-amounts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .quick-amounts button {
+        min-width: 0;
+        padding: 7px 2px;
+        font-size: 9px;
+    }
+
+    .action-button {
+        padding: 11px 3px;
+        font-size: 11px;
+    }
+
+    .bet-summary {
+        padding: 7px 5px;
+        gap: 3px;
+        font-size: 9px;
+    }
+
+    .bet-summary strong {
+        font-size: 10px;
+    }
+}
+
+/* BETTING PANELS — RESPONSIVE LAYOUT */
+
+.betting-area {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.bet-panel {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Mobile: Panel 1 above Panel 2 */
+@media (max-width: 600px) {
+    .betting-area {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+}
+
+
+/* =========================================
+   FINAL MOBILE HEADER AND ODDS TICKER
+========================================= */
+
+/* 1. MOBILE PLAYER NAME ABOVE BALANCE BOX */
+
+@media (max-width: 650px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .brand {
+        width: 100%;
+    }
+
+    .player-info {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        justify-content: flex-start;
+        gap: 4px;
+    }
+
+    .player-info > div:first-child {
+        align-self: flex-end;
+        text-align: right;
+    }
+
+    .player-info > div:last-child {
+        align-self: flex-end;
+    }
+
+    .player-name {
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .account-controls {
+        margin-left: 0;
+    }
+}
+
+
+/* 2. ODDS TICKER — ONE LINE WITH CONTINUATION (...) */
+
+.top {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-auto-flow: row;
+    overflow: hidden;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.top::after {
+    display: none;
+    content: "...";
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 2px;
+    background: #202b34;
+    color: #ffffff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* Tablet and smaller screens:
+   5 odds + continuation indicator */
+
+@media (max-width: 760px) {
+    .top {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .top span:nth-child(n+6) {
+        display: none;
+    }
+
+    .top::after {
+        display: flex;
+    }
+}
+
+/* Mobile:
+   4 odds + continuation indicator */
+
+@media (max-width: 430px) {
+    .top {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .top span:nth-child(n+5) {
+        display: none;
+    }
+}
+
+/* Very narrow mobile screens:
+   3 odds + continuation indicator */
+
+@media (max-width: 350px) {
+    .top {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 6px;
+    }
+
+    .top span:nth-child(n+4) {
+        display: none;
+    }
+
+    .top span {
+        font-size: 9px;
+        padding: 6px 1px;
+    }
+}
+
+</style>
+
 </head>
 <body>
 
 <header class="topbar">
     <div class="brand">
-        <div class="brand-icon">âœˆ</div>
+        <div class="brand-icon"><i class="fa-solid fa-plane" aria-hidden="true"></i></div>
         <span class="platform-brand" id="platformBrand" style="font-size: 20px;">1win</span>
         <!--<span class="brand-game">AVIATOR</span>-->
         <select class="platform-theme-select" id="platformTheme" aria-label="Choose platform theme">
@@ -860,16 +1557,20 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
     <div class="player-info">
         <div>
             <div class="player-name">Gabrielle</div>
-            <div class="player-date" id="dateTime">Loading time...</div>
         </div>
         <div>
             <div class="account-controls">
                 <select class="currency-select" id="currencySelect" aria-label="Display currency">
-                    <option value="NGN">â‚¦ NGN</option>
+                    <option value="NGN">₦ NGN</option>
                     <option value="USD">$ USD</option>
-                    <option value="GBP">Â£ GBP</option>
-                    <option value="GHS">GHâ‚µ GHS</option>
+                    <option value="GBP">£ GBP</option>
+                    <option value="GHS">GH₵ GHS</option>
                     <option value="ZAR">R ZAR</option>
+                    <option value="UGX">UGX</option>
+                    <option value="BWP">BWP</option>
+                    <option value="CFA">CFA</option>
+                    <option value="ARS">ARS</option>
+                    <option value="INR">INR</option>
                 </select>
                 <input class="balance-input" id="balanceInput" type="number"
                        min="0" step="any" value="200000" aria-label="Editable virtual balance">
@@ -881,15 +1582,38 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
 
 <main class="main">
     <div class="game-heading">
-        <h2 style="font-weight: bolder; font-size: 22px; font-style: italic;">AVIATOR</h2>
-       <!-- <small>DEMO FLIGHT SIMULATION</small>-->
-    </div>
+		<h2 style="font-weight: bolder; font-size: 22px; font-style: italic;">
+			AVIATOR
+		</h2>
+	</div>
+
+	<div class="top" id="oddsTicker">
+		<span class="color-blue">1.31x</span>
+		<span class="color-blue">2.14x</span>
+		<span class="color-navy-blue">1.08x</span>
+		<span class="color-purple">3.72x</span>
+		<span class="color-pink">1.56x</span>
+		<span class="color-brown">5.21x</span>
+		<span class="color-indigo">1.17x</span>
+		<span class="color-red">2.63x</span>
+		<span class="color-navy-blue">8.12x</span>
+		<!--<span class="color-purple">1.44x</span>
+		<span class="color-pink">2.08x</span>
+		<span class="color-brown">1.09x</span>
+		<span class="color-indigo">4.35x</span>
+		<span class="color-red">1.72x</span>
+		<span class="color-blue">2.91x</span>
+		<span class="color-navy-blue">1.15x</span>
+		<span class="color-red">1.23x</span>-->
+	</div>
+		
 
     <div class="history" id="history">
         <span class="history-chip">ROUND HISTORY</span>
     </div>
 
     <section class="game-stage">
+		
         <div class="stage-grid"></div>
         <svg class="flight-path" id="flightPath"
 			 viewBox="0 0 1000 500"
@@ -903,10 +1627,10 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
             <div class="partner-lockup">
                 <span class="partner-ufc">UFC</span>
                 <span class="partner-divider"></span>
-                <span class="partner-aviator">âœˆ Aviator</span>
+                <span class="partner-aviator"><i class="fa-solid fa-plane" aria-hidden="true"></i> Aviator</span>
             </div>
             <div class="partner-caption">OFFICIAL PARTNERS</div>
-            <div class="partner-spribe">â—‰ SPRIBE <span class="partner-check">âœ“</span><small>Official Game</small></div>
+            <div class="partner-spribe"><i class="fa-solid fa-circle-dot" aria-hidden="true"></i> SPRIBE <span class="partner-check"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span><small>Official Game</small></div>
         </div>
 
         <div class="plane" id="plane">
@@ -925,44 +1649,97 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
         </div>
     </section>
 
-    <div class="status-line">
-        <div><span class="status-dot" id="statusDot"></span><span id="roundStatus"><!--Waiting for round--></span></div>
-        <div id="roundId"><!--V16 DEMO--></div>
+   <div class="status-line">
+    <div>
+        <span class="status-dot" id="statusDot"></span>
+        <span id="roundStatus"></span>
     </div>
+
+    <span id="roundId"></span>
+</div>
+
+<div class="players">
+    <div class="player-avatars" aria-label="Example player avatars">
+        <img class="player-avatar"
+             src="https://randomuser.me/api/portraits/men/32.jpg"
+             alt="Player avatar 1">
+
+        <img class="player-avatar"
+             src="https://randomuser.me/api/portraits/women/44.jpg"
+             alt="Player avatar 2">
+
+        <img class="player-avatar"
+             src="https://randomuser.me/api/portraits/men/75.jpg"
+             alt="Player avatar 3">
+    </div>
+
+    <span class="random-player-digits">444</span>
+</div>
 
     <section class="betting-area">
         <div class="bet-panel">
             <div class="panel-title">BET <span>AUTO</span></div>
-            <div class="stake-label" id="stakeLabel1"><!--BET AMOUNT (â‚¦)--></div>
+            <div class="stake-label" id="stakeLabel1"><!--BET AMOUNT (₦)--></div>
             <div class="stake-row">
-                <input class="stake-input" type="number" id="stake1" value="1000" min="1" step="any">
+				<button class="stake-adjust-btn" type="button"
+						onclick="adjustStake(1, -500)">−</button>
+
+				<input class="stake-input" type="number" id="stake1"
+					   value="1000" min="1" step="any">
+
+				<button class="stake-adjust-btn" type="button"
+						onclick="adjustStake(1, 500)">+</button>
+			</div>
+            <div class="quick-amounts amount-grid" id="quickAmounts1">
+                <button type="button" class="selection-amount" data-amount="50" onclick="setStake(1,50)">₦50</button>
+                <button type="button" class="selection-amount" data-amount="100" onclick="setStake(1,100)">₦100</button>
+                <button type="button" class="selection-amount" data-amount="500" onclick="setStake(1,500)">₦500</button>
+                <button type="button" class="selection-amount" data-amount="1000" onclick="setStake(1,1000)">₦1000</button>
+				
             </div>
-            <div class="quick-amounts" id="quickAmounts1">
-                <button type="button" onclick="setStake(1,500)">â‚¦500</button>
-                <button type="button" onclick="setStake(1,1000)">â‚¦1K</button>
-                <button type="button" onclick="setStake(1,5000)">â‚¦5K</button>
-                <button type="button" onclick="setStake(1,10000)">â‚¦10K</button>
-            </div>
-            <button class="action-button" id="action1" type="button" onclick="handlePanelAction(1)">BET</button>
-            <div class="bet-summary"><span>BET AMOUNT</span><strong id="betAmount1">â‚¦0.00</strong></div>
-            <div class="bet-summary"><span>POSSIBLE PAYOUT</span><strong id="payout1">â‚¦0.00</strong></div>
+            <button class="action-button"
+					id="action1"
+					type="button"
+					onclick="handlePanelAction(1)">
+				<span class="action-label" id="actionLabel1">BET</span>
+			</button>
+
+			<div class="bet-summary">
+				<span id="betMetricLabel1">STAKE</span>
+				<strong id="betMetricValue1">₦1,000.00</strong>
+			</div>
         </div>
 
         <div class="bet-panel">
             <div class="panel-title">BET<span>AUTO</span></div>
-            <div class="stake-label" id="stakeLabel2"><!--BET AMOUNT (â‚¦)--></div>
+            <div class="stake-label" id="stakeLabel2"><!--BET AMOUNT (₦)--></div>
             <div class="stake-row">
-                <input class="stake-input" type="number" id="stake2" value="2000" min="1" step="any">
+				<button class="stake-adjust-btn" type="button"
+						onclick="adjustStake(2, -500)">−</button>
+
+				<input class="stake-input" type="number" id="stake2"
+					   value="1000" min="1" step="any">
+
+				<button class="stake-adjust-btn" type="button"
+						onclick="adjustStake(2, 500)">+</button>
+			</div>
+            <div class="quick-amounts amount-grid" id="quickAmounts2">
+                <button type="button" class="selection-amount" data-amount="50" onclick="setStake(2,50)">₦50</button>
+                <button type="button" class="selection-amount" data-amount="100" onclick="setStake(2,100)">₦100</button>
+                <button type="button" class="selection-amount" data-amount="500" onclick="setStake(2,500)">₦500</button>
+                <button type="button" class="selection-amount" data-amount="1000" onclick="setStake(2,1000)">₦1000</button>
             </div>
-            <div class="quick-amounts" id="quickAmounts2">
-                <button type="button" onclick="setStake(2,500)">â‚¦500</button>
-                <button type="button" onclick="setStake(2,1000)">â‚¦1K</button>
-                <button type="button" onclick="setStake(2,5000)">â‚¦5K</button>
-                <button type="button" onclick="setStake(2,10000)">â‚¦10K</button>
-            </div>
-            <button class="action-button" id="action2" type="button" onclick="handlePanelAction(2)">BET</button>
-            <div class="bet-summary"><span>BET AMOUNT</span><strong id="betAmount2">â‚¦0.00</strong></div>
-            <div class="bet-summary"><span>POSSIBLE PAYOUT</span><strong id="payout2">â‚¦0.00</strong></div>
+            <button class="action-button"
+					id="action2"
+					type="button"
+					onclick="handlePanelAction(2)">
+				<span class="action-label" id="actionLabel2">BET</span>
+			</button>
+
+			<div class="bet-summary">
+				<span id="betMetricLabel2">STAKE</span>
+				<strong id="betMetricValue2">₦1,000.00</strong>
+			</div>
         </div>
     </section>
 
@@ -972,555 +1749,36 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
     </div>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toastMessage"></span>
+
+    <button type="button"
+            class="toast-close"
+            id="toastClose"
+            aria-label="Dismiss notification">
+        &times;
+    </button>
+</div>
 <footer class="footer">AVIATOR PREDICTOR V16 PRO</footer>
 
+<script src="/js/config.js"></script>
+<script src="/js/state.js"></script>
+<script src="/js/account.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/api.js"></script>
+<script src="/js/betting.js"></script>
+<script src="/js/game.js"></script>
+<script src="/js/theme.js"></script>
+<script src="/js/service-worker.js"></script>
+<script src="/js/panel-actions.js"></script>
+
 <script>
-const API = "/.netlify/functions/odds";
-const CURRENCIES = {
-    NGN: { symbol: "â‚¦", locale: "en-NG", name: "NGN" },
-    USD: { symbol: "$", locale: "en-US", name: "USD" },
-    GBP: { symbol: "Â£", locale: "en-GB", name: "GBP" },
-    GHS: { symbol: "GHâ‚µ", locale: "en-GH", name: "GHS" },
-    ZAR: { symbol: "R", locale: "en-ZA", name: "ZAR" }
-};
-
-let balance = 200000;
-let currency = "NGN";
-let round = null;
-let bets = {
-    1: { placed: false, amount: 0, cashedOut: false, payout: 0, credited: false },
-    2: { placed: false, amount: 0, cashedOut: false, payout: 0, credited: false }
-};
-let currentMultiplier = 1;
-let flightTimer = null;
-let flightStartedAt = null;
-let bettingTimer = null;
-let bettingCountdown = 5;
-let startPending = false;
-let isCrashing = false;
-let historyItems = [];
-
-function money(value) {
-    const config = CURRENCIES[currency] || CURRENCIES.NGN;
-    const formatted = Number(value || 0).toLocaleString(config.locale, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    });
-    return config.symbol + formatted;
-}
-
-function showToast(message) {
-    const toast = document.getElementById("toast");
-    toast.textContent = message;
-    toast.classList.add("show");
-    clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => toast.classList.remove("show"), 2800);
-}
-
-function saveAccount() {
-    try {
-        localStorage.setItem("aviatorV16Account", JSON.stringify({ balance, currency }));
-    } catch (_) {}
-}
-
-function loadAccount() {
-    try {
-        const saved = JSON.parse(localStorage.getItem("aviatorV16Account") || "null");
-        if (saved && Number.isFinite(Number(saved.balance)) && Number(saved.balance) >= 0) {
-            balance = Number(saved.balance);
-        }
-        if (saved && CURRENCIES[saved.currency]) currency = saved.currency;
-    } catch (_) {}
-    document.getElementById("balanceInput").value = balance;
-    document.getElementById("currencySelect").value = currency;
-}
-
-function updateBalance() {
-    document.getElementById("balanceInput").value = balance;
-    saveAccount();
-    updateMoneyLabels();
-}
-
-function updateMoneyLabels() {
-    document.getElementById("stakeLabel1").textContent = "BET AMOUNT (" + currency + ")";
-    document.getElementById("stakeLabel2").textContent = "BET AMOUNT (" + currency + ")";
-    document.getElementById("betAmount1").textContent = bets[1].placed ? money(bets[1].amount) : money(0);
-    document.getElementById("betAmount2").textContent = bets[2].placed ? money(bets[2].amount) : money(0);
-    document.getElementById("payout1").textContent = bets[1].placed
-        ? money(bets[1].cashedOut ? bets[1].payout : bets[1].amount * currentMultiplier) : money(0);
-    document.getElementById("payout2").textContent = bets[2].placed
-        ? money(bets[2].cashedOut ? bets[2].payout : bets[2].amount * currentMultiplier) : money(0);
-
-    document.querySelectorAll(".quick-amounts button").forEach(button => {
-        const amount = Number(button.dataset.amount || button.textContent.replace(/[^\d.]/g, ""));
-        if (Number.isFinite(amount)) button.textContent = currencySymbol() + compactAmount(amount);
-    });
-}
-
-function currencySymbol() {
-    return CURRENCIES[currency].symbol;
-}
-
-function compactAmount(amount) {
-    if (amount >= 1000 && amount % 1000 === 0) return (amount / 1000) + "K";
-    return Number(amount).toLocaleString(CURRENCIES[currency].locale);
-}
-
-function setStake(panel, amount) {
-    document.getElementById("stake" + panel).value = amount;
-}
-
-function updateDate() {
-    document.getElementById("dateTime").textContent =
-        new Date().toLocaleDateString("en-NG", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-}
-
-updateDate();
-
-document.getElementById("currencySelect").addEventListener("change", event => {
-    currency = event.target.value;
-    saveAccount();
-    updateMoneyLabels();
-    showToast("Display currency changed to " + currency );
-});
-
-document.getElementById("balanceInput").addEventListener("change", event => {
-    const value = Number(event.target.value);
-    if (!Number.isFinite(value) || value < 0) {
-        event.target.value = balance;
-        showToast("Enter a valid virtual balance.");
-        return;
-    }
-    balance = value;
-    saveAccount();
-    showToast("Virtual balance updated.");
-});
-
-document.getElementById("balanceInput").addEventListener("keydown", event => {
-    if (event.key === "Enter") event.target.blur();
-});
-
-document.querySelectorAll(".quick-amounts button").forEach(button => {
-    const match = button.getAttribute("onclick").match(/setStake\(\d+,(\d+)\)/);
-    if (match) button.dataset.amount = match[1];
-});
-
-async function apiRequest(action, extra = {}) {
-    const response = await fetch(API, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action, ...extra })
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Request failed");
-    return data;
-}
-
-async function getRound() {
-    const response = await fetch(API, { cache: "no-store" });
-    if (!response.ok) throw new Error("Could not connect to the server.");
-    return await response.json();
-}
-
-function updateStage(multiplier, message, status) {
-    const display = document.getElementById("multiplier");
-    display.textContent = multiplier !== null && multiplier !== undefined
-        ? Number(multiplier).toFixed(2) + "X" : "WAITING FOR ROUND";
-    display.className = "multiplier" + (status === "crashed" ? " crashed" : "")
-        + (multiplier === null || multiplier === undefined ? " waiting" : "");
-    document.getElementById("stageMessage").textContent = message;
-    document.getElementById("roundStatus").textContent = status;
-}
-
-
-function updatePlane(value) {
-    const progress = Math.min(Math.max((value - 1) / 14, 0), 1);
-
-    const plane = document.getElementById("plane");
-    const stage = document.querySelector(".game-stage");
-
-    // Move the plane
-    plane.style.left = (12 + progress * 65) + "%";
-    plane.style.bottom = (15 + progress * 48) + "%";
-
-    const stageRect = stage.getBoundingClientRect();
-    const planeRect = plane.getBoundingClientRect();
-
-    const endX = (
-        (planeRect.left + planeRect.width / 2 - stageRect.left)
-        / stageRect.width
-    ) * 1000;
-
-    const endY = 500 - (
-        (planeRect.top + planeRect.height / 2 - stageRect.top)
-        / stageRect.height
-    ) * 500;
-
-    // Create a triangular rising trajectory
-    const startX = 0;
-    const startY = 480;
-
-    const peakX = endX * 0.55;
-    const peakY = Math.max(startY - (endX * 0.48), endY);
-
-    const curve = `
-        M ${startX} ${startY}
-        L ${peakX} ${peakY}
-        L ${endX} ${endY}
-    `;
-
-    // Update the red flight line
-    document.getElementById("flightLine")
-        .setAttribute("d", curve);
-
-    // Update the shaded area beneath it
-    const area = `
-        M ${startX} ${startY}
-        L ${peakX} ${peakY}
-        L ${endX} ${endY}
-        L ${endX} 500
-        L 0 500
-        Z
-    `;
-
-    document.getElementById("flightArea")
-        .setAttribute("d", area);
-}
-
-
-function renderHistory() {
-    const container = document.getElementById("history");
-    container.innerHTML = "";
-    if (!historyItems.length) {
-        const item = document.createElement("span");
-        item.className = "history-chip";
-        item.textContent = "NO PREVIOUS ROUNDS";
-        container.appendChild(item);
-        return;
-    }
-    historyItems.slice(-12).reverse().forEach(value => {
-        const chip = document.createElement("span");
-        chip.className = "history-chip " + (value >= 2 ? "high" : "low");
-        chip.textContent = value.toFixed(2) + "x";
-        container.appendChild(chip);
-    });
-}
-
-function syncBetsFromRound() {
-    const serverBets = round?.bets || {};
-    [1, 2].forEach(panel => {
-        const serverBet = serverBets[String(panel)];
-        if (!serverBet?.placed) return;
-        bets[panel] = {
-            placed: true,
-            amount: Number(serverBet.stake || 0),
-            cashedOut: Boolean(serverBet.cashed_out),
-            payout: serverBet.cashed_out
-                ? Number(serverBet.stake || 0) * Number(serverBet.cashout_multiplier || 0)
-                : 0,
-            credited: Boolean(serverBet.cashed_out)
-        };
-    });
-}
-
-function updateBetPanels() {
-    [1, 2].forEach(panel => {
-        const bet = bets[panel];
-        const button = document.getElementById("action" + panel);
-        const input = document.getElementById("stake" + panel);
-        const quickButtons = document.querySelectorAll("#quickAmounts" + panel + " button");
-
-        if (bet.placed) {
-            button.textContent = bet.cashedOut ? "CASHED OUT"
-                : round?.status === "crashed" ? "ROUND CRASHED"
-                : round?.status === "flying" ? "CASH OUT"
-                : "BET PLACED";
-            button.classList.toggle("cashout", !bet.cashedOut && round?.status === "flying");
-            button.disabled = bet.cashedOut || round?.status !== "flying";
-            button.onclick = () => cashOut(panel);
-            input.disabled = true;
-            quickButtons.forEach(item => item.disabled = true);
-        } else {
-            button.textContent = round?.status === "ready" && startPending
-                ? "BET Â· " + bettingCountdown + "s"
-                : "BET";
-            button.classList.remove("cashout");
-            button.disabled = !round || round.status !== "ready" || (startPending && bettingCountdown <= 0);
-            button.onclick = () => placeBet(panel);
-            input.disabled = !round || round.status !== "ready" || (startPending && bettingCountdown <= 0);
-            quickButtons.forEach(item => item.disabled = input.disabled);
-        }
-    });
-    updateMoneyLabels();
-}
-
-function updateWaiting() {
-    updateStage(null, "Generate a round on the predictor page", "Waiting for round");
-    document.getElementById("statusDot").style.background = "#e5a32b";
-    updateBetPanels();
-}
-
-function startBettingCountdown() {
-    if (startPending || round?.status !== "ready") return;
-    startPending = true;
-    bettingCountdown = 3;
-    updateStage(null, "Betting closes in " + bettingCountdown + " seconds", "Betting open");
-    document.getElementById("statusDot").style.background = "#00c875";
-    updateBetPanels();
-
-    bettingTimer = setInterval(async () => {
-        bettingCountdown -= 1;
-        if (bettingCountdown > 0) {
-            document.getElementById("stageMessage").textContent =
-                "Betting closes in " + bettingCountdown + " seconds";
-            updateBetPanels();
-            return;
-        }
-        clearInterval(bettingTimer);
-        await beginFlight();
-    }, 1000);
-}
-
-async function beginFlight() {
-    if (round?.status !== "ready") return;
-    try {
-        round = await apiRequest("start");
-        flightStartedAt = new Date(round.started_at).getTime();
-        currentMultiplier = 1;
-        showToast("Betting closed. Flight started!");
-        startFlightAnimation();
-    } catch (error) {
-        showToast(error.message);
-        startPending = false;
-        updateBetPanels();
-    }
-}
-
-async function initialize() {
-    try {
-        round = await getRound();
-        syncBetsFromRound();
-
-        if (round.status === "ready") {
-            if (bets[1].placed || bets[2].placed) {
-                startBettingCountdown();
-            } else {
-                updateStage(null, "Place your virtual bets to join this round", "Round ready");
-                document.getElementById("statusDot").style.background = "#00c875";
-                updateBetPanels();
-            }
-        } else if (round.status === "flying") {
-            flightStartedAt = round.started_at ? new Date(round.started_at).getTime() : Date.now();
-            currentMultiplier = Math.max(1, Math.exp(((Date.now() - flightStartedAt) / 1000) * 0.18));
-            updateStage(currentMultiplier, "Flight already in progress", "Flying");
-            startFlightAnimation();
-        } else if (round.status === "crashed") {
-            currentMultiplier = Number(round.multiplier || 1);
-            updateStage(currentMultiplier, "This round has crashed. Generate another round.", "Crashed");
-            document.getElementById("statusDot").style.background = "#ed1c35";
-            updatePlane(currentMultiplier);
-            updateBetPanels();
-        } else {
-            updateWaiting();
-        }
-    } catch (error) {
-        updateStage(null, error.message, "Connection error");
-        showToast(error.message);
-    }
-}
-
-async function placeBet(panel) {
-    if (!round || round.status !== "ready") {
-        showToast("Please generate a round on the predictor page first.");
-        return;
-    }
-    if (bets[panel].placed) {
-        showToast("This panel already has a bet in this round.");
-        return;
-    }
-
-    const input = document.getElementById("stake" + panel);
-    const amount = Number(input.value);
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-        showToast("Enter a valid virtual stake amount.");
-        input.focus();
-        return;
-    }
-    if (amount > balance) {
-        showToast("Insufficient virtual balance.");
-        return;
-    }
-
-    try {
-        const result = await apiRequest("place_bet", { panel, amount });
-        round = result;
-        bets[panel] = {
-            placed: true,
-            amount,
-            cashedOut: false,
-            payout: 0,
-            credited: false
-        };
-        balance -= amount;
-        updateBalance();
-        updateBetPanels();
-        showToast("Panel " + panel + " virtual bet placed: " + money(amount));
-
-        if (!startPending) startBettingCountdown();
-        else {
-            document.getElementById("stageMessage").textContent =
-                "Betting closes in " + bettingCountdown + " seconds";
-            updateBetPanels();
-        }
-    } catch (error) {
-        showToast(error.message);
-    }
-}
-
-function startFlightAnimation() {
-    clearInterval(flightTimer);
-    startPending = false;
-    document.getElementById("statusDot").style.background = "#00c875";
-    updateBetPanels();
-
-    flightTimer = setInterval(async () => {
-        if (round?.status !== "flying") {
-            clearInterval(flightTimer);
-            return;
-        }
-
-        const elapsed = (Date.now() - flightStartedAt) / 1000;
-        const calculated = Math.exp(Math.max(0, elapsed) * 0.18);
-        currentMultiplier = Math.min(calculated, Number(round.multiplier));
-
-        updateStage(
-            currentMultiplier,
-            Object.values(bets).some(bet => bet.cashedOut)
-                ? "A virtual payout has been secured."
-                : "Flight in progress...",
-            "Flying"
-        );
-        updatePlane(currentMultiplier);
-        updateBetPanels();
-
-        if (currentMultiplier >= Number(round.multiplier) && !isCrashing) {
-            isCrashing = true;
-            await crashRound();
-        }
-    }, 80);
-}
-
-async function cashOut(panel) {
-    const bet = bets[panel];
-    if (!bet.placed || bet.cashedOut || round?.status !== "flying") return;
-
-    const cashoutValue = Number(currentMultiplier.toFixed(2));
-    if (cashoutValue >= Number(round.multiplier)) {
-        showToast("The crash has already occurred.");
-        return;
-    }
-
-    const button = document.getElementById("action" + panel);
-    button.disabled = true;
-
-    try {
-        round = await apiRequest("cashout", {
-            panel,
-            multiplier: cashoutValue
-        });
-
-        bet.cashedOut = true;
-        bet.payout = bet.amount * cashoutValue;
-        bet.credited = true;
-        balance += bet.payout;
-        updateBalance();
-        updateBetPanels();
-
-        showToast(
-            "Panel " + panel + " cashed out at " + cashoutValue.toFixed(2) +
-            "X Â· " + money(bet.payout) + " credited!"
-        );
-    } catch (error) {
-        button.disabled = false;
-        showToast(error.message);
-    }
-}
-
-async function crashRound() {
-    clearInterval(flightTimer);
-    try {
-        round = await apiRequest("crash");
-    } catch (error) {
-        showToast("Could not update crash status: " + error.message);
-        isCrashing = false;
-        return;
-    }
-
-    const crashedAt = Number(round?.multiplier || currentMultiplier);
-    historyItems.push(crashedAt);
-    renderHistory();
-    currentMultiplier = crashedAt;
-
-    const anyCashedOut = Object.values(bets).some(bet => bet.cashedOut);
-    const anyLost = Object.values(bets).some(bet => bet.placed && !bet.cashedOut);
-
-    updateStage(
-        crashedAt,
-        anyLost ? "CRASH! Uncashed virtual stake(s) were lost."
-            : anyCashedOut ? "Round crashed. Successful cash-outs are secured."
-            : "Round ended. Generate the next round.",
-        "Crashed"
-    );
-
-    document.getElementById("statusDot").style.background = "#ed1c35";
-    updatePlane(crashedAt);
-
-    if (anyLost) {
-        const lostTotal = Object.values(bets)
-            .filter(bet => bet.placed && !bet.cashedOut)
-            .reduce((sum, bet) => sum + bet.amount, 0);
-        showToast("CRASH! Virtual stake lost: " + money(lostTotal));
-    } else {
-        showToast("Round ended at " + crashedAt.toFixed(2) + "X");
-    }
-    updateBetPanels();
-}
-
 loadAccount();
 updateBalance();
 updateMoneyLabels();
 initialize();
 </script>
 
-<script>
-(() => {
- const themes = {
-  "1win":{brand:"1win",shell:"#062733",deep:"#041d27",accent:"#24b900",hover:"#31d20a",plane:"#f0184b",glow:"rgba(0,91,255,.24)"},
-  "Betway":{brand:"betway",shell:"#081015",deep:"#05090d",accent:"#00d96f",hover:"#26ed89",plane:"#f12d48",glow:"rgba(0,83,255,.28)"},
-  "Bet9ja":{brand:"Bet9ja",shell:"#07351e",deep:"#052817",accent:"#00b84a",hover:"#20d968",plane:"#f4d52c",glow:"rgba(0,185,74,.22)"},
-  "SportyBet":{brand:"SportyBet",shell:"#071b2b",deep:"#051421",accent:"#00a9ff",hover:"#2bc0ff",plane:"#ffce27",glow:"rgba(0,133,255,.28)"},
-  "1xBet":{brand:"1xBet",shell:"#082f63",deep:"#05234b",accent:"#1689ff",hover:"#42a2ff",plane:"#f5f7ff",glow:"rgba(0,109,255,.28)"}
- };
- const picker=document.getElementById("platformTheme"), brand=document.getElementById("platformBrand");
- if(!picker||!brand)return;
- function apply(key){
-  const t=themes[key]||themes["1win"],r=document.documentElement.style;
-  r.setProperty("--shell",t.shell);r.setProperty("--shell-deep",t.deep);
-  r.setProperty("--accent",t.accent);r.setProperty("--accent-hover",t.hover);
-  r.setProperty("--plane-color",t.plane);r.setProperty("--game-glow",t.glow);
-  brand.textContent=t.brand;document.title=t.brand+" | Aviator";
- }
- picker.addEventListener("change",e=>apply(e.target.value));apply(picker.value);
-})();
-</script>
-
-<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error)); }</script>
 </body>
 </html>
 
