@@ -1,4 +1,4 @@
-﻿
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,6 +57,18 @@ button, input {
   font: inherit;
 }
 
+.date {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
 .top-bar {
   position: relative;
   margin: 15px 15px 0;
@@ -102,12 +114,12 @@ button, input {
   animation: appear 1s ease both;
 }
 
-.plane {
-  display: inline-block;
-  font-size: 52px;
-  color: var(--red);
-  text-shadow: 0 0 15px var(--red), 0 0 35px rgba(255,0,30,.5);
-  animation: floating 3s ease-in-out infinite;
+.plane img {
+    display: block;
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    margin: auto;
 }
 
 .logo-text {
@@ -583,7 +595,13 @@ button, input {
   .activation-modal {
     padding: 30px 20px;
   }
-  
+
+  .date{
+	position: absolute;
+	top: 10%;
+	left: 70%;
+}
+
   .footer {
   margin-top: 25px;
 }
@@ -678,25 +696,35 @@ button, input {
 
 <body>
 
+
 <div class="top-bar">
-  Get Odd
-  <div class="top-controls">
-    <button id="soundToggle" aria-label="Toggle sound"><i class="fas fa-volume-up" aria-hidden="true"></i></button>
-    <button id="themeToggle" aria-label="Toggle theme"><i class="fas fa-sun" aria-hidden="true"></i></button>
-  </div>
+    <span class="date" id="date"></span>
+
+    Get Odd
+
+    <div class="top-controls">
+        <button id="soundToggle" aria-label="Toggle sound">
+            <i class="fas fa-volume-up" aria-hidden="true"></i>
+        </button>
+
+        <button id="themeToggle" aria-label="Toggle theme">
+            <i class="fas fa-sun" aria-hidden="true"></i>
+        </button>
+    </div>
 </div>
 
+
 <main class="main">
+	<span class="date" id="date"></span>
   <div class="logo-animation">
-    <div class="plane"><i class="fa-solid fa-plane" aria-hidden="true"></i></div>
-    <br>
+    <div class="plane"><img src="icons/aviator.svg" alt="Aviator airplane"/></div>
     <span class="logo-text">Aviator</span>
     <span class="logo-tag">PREDICTOR V16 PRO</span>
     <div class="logo-line"></div>
   </div>
 
-  <p class="intro">YOUR NEXT FLIGHT STARTS HERE</p>
-	
+  <p class="intro"><!--YOUR NEXT FLIGHT STARTS HERE--></p>
+
  <div class="predict-wrap">
   <button class="predict-button" id="predictButton">
     PREDICT
@@ -710,9 +738,8 @@ button, input {
 
   <p class="predict-status" id="predictStatus" role="status" aria-live="polite">
   </p>
-  <a class="simulation-link" id="simulationLink" href="bet.html"><!--OPEN FLIGHT SIMULATION--></a>
 
-          
+
 </main>
 		<footer class="footer">
 		  <p>JOIN OUR TELEGRAM COMMUNITY</p>
@@ -736,6 +763,20 @@ button, input {
 
 <script>
 
+function updateDate() {
+    const dateElement = document.getElementById("date");
+
+    if (!dateElement) return;
+
+    dateElement.textContent = new Date().toLocaleDateString("en-GB", {
+        weekday: "short",
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+    });
+}
+
+updateDate();
 /* =====================================
    THEME SETTINGS
 ===================================== */
@@ -854,7 +895,6 @@ const ODDS_API = "/.netlify/functions/odds";
 const predictButton = document.getElementById("predictButton");
 const predictNext = document.getElementById("predictNext");
 const predictStatus = document.getElementById("predictStatus");
-const simulationLink = document.getElementById("simulationLink");
 
 let isGenerating = false;
 
@@ -872,7 +912,6 @@ function showInitialPredict(message = "") {
   predictButton.disabled = false;
 
   predictNext.classList.remove("show");
-  simulationLink.classList.remove("show");
 
   predictStatus.textContent = message;
 }
@@ -896,9 +935,6 @@ function showGeneratedRound(round, lockPrediction = false) {
   // by the user's Predict button.
   predictNext.classList.toggle("show", lockPrediction);
 
-  simulationLink.textContent = "OPEN FLIGHT SIMULATION";
-  simulationLink.classList.add("show");
-
   predictStatus.textContent = "PREDICTION GENERATED - GO AND STAKE NOW";
 }
 
@@ -919,9 +955,6 @@ function showActiveRound(round) {
   predictButton.disabled = true;
 
   predictNext.classList.remove("show");
-
-  simulationLink.textContent = "OPEN FLIGHT SIMULATION";
-  simulationLink.classList.add("show");
 
   predictStatus.textContent = "A ROUND IS ALREADY IN PROGRESS";
 }
@@ -995,7 +1028,6 @@ async function generatePrediction(isNext = false) {
   predictButton.textContent = "WAIT...";
 
   predictStatus.textContent = "GENERATING PREDICTION...";
-  simulationLink.classList.remove("show");
 
   playSound(720);
 
@@ -1036,7 +1068,6 @@ async function generatePrediction(isNext = false) {
       predictButton.classList.remove("generated");
 
       predictNext.classList.remove("show");
-      simulationLink.classList.remove("show");
 
       predictStatus.textContent =
         error.message || "GENERATION FAILED - PLEASE TRY AGAIN";

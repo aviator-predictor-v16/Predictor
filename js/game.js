@@ -1,19 +1,37 @@
 
-function scheduleRoundRefresh(reason) {
-    clearTimeout(roundRefreshTimer);
+/* =========================================================
+   AVIATOR PREDICTOR V16 PRO
+   GAME CONTROLLER
+   ========================================================= */
 
-    showToast(reason + " Page will refresh in 10 seconds.");
+
+/* =========================================================
+   AUTOMATIC ROUND REFRESH
+   ========================================================= */
+
+function scheduleRoundRefresh() {
+    clearTimeout(roundRefreshTimer);
 
     roundRefreshTimer = setTimeout(() => {
         window.location.reload();
-    }, 10000);
+    }, 60000);
 }
+
+
+/* =========================================================
+   CHECK BOTH BETTING PANELS
+   ========================================================= */
 
 function bothPanelsCashedOut() {
     return [1, 2].every(panel =>
         bets[panel].placed && bets[panel].cashedOut
     );
 }
+
+
+/* =========================================================
+   BETTING COUNTDOWN
+   ========================================================= */
 
 function startBettingCountdown() {
     if (startPending || round?.status !== "ready") return;
@@ -27,7 +45,11 @@ function startBettingCountdown() {
         "Betting open"
     );
 
-    document.getElementById("statusDot").style.background = "#00c875";
+    const statusDot = document.getElementById("statusDot");
+
+    if (statusDot) {
+        statusDot.style.background = "#00c875";
+    }
 
     updateBetPanels();
 
@@ -35,8 +57,13 @@ function startBettingCountdown() {
         bettingCountdown -= 1;
 
         if (bettingCountdown > 0) {
-            document.getElementById("stageMessage").textContent =
-                "Betting closes in " + bettingCountdown + " seconds";
+            const stageMessage =
+                document.getElementById("stageMessage");
+
+            if (stageMessage) {
+                stageMessage.textContent =
+                    "Betting closes in " + bettingCountdown + " seconds";
+            }
 
             updateBetPanels();
             return;
@@ -49,6 +76,11 @@ function startBettingCountdown() {
     }, 1000);
 }
 
+
+/* =========================================================
+   START FLIGHT
+   ========================================================= */
+
 async function beginFlight() {
     if (round?.status !== "ready") return;
 
@@ -58,17 +90,20 @@ async function beginFlight() {
         flightStartedAt = new Date(round.started_at).getTime();
         currentMultiplier = 1;
 
-        showToast("Betting closed. Flight started!");
-
         startFlightAnimation();
 
     } catch (error) {
-        showToast(error.message);
-
+        isCrashing = false;
         startPending = false;
+
         updateBetPanels();
     }
 }
+
+
+/* =========================================================
+   INITIALIZE GAME
+   ========================================================= */
 
 async function initialize() {
     try {
@@ -88,8 +123,12 @@ async function initialize() {
                     "Round ready"
                 );
 
-                document.getElementById("statusDot").style.background =
-                    "#00c875";
+                const statusDot =
+                    document.getElementById("statusDot");
+
+                if (statusDot) {
+                    statusDot.style.background = "#00c875";
+                }
 
                 updateBetPanels();
             }
@@ -121,15 +160,26 @@ async function initialize() {
 
             updateStage(
                 currentMultiplier,
-                "This round has crashed. Generate another round.",
-                "Crashed"
+                "FLEW AWAY.",
+                "FLEW AWAY"
             );
 
-            document.getElementById("statusDot").style.background =
-                "#ed1c35";
+            const statusDot =
+                document.getElementById("statusDot");
+
+            if (statusDot) {
+                statusDot.style.background = "#ed1c35";
+            }
 
             updatePlane(currentMultiplier);
+
+            // Animate the plane out of the game stage.
+            flyPlaneAway();
+
             updateBetPanels();
+
+            // Refresh silently after 10 seconds.
+            scheduleRoundRefresh();
 
         } else {
             updateWaiting();
@@ -141,18 +191,25 @@ async function initialize() {
             error.message,
             "Connection error"
         );
-
-        showToast(error.message);
     }
 }
+
+
+/* =========================================================
+   LIVE FLIGHT ANIMATION
+   ========================================================= */
 
 function startFlightAnimation() {
     clearInterval(flightTimer);
 
     startPending = false;
 
-    document.getElementById("statusDot").style.background =
-        "#00c875";
+    const statusDot =
+        document.getElementById("statusDot");
+
+    if (statusDot) {
+        statusDot.style.background = "#00c875";
+    }
 
     updateBetPanels();
 
@@ -186,6 +243,7 @@ function startFlightAnimation() {
         );
 
         updatePlane(currentMultiplier);
+
         updateBetPanels();
 
         if (
@@ -198,6 +256,12 @@ function startFlightAnimation() {
 
     }, 80);
 }
+
+
+/* =========================================================
+   CASH OUT
+   ONLY SUCCESSFUL CASHOUT SHOWS THE WON TOAST
+   ========================================================= */
 
 async function cashOut(panel) {
     const bet = bets[panel];
@@ -215,12 +279,15 @@ async function cashOut(panel) {
     );
 
     if (cashoutValue >= Number(round.multiplier)) {
-        showToast("The crash has already occurred.");
         return;
     }
 
-    const button = document.getElementById("action" + panel);
-    button.disabled = true;
+    const button =
+        document.getElementById("action" + panel);
+
+    if (button) {
+        button.disabled = true;
+    }
 
     try {
         round = await apiRequest("cashout", {
@@ -237,24 +304,24 @@ async function cashOut(panel) {
         updateBalance();
         updateBetPanels();
 
-        showToast(
-            "Panel " + panel +
-            " cashed out at " + cashoutValue.toFixed(2) +
-            "X · " + money(bet.payout) +
-            " credited!"
-        );
+        // The only toast notification in the game.
+        showToast(bet.payout, cashoutValue);
 
         if (bothPanelsCashedOut()) {
-            scheduleRoundRefresh(
-                "Both panels have cashed out successfully."
-            );
+            scheduleRoundRefresh();
         }
 
     } catch (error) {
-        button.disabled = false;
-        showToast(error.message);
+        if (button) {
+            button.disabled = false;
+        }
     }
 }
+
+
+/* =========================================================
+   CRASH ROUND
+   ========================================================= */
 
 async function crashRound() {
     clearInterval(flightTimer);
@@ -263,8 +330,9 @@ async function crashRound() {
         round = await apiRequest("crash");
 
     } catch (error) {
-        showToast(
-            "Could not update crash status: " + error.message
+        console.error(
+            "Could not update crash status:",
+            error
         );
 
         isCrashing = false;
@@ -281,48 +349,28 @@ async function crashRound() {
 
     currentMultiplier = crashedAt;
 
-    const anyCashedOut = Object.values(bets).some(
-        bet => bet.cashedOut
-    );
-
-    const anyLost = Object.values(bets).some(
-        bet => bet.placed && !bet.cashedOut
-    );
-
     updateStage(
         crashedAt,
-
-        anyLost
-            ? "CRASH! Uncashed virtual stake(s) were lost."
-            : anyCashedOut
-                ? "Round crashed. Successful cash-outs are secured."
-                : "Round ended. Generate the next round.",
-
-        "Crashed"
+        "FLEW AWAY.",
+        "FLEW AWAY"
     );
 
-    document.getElementById("statusDot").style.background =
-        "#ed1c35";
+    const statusDot =
+        document.getElementById("statusDot");
 
+    if (statusDot) {
+        statusDot.style.background = "#ed1c35";
+    }
+
+    // Position the plane at the final multiplier.
     updatePlane(crashedAt);
 
-    if (anyLost) {
-
-        const lostTotal = Object.values(bets)
-            .filter(bet => bet.placed && !bet.cashedOut)
-            .reduce((sum, bet) => sum + bet.amount, 0);
-
-        showToast(
-            "CRASH! Virtual stake lost: " + money(lostTotal)
-        );
-
-    } else {
-        showToast(
-            "Round ended at " + crashedAt.toFixed(2) + "X"
-        );
-    }
+    // Send the plane diagonally out of the game stage.
+    flyPlaneAway();
 
     updateBetPanels();
 
-    scheduleRoundRefresh("The flight has crashed.");
+    // No crash toast or other popup.
+    // Refresh the page silently after 10 seconds.
+    scheduleRoundRefresh();
 }

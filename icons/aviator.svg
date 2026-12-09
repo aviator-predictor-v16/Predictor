@@ -1,7 +1,35 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#07150e"/>
-  <circle cx="256" cy="256" r="190" fill="#ed1c35"/>
-  <path d="M105 278 L410 170 L304 318 L272 405 L230 326 Z" fill="#ffffff"/>
-  <path d="M230 326 L410 170 L304 318 Z" fill="#dce5ec"/>
-  <path d="M105 278 L230 326 L272 405 L245 320 Z" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <g transform="translate(120, 82) rotate(-18) translate(-120, -82)">
+    <!-- Rear tail fin (vertical stabilizer) -->
+    <path d="M 38 78 L 26 52 C 25 49, 29 48, 33 50 L 56 72 Z" fill="#E11D38" />
+
+    <!-- Rear horizontal stabilizer -->
+    <path d="M 32 82 L 18 76 C 16 75, 16 78, 19 80 L 42 88 Z" fill="#B8142B" />
+
+    <!-- Far wing (upper behind fuselage) -->
+    <path d="M 118 72 L 106 34 C 105 31, 111 30, 115 33 L 146 68 Z" fill="#B8142B" />
+
+    <!-- Main fuselage body -->
+    <path d="M 34 80 C 55 72, 115 64, 168 68 C 176 69, 180 74, 180 80 C 180 86, 175 91, 166 92 C 115 95, 58 90, 34 84 Z" fill="#E11D38" />
+
+    <!-- Cockpit windshield cutout / highlight -->
+    <path d="M 102 70 C 110 62, 124 62, 130 68 L 104 71 Z" fill="#FFFFFF" opacity="0.9" />
+    <path d="M 102 70 C 110 62, 124 62, 130 68" fill="none" stroke="#E11D38" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- Fuselage speed stripe -->
+    <path d="M 52 82 C 88 80, 130 78, 165 80" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" opacity="0.85" />
+
+    <!-- Near wing (lower foreground wing) -->
+    <path d="M 112 85 L 92 128 C 90 132, 97 134, 102 130 L 142 86 Z" fill="#FF2A47" />
+    <path d="M 112 85 L 92 128 C 90 132, 97 134, 102 130 L 142 86 Z" fill="none" stroke="#B8142B" stroke-width="1.5" stroke-linejoin="round" />
+
+    <!-- Nose cone / spinner -->
+    <path d="M 178 72 L 194 78 C 197 79, 197 81, 194 82 L 178 88 Z" fill="#B8142B" />
+
+    <!-- Spinning propeller blades -->
+    <ellipse cx="191" cy="56" rx="3.2" ry="18" fill="#E11D38" />
+    <ellipse cx="191" cy="104" rx="3.2" ry="18" fill="#E11D38" />
+    <!-- Propeller motion blur arc -->
+    <ellipse cx="191" cy="80" rx="5.5" ry="44" fill="none" stroke="#E11D38" stroke-width="1.5" stroke-dasharray="14 8" opacity="0.55" />
+  </g>
 </svg>
