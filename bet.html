@@ -341,7 +341,7 @@
     height: 100%;
     object-fit: contain;
 }
-.status-line {
+/*.status-line {
     display: flex;
     justify-content: space-between;
     gap: 10px;
@@ -357,7 +357,7 @@
     border-radius: 50%;
     background: var(--green);
     margin-right: 5px;
-}
+}*/
 .betting-area {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1673,32 +1673,23 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
         </div>
     </section>
 
-   <div class="status-line">
-    <div>
-        <span class="status-dot" id="statusDot"></span>
-        <span id="roundStatus"></span>
-    </div>
+	<div class="players">
+		<div class="player-avatars" aria-label="Example player avatars">
+			<img class="player-avatar"
+				 src="https://randomuser.me/api/portraits/men/32.jpg"
+				 alt="Player avatar 1">
 
-    <span id="roundId"></span>
-</div>
+			<img class="player-avatar"
+				 src="https://randomuser.me/api/portraits/women/44.jpg"
+				 alt="Player avatar 2">
 
-<div class="players">
-    <div class="player-avatars" aria-label="Example player avatars">
-        <img class="player-avatar"
-             src="https://randomuser.me/api/portraits/men/32.jpg"
-             alt="Player avatar 1">
+			<img class="player-avatar"
+				 src="https://randomuser.me/api/portraits/men/75.jpg"
+				 alt="Player avatar 3">
+		</div>
 
-        <img class="player-avatar"
-             src="https://randomuser.me/api/portraits/women/44.jpg"
-             alt="Player avatar 2">
-
-        <img class="player-avatar"
-             src="https://randomuser.me/api/portraits/men/75.jpg"
-             alt="Player avatar 3">
-    </div>
-
-    <span class="random-player-digits">444</span>
-</div>
+		<span class="random-player-digits">444</span>
+	</div>
 
     <section class="betting-area">
         <div class="bet-panel">
