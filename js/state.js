@@ -32,3 +32,7 @@ let isCrashing = false;
 
 let historyItems = [];
 let roundRefreshTimer = null;
+let sponsorCountdownActive = false;
+let sponsorCountdownTimer = null;
+let waitingForNextFlight = false;
+let roundMonitorTimer = null;

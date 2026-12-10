@@ -20,8 +20,24 @@ function syncBetsFromRound() {
     });
 }
 
+
 async function placeBet(panel) {
     if (!round || round.status !== "ready") {
+        if (round?.status === "flying") {
+            waitingForNextFlight = true;
+
+            const stageMessage =
+                document.getElementById("stageMessage");
+
+            if (stageMessage) {
+                stageMessage.textContent = "WAIT FOR NEXT FLIGHT";
+            }
+
+            updateBetPanels();
+            showToast("WAIT FOR NEXT FLIGHT");
+            return;
+        }
+
         showToast(
             "Please generate a round on the predictor page first."
         );
@@ -36,8 +52,8 @@ async function placeBet(panel) {
     const input = document.getElementById("stake" + panel);
     const amount = Number(input.value);
 
-    if (!Number.isFinite(amount) || amount <= 0) {
-        showToast("Enter a valid virtual stake amount.");
+    if (!Number.isFinite(amount) || amount < 50) {
+        showToast("Minimum virtual bet is 50.");
         input.focus();
         return;
     }
@@ -73,19 +89,11 @@ async function placeBet(panel) {
             " virtual bet placed: " + money(amount)
         );
 
-        if (!startPending) {
-            startBettingCountdown();
-        } else {
-            document.getElementById("stageMessage").textContent =
-                "Betting closes in " + bettingCountdown + " seconds";
-
-            updateBetPanels();
-        }
-
     } catch (error) {
         showToast(error.message);
     }
 }
+
 
 async function cancelBet(panel) {
     const bet = bets[panel];

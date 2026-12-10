@@ -90,9 +90,11 @@ export default async (request) => {
           }, 409);
         }
 
-        const multiplier = Number(
-          (Math.random() * (15 - 1.10) + 1.10).toFixed(2)
-        );
+        const random = Math.random();
+
+		const multiplier = Number(
+			(1.10 + Math.pow(random, 2.5) * (120 - 1.10)).toFixed(2)
+		);
 
         const newRound = {
           ...createEmptyRound(),
@@ -121,11 +123,11 @@ export default async (request) => {
           }, 400);
         }
 
-        if (!Number.isFinite(amount) || amount <= 0) {
-          return response({
-            error: "Enter a valid bet amount."
-          }, 400);
-        }
+        if (!Number.isFinite(amount) || amount < 50) {
+			return response({
+				error: "Minimum bet amount is 50."
+			}, 400);
+		}
 
         if (round.bets[panel].placed) {
           return response({

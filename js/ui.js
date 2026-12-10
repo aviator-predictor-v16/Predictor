@@ -417,27 +417,25 @@ function updateBetPanels() {
                 item.disabled = true;
             });
 
-        } else {
+        
+		} else {
 
-            buttonLabel.textContent =
-                round?.status === "ready" && startPending
-                    ? "BET - " + bettingCountdown + "s"
-                    : "BET";
+			const isReady = round?.status === "ready";
+			const isFlying = round?.status === "flying";
 
-            button.disabled =
-                !round ||
-                round.status !== "ready" ||
-                (startPending && bettingCountdown <= 0);
+			buttonLabel.textContent = "BET";
 
-            button.onclick = () => placeBet(panel);
+			button.disabled = !isReady && !isFlying;
 
-            input.disabled =
-                !round || round.status !== "ready";
+			button.onclick = () => placeBet(panel);
 
-            quickButtons.forEach(item => {
-                item.disabled = input.disabled;
-            });
-        }
+			input.disabled = !isReady;
+
+			quickButtons.forEach(item => {
+				item.disabled = !isReady;
+			});
+		}
+
     });
 
     if (typeof updateMoneyLabels === "function") {

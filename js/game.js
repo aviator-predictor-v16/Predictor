@@ -14,7 +14,67 @@ function scheduleRoundRefresh() {
 
     roundRefreshTimer = setTimeout(() => {
         window.location.reload();
-    }, 60000);
+    }, 5000);
+}
+
+/* =========================================================
+   SPONSOR SPLASH COUNTDOWN
+   ========================================================= */
+
+function startSponsorCountdown() {
+    if (round?.status !== "ready") return;
+    clearInterval(sponsorCountdownTimer);
+
+    sponsorCountdownActive = true;
+
+    const progress = document.getElementById("roundProgress");
+
+    if (progress) {
+        progress.style.transition = "none";
+        progress.style.width = "100%";
+    }
+	
+	const splash = document.querySelector(".partner-splash");
+
+	if (splash) {
+		splash.classList.remove("splash-hidden");
+	}
+
+    const duration = 5000;
+    const startTime = Date.now();
+
+    sponsorCountdownTimer = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 1 - elapsed / duration);
+
+        const percentage = Math.max(1, remaining * 100);
+
+        if (progress) {
+            progress.style.width = percentage + "%";
+        }
+
+        if (elapsed >= duration) {
+            clearInterval(sponsorCountdownTimer);
+
+            if (progress) {
+                progress.style.width = "1%";
+            }
+
+            sponsorCountdownActive = false;
+			
+			if (splash) {
+				splash.classList.add("splash-hidden");
+			}
+
+            updateBetPanels();
+
+			// Start the flight automatically after preflight,
+			// regardless of whether either panel has a bet.
+			if (round?.status === "ready") {
+				beginFlight();
+			}
+        }
+    }, 50);
 }
 
 
@@ -101,6 +161,91 @@ async function beginFlight() {
 }
 
 
+
+
+/* =========================================================
+   MONITOR FOR NEW GENERATED ROUNDS
+   ========================================================= */
+
+function startRoundMonitor() {
+    if (
+        round?.status === "ready" ||
+        round?.status === "flying"
+    ) {
+        return;
+    }
+
+    clearInterval(roundMonitorTimer);
+
+    let checkingRound = false;
+
+    roundMonitorTimer = setInterval(async () => {
+        if (checkingRound) return;
+
+        checkingRound = true;
+
+        try {
+            const latest = await getRound();
+
+            if (latest?.status !== "ready") {
+                return;
+            }
+
+            // Stop monitoring once a new round is detected.
+            clearInterval(roundMonitorTimer);
+            roundMonitorTimer = null;
+
+            // Prevent the pending crash refresh from interrupting
+            // the newly detected round.
+            clearTimeout(roundRefreshTimer);
+
+            round = latest;
+
+            // Reset both panels for the new round.
+            // Do not change the player's balance.
+            [1, 2].forEach(panel => {
+                bets[panel] = {
+                    placed: false,
+                    amount: 0,
+                    cashedOut: false,
+                    payout: 0,
+                    credited: false
+                };
+            });
+
+            waitingForNextFlight = false;
+            currentMultiplier = 1;
+
+            syncBetsFromRound();
+
+            updateStage(
+                null,
+                "Place your virtual bets before takeoff",
+                "Round ready"
+            );
+
+            const statusDot =
+                document.getElementById("statusDot");
+
+            if (statusDot) {
+                statusDot.style.background = "#00c875";
+            }
+
+            updateBetPanels();
+
+            // Start the existing five-second preflight countdown.
+            startSponsorCountdown();
+
+        } catch (error) {
+            console.warn("Round monitor:", error);
+
+        } finally {
+            checkingRound = false;
+        }
+
+    }, 2000);
+}
+
 /* =========================================================
    INITIALIZE GAME
    ========================================================= */
@@ -109,31 +254,25 @@ async function initialize() {
     try {
         round = await getRound();
 
-        syncBetsFromRound();
+		syncBetsFromRound();
+
+		startSponsorCountdown();
 
         if (round.status === "ready") {
+			updateStage(
+				null,
+				"Place your virtual bets before takeoff",
+				"Round ready"
+			);
 
-            if (bets[1].placed || bets[2].placed) {
-                startBettingCountdown();
+			const statusDot = document.getElementById("statusDot");
 
-            } else {
-                updateStage(
-                    null,
-                    "Place your virtual bets to join this round",
-                    "Round ready"
-                );
+			if (statusDot) {
+				statusDot.style.background = "#00c875";
+			}
 
-                const statusDot =
-                    document.getElementById("statusDot");
-
-                if (statusDot) {
-                    statusDot.style.background = "#00c875";
-                }
-
-                updateBetPanels();
-            }
-
-        } else if (round.status === "flying") {
+			updateBetPanels();
+		} else if (round.status === "flying") {
 
             flightStartedAt = round.started_at
                 ? new Date(round.started_at).getTime()
@@ -185,6 +324,9 @@ async function initialize() {
             updateWaiting();
         }
 
+        // Monitor for the next generated round when idle or crashed.
+        startRoundMonitor();
+
     } catch (error) {
         updateStage(
             null,
@@ -203,6 +345,7 @@ function startFlightAnimation() {
     clearInterval(flightTimer);
 
     startPending = false;
+	waitingForNextFlight = false;
 
     const statusDot =
         document.getElementById("statusDot");
@@ -233,14 +376,14 @@ function startFlightAnimation() {
         );
 
         updateStage(
-            currentMultiplier,
-
-            Object.values(bets).some(bet => bet.cashedOut)
-                ? "A virtual payout has been secured."
-                : "Flight in progress...",
-
-            "Flying"
-        );
+			currentMultiplier,
+			waitingForNextFlight
+				? "WAIT FOR NEXT FLIGHT"
+				: Object.values(bets).some(bet => bet.cashedOut)
+					? "A virtual payout has been secured."
+					: "Flight in progress...",
+			"Flying"
+		);
 
         updatePlane(currentMultiplier);
 
