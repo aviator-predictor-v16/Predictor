@@ -22,7 +22,7 @@
 	body {
 		background: var(--bg);
 		color: var(--text);
-		font-family: Arial, Helvetica, sans-serif;
+		font-family: montserrat;
 		min-height: 100vh;
 	}
 	button, input, select { font: inherit; }
@@ -41,7 +41,7 @@
 		display: flex;
 		align-items: center;
 		gap: 10px;
-		font-size: 21px;
+		font-size: 16px;
 		font-weight: 900;
 		letter-spacing: 1px;
 		white-space: nowrap;
@@ -65,7 +65,7 @@
 		display: flex;
 		align-items: center;
 		gap: 14px;
-		font-size: 12px;
+		font-size: 8px;
 		color: var(--muted);
 	}
 	.player-name { color: white; font-weight: bold; }
@@ -96,7 +96,7 @@
     }
 
     .game-heading h2 {
-        font-size: 18px !important;
+        font-size: 14px !important;
     }
 
     .game-heading .account-controls {
@@ -106,13 +106,13 @@
 
     .game-heading .currency-select {
         max-width: 58px;
-        font-size: 10px;
+        font-size: 6px;
     }
 
     .game-heading .balance-input {
         width: 75px;
         min-width: 65px;
-        font-size: 11px;
+        font-size: 7px;
     }
 }
 	
@@ -134,7 +134,7 @@
             padding: 8px 12px;
             background: #222a38;
             border-radius: 7px;
-            font-size: 12px;
+            font-size: 8px;
             font-weight: 800;
         }
 
@@ -181,13 +181,13 @@
 
         .position-left .action {
             color: var(--green);
-            font-size: 12px;
+            font-size: 8px;
             font-weight: 800;
         }
 
         .cash-out-odd {
             color: white;
-            font-size: 18px;
+            font-size: 14px;
             font-weight: 900;
         }
 
@@ -198,13 +198,13 @@
 
         .selected-currency {
             color: var(--muted);
-            font-size: 11px;
+            font-size: 9px;
             font-weight: 700;
         }
 
         .cash-out-amount {
             color: var(--green);
-            font-size: 19px;
+            font-size: 17px;
             font-weight: 900;
         }
 
@@ -219,7 +219,7 @@
             border-radius: 7px;
             background: #29323e;
             color: #c7d0df;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 900;
             cursor: pointer;
             transition: .2s;
@@ -289,16 +289,19 @@
     width: 125px;
     min-width: 85px;
     text-align: right;
-    font-size: 14px;
+    font-size: 12px;
 }
 .account-hint {
     display: block;
     text-align: right;
     margin-top: 3px;
     color: #777783;
-    font-size: 9px;
+    font-size: 7px;
 }
-.main { width: min(1200px, 95%); margin: 22px auto; }
+.main { 
+	width: min(1200px, 95%); 
+	margin: 22px auto; 
+	}
 .game-heading {
     display: flex;
     justify-content: space-between;
@@ -306,8 +309,8 @@
     margin-bottom: 16px;
     gap: 10px;
 }
-.game-heading h2 { font-size: 17px; letter-spacing: 1px; }
-.game-heading small { color: var(--muted); font-size: 11px; }
+.game-heading h2 { font-size: 15px; letter-spacing: 1px; }
+.game-heading small { color: var(--muted); font-size: 9px; }
 .history {
     display: flex;
     gap: 8px;
@@ -322,7 +325,7 @@
     color: #ddd;
     border-radius: 20px;
     padding: 6px 11px;
-    font-size: 11px;
+    font-size: 9px;
     white-space: nowrap;
 }
 .history-chip.low { color: #f45a69; }
@@ -364,14 +367,14 @@
     padding: 0 12px;
 }
 .multiplier {
-    font-size: clamp(45px, 9vw, 86px);
+    font-size: clamp(42px, 7vw, 83px);
     font-weight: 900;
     letter-spacing: -3px;
     text-shadow: 0 4px 25px rgba(0,0,0,.4);
 }
-.multiplier.waiting { font-size: 29px; letter-spacing: 0; }
+.multiplier.waiting { font-size: 27px; letter-spacing: 0; }
 .multiplier.crashed { color: var(--red); }
-.stage-message { color: #b9b9c3; font-size: 13px; margin-top: 9px; }
+.stage-message { color: #b9b9c3; font-size: 11px; margin-top: 9px; }
 .plane {
     position: absolute;
     width: 110px;
@@ -396,7 +399,7 @@
     padding: 12px;
     background: #1b1b22;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 9px;
 }
 .status-dot {
     display: inline-block;
@@ -406,78 +409,41 @@
     background: var(--green);
     margin-right: 5px;
 }*/
-.betting-area {
+/* WIDER ACTION BUTTON — MAINTAIN ORIGINAL HEIGHT */
+.bet-panel .grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-top: 16px;
-}
-.bet-panel {
-    background: var(--panel);
-    border: 1px solid #303039;
-    border-radius: 10px;
-    padding: 17px;
-    min-width: 0;
-}
-.panel-title {
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 16px;
-    display: flex;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
     gap: 8px;
+    align-items: center;
+    width: 100%;
+    padding: 0;
 }
-.panel-title span { color: var(--muted); font-weight: normal; font-size: 11px; }
-.stake-label { color: var(--muted); font-size: 11px; margin-bottom: 7px; }
-.stake-row { display: flex; gap: 7px; margin-bottom: 12px; }
-.stake-input {
+
+.bet-panel .grid-item {
+    min-width: 0;
+    width: 100%;
+}
+
+.bet-panel .action-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+}
+
+.bet-panel .action-button {
+    width: 100%;
+    height: 100px;
+    min-height: unset;
+    box-sizing: border-box;
+}
+
+.bet-panel .
+
+.bet-panel .stake-row,
+.bet-panel .quick-amounts {
     width: 100%;
     min-width: 0;
-    background: #111116;
-    border: 1px solid #3c3c46;
-    border-radius: 6px;
-    padding: 12px;
-    color: white;
-    outline: none;
-    font-size: 15px;
 }
-.stake-input:focus { border-color: var(--red); }
-.quick-amounts { display: flex; gap: 6px; margin-bottom: 14px; }
-.quick-amounts button {
-    flex: 1;
-    background: #303039;
-    color: #ddd;
-    border: 0;
-    padding: 8px 4px;
-    border-radius: 5px;
-    font-size: 11px;
-}
-.quick-amounts button:hover { background: #41414c; }
-.action-button {
-    width: 100%;
-    border: none;
-    border-radius: 7px;
-    padding: 16px 10px;
-    color: white;
-    background: var(--green);
-    font-weight: 900;
-    font-size: 14px;
-    letter-spacing: .5px;
-    transition: .2s;
-}
-.action-button:hover { filter: brightness(1.12); }
-.action-button.cashout { background: #ed9d22; color: #fff; }
-.action-button:disabled { background: #41414a; color: #999; cursor: not-allowed; }
-.bet-summary {
-    display: flex;
-    width: 100%;
-	background: none;
-}
-.bet-summary strong {
-	color: white;
-	text-align: right;
-	overflow-wrap: anywhere;
-	background: none; }
 .notice {
     margin-top: 15px;
     padding: 12px;
@@ -485,7 +451,7 @@
     border-left: 3px solid var(--red);
     border-radius: 5px;
     color: #c4c4cc;
-    font-size: 11px;
+    font-size: 9px;
     line-height: 1.6;
 }
 .toast {
@@ -497,7 +463,7 @@
     border: 1px solid #484851;
     padding: 13px 20px;
     border-radius: 8px;
-    font-size: 12px;
+    font-size: 10px;
     opacity: 0;
     pointer-events: none;
     transition: .25s;
@@ -512,17 +478,17 @@
     transform: translateY(0);
     pointer-events: auto;
 }
-.footer { text-align: center; color: #696974; font-size: 10px; padding: 25px 10px; }
+.footer { text-align: center; color: #696974; font-size: 8px; padding: 25px 10px; }
 
 @media(max-width:650px) {
     .topbar { padding: 10px 3%; align-items: flex-start; }
-    .brand { font-size: 15px; gap: 7px; }
-    .brand-icon { width: 30px; height: 30px; font-size: 16px; }
-    .player-info { gap: 7px; font-size: 10px; }
+    .brand { font-size: 13px; gap: 7px; }
+    .brand-icon { width: 30px; height: 30px; font-size: 14px; }
+    .player-info { gap: 7px; font-size: 8px; }
     .player-date { display: none; }
     .account-controls { padding: 5px; gap: 3px; }
-    .currency-select { max-width: 75px; font-size: 10px; }
-    .balance-input { width: 90px; min-width: 70px; font-size: 12px; }
+    .currency-select { max-width: 75px; font-size: 8px; }
+    .balance-input { width: 90px; min-width: 70px; font-size: 10px; }
     .main { width: 96%; margin-top: 13px; }
     .game-stage { min-height: 280px; }
     .betting-area { gap: 8px; }
@@ -537,7 +503,7 @@
 
             .top span {
                 padding: 7px 10px;
-                font-size: 11px;
+                font-size: 9px;
             }
 
 }
@@ -576,7 +542,7 @@ body {
 }
 .brand {
     gap: 8px;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     letter-spacing: -.5px;
 }
@@ -588,14 +554,14 @@ body {
 }
 .brand span {
     color: #ed3144;
-    font-size: 15px;
+    font-size: 13px;
     letter-spacing: .1px;
     margin-left: 2px;
 }
 .player-info {
     gap: 10px;
     color: #9aa6ac;
-    font-size: 12px;
+    font-size: 10px;
 }
 .player-name { color: #f5f7fa; }
 .account-controls {
@@ -615,12 +581,12 @@ body {
     margin-bottom: 8px;
 }
 .game-heading h2 {
-    font-size: 17px;
+    font-size: 15px;
     letter-spacing: 0;
 }
 .game-heading small {
     color: #8e9aa1;
-    font-size: 10px;
+    font-size: 8px;
 }
 .history {
     background: #10161b;
@@ -636,7 +602,7 @@ body {
     border: 0;
     border-radius: 4px;
     padding: 5px 8px;
-    font-size: 10px;
+    font-size: 8px;
     font-weight: 700;
     color: #b8c2c8;
 }
@@ -693,12 +659,12 @@ body {
 }
 .multiplier {
     color: #dceeff;
-    font-size: clamp(45px, 8vw, 82px);
+    font-size: clamp(43px, 6vw, 80px);
     text-shadow: 0 0 26px rgba(42, 132, 255, .55);
     letter-spacing: -2px;
 }
 .multiplier.waiting {
-    font-size: 25px;
+    font-size: 23px;
     color: #d2dbe2;
     letter-spacing: 0;
 }
@@ -708,7 +674,7 @@ body {
 }
 .stage-message {
     color: #a5b3bd;
-    font-size: 12px;
+    font-size: 10px;
 }
 .plane {
     width: 100px;
@@ -724,7 +690,7 @@ body {
     border-top: 0;
     padding: 10px 12px;
     color: #89969e;
-    font-size: 10px;
+    font-size: 8px;
 }
 .status-dot { background: #00d96f; }
 .betting-area {
@@ -742,13 +708,13 @@ body {
     margin-bottom: 10px;
     padding: 0 3px 8px;
     border-bottom: 1px solid rgba(255,255,255,.08);
-    font-size: 12px;
+    font-size: 10px;
     color: #f1f4f5;
 }
 .panel-title span { color: #a8b5bb; }
 .stake-label {
     color: #b2bec4;
-    font-size: 10px;
+    font-size: 8px;
     margin-bottom: 5px;
 }
 .stake-row { margin-bottom: 8px; }
@@ -757,7 +723,7 @@ body {
     border: 1px solid #425057;
     border-radius: 7px;
     padding: 10px;
-    font-size: 14px;
+    font-size: 12px;
 }
 .stake-input:focus { border-color: #00d96f; }
 .quick-amounts {
@@ -770,7 +736,7 @@ body {
     border: 1px solid #4b5a60;
     border-radius: 6px;
     padding: 7px 3px;
-    font-size: 10px;
+    font-size: 8px;
     font-weight: 700;
 }
 .quick-amounts button:hover {
@@ -781,7 +747,7 @@ body {
     padding: 13px 9px;
     background: #00d96f;
     color: #fff;
-    font-size: 13px;
+    font-size: 10px;
     font-weight: 900;
     letter-spacing: 0;
     box-shadow: none;
@@ -797,9 +763,19 @@ body {
 .bet-summary {
     margin-top: 9px;
     color: #b0bcc2;
-    font-size: 10px;
+    font-size: 8px;
+	text-align: center;
+	display: grid;
 }
-.bet-summary strong { color: #fff; }
+
+.betMetricValue{
+	width: 100%;
+	font-weigth: 100;
+}
+
+.bet-summary strong { 
+color: #fff;
+	text-align: center; }
 .notice {
     margin-top: 8px;
     padding: 12px;
@@ -808,7 +784,7 @@ body {
     border-left: 3px solid #00d96f;
     border-radius: 10px;
     color: #34443d;
-    font-size: 10px;
+    font-size: 8px;
     line-height: 1.5;
 }
 .toast {
@@ -826,12 +802,12 @@ body {
         background: #05070b;
         align-items: center;
     }
-    .brand { font-size: 19px; gap: 6px; }
-    .brand span { font-size: 13px; }
-    .player-info { gap: 7px; font-size: 10px; }
+    .brand { font-size: 17px; gap: 6px; }
+    .brand span { font-size: 10px; }
+    .player-info { gap: 7px; font-size: 8px; }
     .account-controls { padding: 4px 6px; }
-    .currency-select { max-width: 60px; font-size: 10px; }
-    .balance-input { width: 72px; min-width: 62px; font-size: 11px; }
+    .currency-select { max-width: 60px; font-size: 8px; }
+    .balance-input { width: 72px; min-width: 62px; font-size: 9px; }
     .main { width: 98%; margin-top: 8px; }
     .game-heading { margin-bottom: 6px; }
     .history { min-height: 32px; padding: 5px 7px; }
@@ -864,35 +840,35 @@ body {
 :root{--shell:#062733;--shell-deep:#041d27;--accent:#24b900;--accent-hover:#31d20a;--plane-color:#f0184b;--game-glow:rgba(0,91,255,.24)}
 body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
 .topbar{background:var(--shell-deep);border-bottom:1px solid #1c3b45;min-height:62px;padding:9px 3%}
-.brand{display:flex;align-items:center;gap:8px;font-size:43px;font-weight:900}
+.brand{display:flex;align-items:center;gap:8px;font-size:40px;font-weight:900}
 .brand-icon{display:none}
-.platform-brand{color:#fff!important;font-size:35px;font-style:italic;font-weight:900}
-.brand-game{color:#f12d48!important;font-size:19px;font-style:italic;font-weight:800}
-.platform-theme-select{max-width:20px;background:#123846;color:#eaf3f6;border:1px solid #245160;border-radius:7px;padding:5px 3px;font-size:4px}
+.platform-brand{color:#fff!important;font-size:32px;font-style:italic;font-weight:900}
+.brand-game{color:#f12d48!important;font-size:16px;font-style:italic;font-weight:800}
+.platform-theme-select{max-width:20px;background:#123846;color:#eaf3f6;border:1px solid #245160;border-radius:7px;padding:5px 3px;font-size:2px}
 .platform-theme-select option{background:#10232b;color:#fff}
 .account-controls{background:#0b303d;border:1px solid #1a4b5a;border-radius:8px}
 .currency-select,.balance-input{color:var(--accent-hover)}
 .account-hint{color:#78949e}
 .main{width:min(1200px,97%);margin:12px auto;display:grid;grid-template-columns:minmax(225px,29%) minmax(0,1fr);grid-template-areas:"heading heading" "history stage" "history status" "history bets" "notice notice";gap:7px 9px}
-.game-heading{grid-area:heading;margin:0;min-height:27px}.game-heading h2{font-size:16px;color:#f12d48;letter-spacing:0}.game-heading small{color:#a6b9c0;font-size:10px}
+.game-heading{grid-area:heading;margin:0;min-height:27px}.game-heading h2{font-size:14px;color:#f12d48;letter-spacing:0}.game-heading small{color:#a6b9c0;font-size:8px}
 .history{grid-area:history;min-height:420px;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;background:#17191c;border:1px solid #2b3034;border-radius:14px;overflow:auto}
-.history-chip{display:block;width:100%;text-align:left;background:#222528;border:1px solid #292d30;border-radius:7px;color:#c7d0d4;padding:8px 10px;font-size:11px}
+.history-chip{display:block;width:100%;text-align:left;background:#222528;border:1px solid #292d30;border-radius:7px;color:#c7d0d4;padding:8px 10px;font-size:9px}
 .history-chip:first-child{text-align:center;background:#303438;color:#e9eef0;font-weight:700}.history-chip.low{color:#f04c61}.history-chip.high{color:#8b68e8}
 .game-stage{grid-area:stage;min-height:250px;border:1px solid #292d31;border-radius:15px;background:radial-gradient(ellipse at 55% 53%,var(--game-glow),transparent 43%),repeating-conic-gradient(from 250deg at 50% 50%,#101113 0deg 11deg,#08090a 11deg 22deg);overflow:hidden}
 .stage-grid{display:none}.flight-path{left:0;bottom:0;width:100%;height:62%;border:0;border-radius:0;transform:none;background:rgba(220,26,57,.56);clip-path:polygon(0 96%,12% 89%,26% 79%,40% 66%,54% 52%,68% 36%,82% 15%,82% 100%,0 100%)}
 .flight-path:after{content:"";position:absolute;inset:0;background:var(--plane-color);clip-path:polygon(0 94%,12% 87%,26% 77%,40% 64%,54% 50%,68% 34%,82% 13%,82% 15%,68% 37%,54% 53%,40% 67%,26% 80%,12% 90%,0 97%)}
-.multiplier{color:#d9eaff;text-shadow:0 0 24px rgba(36,126,255,.55);letter-spacing:-2px}.multiplier.waiting{color:#e1e7ec;font-size:23px;letter-spacing:0}.multiplier.crashed{color:#f12d48}
-.stage-message{color:#a4b2ba;font-size:11px}.plane{width:90px;height:58px;filter:drop-shadow(0 0 8px rgba(240,24,75,.35))}.plane svg path:first-child{fill:var(--plane-color)}.plane svg path:nth-child(2){fill:#ff607d}.plane svg path:nth-child(3){fill:#b70f36}
-.status-line{grid-area:status;background:#17191c;border:1px solid #292d31;border-radius:8px;padding:8px 11px;color:#929da3;font-size:10px}.status-dot{background:var(--accent)}
+.multiplier{color:#d9eaff;text-shadow:0 0 24px rgba(36,126,255,.55);letter-spacing:-2px}.multiplier.waiting{color:#e1e7ec;font-size:20px;letter-spacing:0}.multiplier.crashed{color:#f12d48}
+.stage-message{color:#a4b2ba;font-size:9px}.plane{width:90px;height:58px;filter:drop-shadow(0 0 8px rgba(240,24,75,.35))}.plane svg path:first-child{fill:var(--plane-color)}.plane svg path:nth-child(2){fill:#ff607d}.plane svg path:nth-child(3){fill:#b70f36}
+.status-line{grid-area:status;background:#17191c;border:1px solid #292d31;border-radius:8px;padding:8px 11px;color:#929da3;font-size:8px}.status-dot{background:var(--accent)}
 .betting-area{grid-area:bets;margin:0;gap:7px}.bet-panel{min-width:0;background:#17191c;border:1px solid #292d31;border-radius:14px;padding:12px;box-shadow:none}
-.panel-title{justify-content:center;margin-bottom:10px;padding:7px 12px;background:#2a2d31;border:1px solid #34393d;border-radius:18px;font-size:11px}.panel-title span{color:#a8b2b7}
-.stake-label{color:#aab4ba;font-size:10px}.stake-input{background:#202326;border:1px solid #343a3e;border-radius:7px;padding:10px}.stake-input:focus{border-color:var(--accent)}
-.quick-amounts{gap:5px;margin-bottom:9px}.quick-amounts button{background:transparent;border:0;color:#aab5bb;border-radius:5px;padding:6px 2px;font-size:10px}.quick-amounts button:hover{background:#292e32}
-.action-button{background:var(--accent);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:13px 8px;font-size:14px;font-weight:800;letter-spacing:0;box-shadow:0 3px 12px rgba(0,0,0,.25)}.action-button:hover{background:var(--accent-hover)}.action-button.cashout{background:#ff9700;color:#fff}.action-button:disabled{background:#454b4f;color:#a7b0b4}
-.bet-summary{color:#fff;font-size:10px;margin-top:9px; background: none;}.bet-summary strong{color:#eaf0f3}
-.notice{grid-area:notice;margin-top:1px;background:#17191c;border:1px solid #292d31;border-left:3px solid var(--accent);border-radius:9px;color:#aeb8bd;font-size:10px}
-@media(max-width:760px){.topbar{padding:9px 2%;gap:8px}.brand{gap:5px;font-size:20px;flex-wrap:wrap}.platform-brand{font-size:31px}.brand-game{font-size:16px}.platform-theme-select{max-width:14px;font-size:10px}.player-info{gap:6px;font-size:10px}.account-controls{padding:4px 5px}.currency-select{max-width:57px;font-size:10px}.balance-input{width:68px;min-width:55px;font-size:11px}.main{width:98%;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "stage" "status" "bets" "history" "notice";gap:6px;margin-top:8px}.game-stage{min-height:250px}.history{min-height:72px;max-height:150px;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-radius:10px}.history-chip{width:auto;min-width:max-content;text-align:center}.history-chip:first-child{min-width:max-content}.betting-area{grid-template-columns:1fr 1fr}.bet-panel{padding:9px}.panel-title{padding:6px 7px;margin-bottom:8px}.quick-amounts{gap:2px}.quick-amounts button{font-size:9px}.action-button{padding:12px 5px;font-size:12px; color: #fff;}.notice{padding:10px}}
-@media(max-width:430px){.topbar{flex-wrap:wrap;align-items:center}.brand{width:100%;justify-content:space-between}.player-info{width:100%;justify-content:space-between}.betting-area{grid-template-columns:1fr 1fr}.game-stage{min-height:225px}.multiplier{font-size:44px}}
+.panel-title{justify-content:center;margin-bottom:10px;padding:7px 12px;background:#2a2d31;border:1px solid #34393d;border-radius:18px;font-size:9px}.panel-title span{color:#a8b2b7}
+.stake-label{color:#aab4ba;font-size:8px}.stake-input{background:#202326;border:1px solid #343a3e;border-radius:7px;padding:10px}.stake-input:focus{border-color:var(--accent)}
+.quick-amounts{gap:5px;margin-bottom:9px}.quick-amounts button{background:transparent;border:0;color:#aab5bb;border-radius:5px;padding:6px 2px;font-size:8px}.quick-amounts button:hover{background:#292e32}
+.action-button{background:var(--accent);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:13px 8px;font-size:12px;font-weight:800;letter-spacing:0;box-shadow:0 3px 12px rgba(0,0,0,.25)}.action-button:hover{background:var(--accent-hover)}.action-button.cashout{background:#ff9700;color:#fff}.action-button:disabled{background:#454b4f;color:#a7b0b4}
+.bet-summary{color:#fff;font-size:8px;margin-top:9px; background: none;}.bet-summary strong{color:#eaf0f3}
+.notice{grid-area:notice;margin-top:1px;background:#17191c;border:1px solid #292d31;border-left:3px solid var(--accent);border-radius:9px;color:#aeb8bd;font-size:8px}
+@media(max-width:760px){.topbar{padding:9px 2%;gap:8px}.brand{gap:5px;font-size:18px;flex-wrap:wrap}.platform-brand{font-size:31px}.brand-game{font-size:16px}.platform-theme-select{max-width:14px;font-size:8px}.player-info{gap:6px;font-size:8px}.account-controls{padding:4px 5px}.currency-select{max-width:57px;font-size:8px}.balance-input{width:68px;min-width:55px;font-size:9px}.main{width:98%;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "stage" "status" "bets" "history" "notice";gap:6px;margin-top:8px}.game-stage{min-height:250px}.history{min-height:72px;max-height:150px;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-radius:10px}.history-chip{width:auto;min-width:max-content;text-align:center}.history-chip:first-child{min-width:max-content}.betting-area{grid-template-columns:1fr 1fr}.bet-panel{padding:9px}.panel-title{padding:6px 7px;margin-bottom:8px}.quick-amounts{gap:2px}.quick-amounts button{font-size:7px}.action-button{padding:12px 5px;font-size:10px; color: #fff;}.notice{padding:10px}}
+@media(max-width:430px){.topbar{flex-wrap:wrap;align-items:center}.brand{width:100%;justify-content:space-between}.player-info{width:100%;justify-content:space-between}.betting-area{grid-template-columns:1fr 1fr}.game-stage{min-height:225px}.multiplier{font-size:40px}}
 
 
 /* Stake field: clean amount display without browser +/- steppers */
@@ -1077,15 +1053,18 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
 .stake-row {
     display: flex;
     align-items: stretch;
-    gap: 7px;
+    gap: 5px;
+	background-color: #13131a;
+	padding: 2px;
+	border-radius: 11px;
 }
 
 .stake-adjust-btn {
-    width: 42px;
-    min-width: 42px;
+    width: 28px;
+    min-width: 28px;
     border: 1px solid #40515a;
-    border-radius: 7px;
-    background: #303d44;
+    border-radius: 11px;
+    background: #31313a;
     color: #fff;
     font-size: 23px;
     font-weight: bold;
@@ -1098,10 +1077,190 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
 }
 
 .stake-input {
+	padding: 0;
+	font-weight: bolder;
     flex: 1;
     width: 100%;
-    min-width: 0;
+    min-width: 30%;
     text-align: center;
+}
+
+.panel-title{
+	color: #fff;
+	width: 50%;
+	display: flex;
+	gap: 18px;
+	color: #fff;
+	text-transform: capitalize;
+	font-size: 14px;
+	margin: auto;
+	margin-bottom: 3px;
+	background-color: #19191f;
+	padding: 5px;
+}
+
+.title-text1{
+	background-color: #0c1f29;
+	width: 50%;
+	justify-content: center;
+	padding: 5px;
+	border-radius: 10px;
+	font-weight: 100%;
+}
+
+.title-text2{
+	width: 50%;
+	justify-content: right;	
+	padding: 5px;
+}
+
+.amount-grid{
+	display: grid;
+	grid-template-columns: auto auto;
+}
+
+.selection-amount{
+	background-color: #19191f;
+	font-size: 14px;
+	background-color: #19191f;
+}
+
+/* BET SUMMARY — CENTERED, REGULAR WEIGHT, SLIGHTLY LARGER */
+/* BET SUMMARY — CENTERED INSIDE THE BUTTON */
+
+.bet-panel .action-button .bet-summary {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 100;
+    line-height: 1.3;
+    text-transform: capitalize;
+}
+
+.bet-panel .action-button .bet-summary span {
+    font-size: inherit;
+    font-weight: 400;
+    color: inherit;
+}
+
+
+/* CURRENCY MOBILE MENU */
+
+.currency-dropdown {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 100;
+}
+
+.currency-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 105px;
+    padding: 10px 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+    background: #19191f;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.currency-menu-button i {
+    font-size: 10px;
+    color: #aaa;
+}
+
+.currency-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 145px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 6px;
+    background: #19191f;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    display: none;
+    z-index: 9999;
+}
+
+.currency-menu.open {
+    display: block;
+}
+
+.currency-menu button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #ddd;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.currency-menu button:hover,
+.currency-menu button.active {
+    background: rgba(0,180,255,0.15);
+    color: #00b4ff;
+}
+
+
+
+/* QUICK AMOUNT BUTTONS */
+
+.quick-amounts {
+    padding: 2px;
+    border-radius: 9px;
+    background: #17191f;
+    gap: 3px;
+}
+
+.quick-amounts button {
+    min-height: 23px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 6px;
+    background: #292c34;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.quick-amounts button:hover:not(:disabled) {
+    background: #343b48;
+    border-color: #00b4ff;
+}
+
+.quick-amounts button:disabled {
+    opacity: 0.5;
+}
+
+/* BET PANEL TEXT */
+
+.bet-panel .panel-title,
+.bet-panel .action-label,
+.bet-panel .bet-summary,
+.bet-panel .stake-label,
+.bet-panel .stake-row,
+.bet-panel .quick-amounts {
+    text-transform: none;
 }
 
 </style>
@@ -1696,24 +1855,56 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
     </h2>
 
     <div class="account-controls">
-        <select class="currency-select" id="currencySelect" aria-label="Display currency">
-            <option value="NGN">₦ NGN</option>
-            <option value="USD">$ USD</option>
-            <option value="GBP">£ GBP</option>
-            <option value="GHS">GH₵ GHS</option>
-            <option value="ZAR">R ZAR</option>
-            <option value="UGX">UGX</option>
-            <option value="BWP">BWP</option>
-            <option value="CFA">CFA</option>
-            <option value="ARS">ARS</option>
-            <option value="INR">INR</option>
-        </select>
-
+       
         <input class="balance-input" id="balanceInput" type="number"
                min="0" step="any" value="200000"
                aria-label="Editable virtual balance">
-    </div>
-</div>
+		
+		
+    </div> 
+	
+		
+	<select class="currency-select" id="currencySelect" aria-label="Display currency" hidden>
+		<option value="NGN">₦ NGN</option>
+		<option value="USD">$ USD</option>
+		<option value="GBP">£ GBP</option>
+		<option value="GHS">GH₵ GHS</option>
+		<option value="ZAR">R ZAR</option>
+		<option value="UGX">UGX</option>
+		<option value="BWP">BWP</option>
+		<option value="CFA">CFA</option>
+		<option value="ARS">ARS</option>
+		<option value="INR">INR</option>
+	</select>
+
+	<div class="currency-dropdown">
+		<button
+			type="button"
+			class="currency-menu-button"
+			id="currencyMenuButton"
+			aria-expanded="false"
+			aria-controls="currencyMenu"
+		>
+			₦ NGN
+			<i class="fas fa-chevron-down"></i>
+		</button>
+
+		<div class="currency-menu" id="currencyMenu">
+			<button type="button" data-currency="NGN">₦ NGN</button>
+			<button type="button" data-currency="USD">$ USD</button>
+			<button type="button" data-currency="GBP">£ GBP</button>
+			<button type="button" data-currency="GHS">GH₵ GHS</button>
+			<button type="button" data-currency="ZAR">R ZAR</button>
+			<button type="button" data-currency="UGX">UGX</button>
+			<button type="button" data-currency="BWP">BWP</button>
+			<button type="button" data-currency="CFA">CFA</button>
+			<button type="button" data-currency="ARS">ARS</button>
+			<button type="button" data-currency="INR">INR</button>
+		</div>
+	</div>
+
+
+	</div>
 
 	<div class="top" id="oddsTicker">
 		<span class="color-blue">1.31x</span>
@@ -1790,8 +1981,11 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 
     <section class="betting-area">
         <div class="bet-panel">
-            <div class="panel-title">BET <span>AUTO</span></div>
-            <div class="stake-label" id="stakeLabel1"><!--BET AMOUNT (₦)--></div>
+            <div class="panel-title">
+				<span class="title-text1"><b>Bet</b></span> 
+				<span class="title-text2">Auto</span>
+			</div>
+           <div class="stake-label hidden" id="stakeLabel1"></div>
 
 			<div class="grid">
 				<div class="grid-item">
@@ -1806,22 +2000,23 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 								onclick="adjustStake(1, 500)">+</button>
 					</div>
 					<div class="quick-amounts amount-grid" id="quickAmounts1">
-						<button type="button" class="selection-amount" data-amount="50" onclick="setStake(1,50)">₦50</button>
-						<button type="button" class="selection-amount" data-amount="100" onclick="setStake(1,100)">₦100</button>
-						<button type="button" class="selection-amount" data-amount="500" onclick="setStake(1,500)">₦500</button>
-						<button type="button" class="selection-amount" data-amount="1000" onclick="setStake(1,1000)">₦1000</button>
+						<button type="button" class="selection-amount" data-amount="50" onclick="setStake(1,50)">50</button>
+						<button type="button" class="selection-amount" data-amount="100" onclick="setStake(1,200)">200</button>
+						<button type="button" class="selection-amount" data-amount="500" onclick="setStake(1,500)">500</button>
+						<button type="button" class="selection-amount" data-amount="1000" onclick="setStake(1,1000)">1000</button>
 
 					</div>
 				</div>
 				<div class="grid-item">
-					<button class="action-button"
-							id="action1"
+					
+					<button class="action-button" id="action1"
 							type="button"
 							onclick="handlePanelAction(1)">
-						<span class="action-label" id="actionLabel1">BET</span>
+
+						<span class="action-label" id="actionLabel1">Bet</span>
+
 						<span class="bet-summary">
-							<span class="hidden" id="betMetricLabel1">STAKE</span>
-							<span id="betMetricValue1">₦1,000.00</span>
+							<strong id="betMetricValue1">1,000.00 ₦</strong>
 						</span>
 
 					</button>
@@ -1831,8 +2026,11 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
         </div>
 
         <div class="bet-panel">
-            <div class="panel-title">BET<span>AUTO</span></div>
-            <div class="stake-label" id="stakeLabel2"><!--BET AMOUNT (₦)--></div>
+            <div class="panel-title">
+				<span class="title-text1"><b>Bet</b></span> 
+				<span class="title-text2">Auto</span>
+			</div>
+            <div class="stake-label hidden" id="stakeLabel2"></div>
 
 			<div class="grid">
 				<div class="grid-item">
@@ -1847,24 +2045,26 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 								onclick="adjustStake(2, 500)">+</button>
 					</div>
 					<div class="quick-amounts amount-grid" id="quickAmounts2">
-						<button type="button" class="selection-amount" data-amount="50" onclick="setStake(2,50)">₦50</button>
-						<button type="button" class="selection-amount" data-amount="100" onclick="setStake(2,100)">₦100</button>
-						<button type="button" class="selection-amount" data-amount="500" onclick="setStake(2,500)">₦500</button>
-						<button type="button" class="selection-amount" data-amount="1000" onclick="setStake(2,1000)">₦1000</button>
+						<button type="button" class="selection-amount" data-amount="50" onclick="setStake(2,50)">50</button>
+						<button type="button" class="selection-amount" data-amount="100" onclick="setStake(2,200)">200</button>
+						<button type="button" class="selection-amount" data-amount="500" onclick="setStake(2,500)">500</button>
+						<button type="button" class="selection-amount" data-amount="1000" onclick="setStake(2,1000)">1,000</button>
 					</div>
 				</div>
 				<div class="grid-item">
-					<button class="action-button"
-							id="action2"
+					
+					
+					<button class="action-button" id="action2"
 							type="button"
 							onclick="handlePanelAction(2)">
-						<span class="action-label" id="actionLabel2">BET</span>
-						<span class="bet-summary">
-							<span class="hidden" id="betMetricLabel2">STAKE</span>
-							<span id="betMetricValue2">₦1,000.00</span>
-						</span>
-					</button>
 
+						<span class="action-label" id="actionLabel2">Bet</span>
+
+						<span class="bet-summary">
+							<strong id="betMetricValue2">1,000.00 ₦</strong>
+						</span>
+
+					</button>
 
 				</div>
 			</div>

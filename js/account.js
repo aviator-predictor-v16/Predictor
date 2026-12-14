@@ -84,58 +84,46 @@ function updateBalance() {
     updateMoneyLabels();
 }
 
+
 function updateMoneyLabels() {
     [1, 2].forEach(panel => {
         const bet = bets[panel];
-
-        const label = document.getElementById("betMetricLabel" + panel);
         const value = document.getElementById("betMetricValue" + panel);
         const input = document.getElementById("stake" + panel);
 
-        if (!bet || !label || !value || !input) return;
+        if (!bet || !value || !input) return;
 
-        let metricLabel = "STAKE";
         let metricValue = bet.placed
             ? bet.amount
             : Number(input.value || 0);
 
         if (bet.placed && bet.cashedOut) {
-            metricLabel = "AMOUNT WON";
             metricValue = bet.payout;
-
         } else if (bet.placed && round?.status === "crashed") {
-            metricLabel = "AMOUNT LOST";
             metricValue = bet.amount;
-
         } else if (bet.placed && round?.status === "flying") {
-            metricLabel = "CURRENT WIN";
             metricValue = bet.amount * currentMultiplier;
         }
 
-        label.textContent = metricLabel;
-        value.textContent = money(metricValue);
+        value.textContent = `${currency} ${Number(metricValue).toLocaleString("en-US", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        })}`;
     });
 
+    // Quick amounts: digits only, without currency symbols or codes.
     document.querySelectorAll(".quick-amounts button").forEach(button => {
         const amount = Number(button.dataset.amount || 0);
 
         if (Number.isFinite(amount)) {
-            button.textContent =
-                currencySymbol() + compactAmount(amount);
+            button.textContent = amount.toLocaleString("en-US", {
+                maximumFractionDigits: 0
+            });
         }
     });
-
-    const stakeLabel1 = document.getElementById("stakeLabel1");
-    const stakeLabel2 = document.getElementById("stakeLabel2");
-
-    if (stakeLabel1) {
-        stakeLabel1.textContent = "BET AMOUNT (" + currency + ")";
-    }
-
-    if (stakeLabel2) {
-        stakeLabel2.textContent = "BET AMOUNT (" + currency + ")";
-    }
 }
+
+
 
 function setStake(panel, amount) {
     const input = document.getElementById("stake" + panel);
@@ -169,15 +157,38 @@ function adjustStake(panel, amount) {
 }
 
 // Currency selector
+
 function initializeCurrencySelector() {
     const currencySelect = document.getElementById("currencySelect");
+    const currencyButton = document.getElementById("currencyMenuButton");
+    const currencyMenu = document.getElementById("currencyMenu");
 
     if (!currencySelect) {
         console.warn("Currency selector was not found.");
         return;
     }
 
+    function syncCurrencyMenu() {
+        if (currencyButton) {
+            const option = currencySelect.options[currencySelect.selectedIndex];
+
+            currencyButton.textContent = option
+                ? option.textContent
+                : currency;
+        }
+
+        if (currencyMenu) {
+            currencyMenu.querySelectorAll("[data-currency]").forEach(item => {
+                item.classList.toggle(
+                    "active",
+                    item.dataset.currency === currency
+                );
+            });
+        }
+    }
+
     currencySelect.value = currency;
+    syncCurrencyMenu();
 
     currencySelect.addEventListener("change", function () {
         if (!CURRENCIES[this.value]) return;
@@ -186,8 +197,47 @@ function initializeCurrencySelector() {
 
         saveAccount();
         updateMoneyLabels();
+        syncCurrencyMenu();
     });
+
+    if (currencyButton && currencyMenu) {
+        currencyButton.addEventListener("click", event => {
+            event.stopPropagation();
+
+            const isOpen = currencyMenu.classList.toggle("open");
+
+            currencyButton.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        currencyMenu.querySelectorAll("[data-currency]").forEach(item => {
+            item.addEventListener("click", () => {
+                const selected = item.dataset.currency;
+
+                if (!CURRENCIES[selected]) return;
+
+                currencySelect.value = selected;
+
+                currencySelect.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+
+                currencyMenu.classList.remove("open");
+                currencyButton.setAttribute("aria-expanded", "false");
+            });
+        });
+
+        document.addEventListener("click", event => {
+            if (
+                !currencyMenu.contains(event.target) &&
+                !currencyButton.contains(event.target)
+            ) {
+                currencyMenu.classList.remove("open");
+                currencyButton.setAttribute("aria-expanded", "false");
+            }
+        });
+    }
 }
+
 
 // Initialize when the document is ready
 if (document.readyState === "loading") {

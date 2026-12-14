@@ -375,13 +375,13 @@ function updateBetPanels() {
         if (bet.placed) {
 
             if (bet.cashedOut) {
-                buttonLabel.textContent = "CASHED OUT";
+                buttonLabel.textContent = "Cashed Out";
 
                 button.disabled = true;
                 button.onclick = null;
 
             } else if (round?.status === "ready") {
-                buttonLabel.textContent = "CANCEL";
+                buttonLabel.textContent = "Cancel";
 
                 button.classList.add("cancel");
 
@@ -389,7 +389,7 @@ function updateBetPanels() {
                 button.onclick = () => cancelBet(panel);
 
             } else if (round?.status === "flying") {
-                buttonLabel.textContent = "CASH OUT";
+                buttonLabel.textContent = "Cash Out";
 
                 button.classList.add("cashout");
 
@@ -397,7 +397,7 @@ function updateBetPanels() {
                 button.onclick = () => cashOut(panel);
 
             } else if (round?.status === "crashed") {
-                buttonLabel.textContent = "LOST";
+                buttonLabel.textContent = "Lost";
 
                 button.classList.add("cancel");
 
@@ -405,7 +405,7 @@ function updateBetPanels() {
                 button.onclick = null;
 
             } else {
-                buttonLabel.textContent = "BET PLACED";
+                buttonLabel.textContent = "Bet Placed";
 
                 button.disabled = true;
                 button.onclick = null;
@@ -423,7 +423,7 @@ function updateBetPanels() {
 			const isReady = round?.status === "ready";
 			const isFlying = round?.status === "flying";
 
-			buttonLabel.textContent = "BET";
+			buttonLabel.textContent = "Bet";
 
 			button.disabled = !isReady && !isFlying;
 
@@ -463,3 +463,72 @@ function updateWaiting() {
 
     updateBetPanels();
 }
+
+
+
+/* =========================================================
+   RANDOM STAGE PLAYERS
+   ========================================================= */
+
+function updateRandomPlayers() {
+    const playerCount = document.querySelector(".random-player-digits");
+    const avatarContainer = document.querySelector(".player-avatars");
+
+    // Random player count between 29 and 5,434.
+    if (playerCount) {
+        const count = Math.floor(Math.random() * (5434 - 29 + 1)) + 29;
+
+        playerCount.textContent = count.toLocaleString("en-US");
+    }
+
+    // Randomly rotate the three player avatars.
+    if (avatarContainer) {
+        const avatarPool = [
+            "men/32", "women/44", "men/75",
+            "women/68", "men/46", "women/21",
+            "men/85", "women/12", "men/91",
+            "women/32", "men/59", "women/76",
+            "men/14", "women/53", "men/22",
+            "women/90", "men/11", "women/29"
+        ];
+
+        const selected = [];
+
+        while (selected.length < 3) {
+            const candidate = avatarPool[
+                Math.floor(Math.random() * avatarPool.length)
+            ];
+
+            if (!selected.includes(candidate)) {
+                selected.push(candidate);
+            }
+        }
+
+        const avatars = avatarContainer.querySelectorAll(".player-avatar");
+
+        avatars.forEach((avatar, index) => {
+            if (!selected[index]) return;
+
+            avatar.style.opacity = "0";
+
+            setTimeout(() => {
+                avatar.src =
+                    `https://randomuser.me/api/portraits/${selected[index]}.jpg`;
+
+                avatar.onload = () => {
+                    avatar.style.opacity = "1";
+                };
+
+                avatar.onerror = () => {
+                    avatar.style.opacity = "1";
+                };
+            }, 250);
+        });
+    }
+}
+
+// Initial update.
+updateRandomPlayers();
+
+// Refresh the displayed players periodically.
+setInterval(updateRandomPlayers, 6000);
