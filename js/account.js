@@ -105,10 +105,10 @@ function updateMoneyLabels() {
             metricValue = bet.amount * currentMultiplier;
         }
 
-        value.textContent = `${currency} ${Number(metricValue).toLocaleString("en-US", {
+        value.textContent = `${Number(metricValue).toLocaleString("en-US", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
-        })}`;
+        })} ${currency} `;
     });
 
     // Quick amounts: digits only, without currency symbols or codes.

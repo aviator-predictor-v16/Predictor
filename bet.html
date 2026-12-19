@@ -136,35 +136,199 @@ button {
    HEADER AND DESKTOP GRID CORRECTIONS
 ========================================== */
 
+
+/* ==========================================
+   AVIATOR — COMPACT PREMIUM HEADER
+========================================== */
+
 .game-heading {
+    grid-area: heading;
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     width: 100%;
     min-width: 0;
-    gap: 12px;
+    min-height: 46px;
+    padding: 6px 12px;
+    gap: 10px;
+
+    background: #08090b;
+    border: 1px solid #25272c;
+    border-radius: 11px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.25);
+}
+
+/* BRAND */
+
+@font-face {
+    font-family: "AviatorDisplay";
+    src: url("fonts/BarlowCondensed-BlackItalic.ttf") format("truetype");
+    font-weight: 900;
+    font-style: italic;
+    font-display: swap;
 }
 
 .game-title {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
+    gap: 8px;
     margin: 0;
-    color: #ed1c35;
-    font-size: 22px;
+    color: #ed2939; 
+	font-family: "AviatorDisplay", sans-serif;
     font-weight: 900;
     font-style: italic;
+    letter-spacing: -0.5px;
 }
 
+.game-title img {
+    display: block;
+    width: 32px !important;
+    height: 32px !important;
+    object-fit: contain;
+}
+
+/* RIGHT SIDE CONTROLS */
 .account-controls {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 10px;
+    flex-shrink: 0;
+    gap: 8px;
+
     margin-left: auto;
+    padding: 0 !important;
+
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+}
+
+/* BALANCE */
+.balance-input {
+    width: 85px;
+    min-width: 65px;
+
     padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+
+    color: #f1f1f1 !important;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: right;
+}
+
+/* CURRENCY SELECTOR */
+.currency-dropdown {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.currency-menu-button {
+    min-width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    padding: 4px 0;
+
+    background: transparent !important;
+    border: 0 !important;
+
+    color: #d9d9d9;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.currency-menu-button i {
+    font-size: 9px;
+    color: #777;
+}
+
+/* HAMBURGER */
+.header-menu-icon {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
     background: transparent;
     border: 0;
-    min-width: 0;
+    border-radius: 6px;
 }
+
+.header-menu-icon span {
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    background: #e5e5e5;
+    border-radius: 2px;
+}
+
+/* RESPONSIVE HEADER */
+@media (max-width: 480px) {
+    .game-heading {
+        min-height: 43px;
+        padding: 5px 8px;
+        gap: 5px;
+    }
+
+    .game-title {
+        gap: 6px;
+        font-size: 19px;
+    }
+
+    .game-title img {
+        width: 29px !important;
+        height: 29px !important;
+    }
+
+    .account-controls {
+        gap: 5px;
+    }
+
+    .balance-input {
+        width: 70px;
+        min-width: 55px;
+        font-size: 11px;
+    }
+
+    .currency-menu-button {
+        font-size: 10px;
+    }
+
+    .header-menu-icon {
+        width: 25px;
+        height: 28px;
+    }
+}
+
+@media (max-width: 350px) {
+    .game-heading {
+        padding-inline: 6px;
+    }
+
+    .game-title {
+        font-size: 17px;
+    }
+
+    .balance-input {
+        width: 60px;
+        min-width: 48px;
+        font-size: 10px;
+    }
+}
+
 
 /* Remove the empty status row */
 .main {
@@ -294,8 +458,8 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 9px 11px;
+    gap: 8px;
+    padding: 9px 8px;
 
     background: #19191f;
     border: 1px solid rgba(255,255,255,.12);
@@ -1001,8 +1165,8 @@ button {
     background:
         radial-gradient(
             ellipse at 0% 100%,
-            rgba(240,24,75,.20) 0%,
-            rgba(110,10,32,.10) 24%,
+            rgba(250,250,250,.20) 0%,
+            rgba(245,245,245,.10) 18%,
             transparent 53%
         ),
         repeating-conic-gradient(
@@ -1632,7 +1796,7 @@ button {
     border-radius: 10px;
 
     color: #fff;
-    font-size: 12px;
+    font-size: 18px;
     font-weight: 900;
 
     box-shadow: 0 3px 12px rgba(0,0,0,.25);
@@ -1686,7 +1850,7 @@ button {
     border: 0;
 
     color: #fff;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 400;
     line-height: 1.3;
     text-align: center;
@@ -1695,7 +1859,7 @@ button {
 
 .bet-panel .action-button .bet-summary strong {
     color: #fff;
-    font-size: 12px;
+    font-size: 17px;
     font-weight: 700;
     text-align: center;
     white-space: nowrap;
@@ -2491,6 +2655,116 @@ button {
 }
 
 
+/* ==========================================
+   ODDS TICKER — RESPONSIVE SINGLE-LINE MODE
+========================================== */
+
+#oddsTicker {
+    position: relative;
+    display: flex !important;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 13px;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+
+    white-space: nowrap;
+    padding: 9px 36px 9px 9px;
+
+    scrollbar-width: none;
+}
+
+#oddsTicker::-webkit-scrollbar {
+    display: none;
+}
+
+#oddsTicker span {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+    white-space: nowrap;
+
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* Three-dot overflow indicator */
+#oddsTicker::after {
+    content: "...";
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 25px;
+    height: 19px;
+
+    background: #30343a;
+    color: #b8b8b8;
+    border-radius: 12px;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Small screens */
+@media (max-width: 430px) {
+    #oddsTicker {
+        gap: 11px;
+        padding: 8px 34px 8px 8px;
+    }
+
+    #oddsTicker span {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 350px) {
+    #oddsTicker {
+        gap: 9px;
+        padding-right: 32px;
+    }
+
+    #oddsTicker span {
+        font-size: 9px;
+    }
+}
+
+/* HEADER CHAT ICON */
+.header-chat-icon {
+    width: 25px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #eeeeee;
+    font-size: 16px;
+}
+
+@media (max-width: 380px) {
+    .header-chat-icon {
+        width: 21px;
+        font-size: 14px;
+    }
+}
+
 
 </style>
 
@@ -2516,7 +2790,10 @@ button {
 
 		<div class="game-heading">
 
-			<h2 class="game-title">AVIATOR</h2>
+			<h2 class="game-title">
+				<img src="icons/avi-image.png" alt="Aviator">
+				Aviator
+			</h2>
 
 			<div class="account-controls">
 
@@ -2567,9 +2844,15 @@ button {
 						<button type="button" data-currency="INR">INR</button>
 					</div>
 				</div>
+				<!-- Chat Icon -->
+				<div class="header-chat-icon" aria-hidden="true">
+					<i class="fas fa-comment"></i>
+				</div>
 
 				<!-- Decorative icon only: no click action -->
 				<div class="header-menu-icon" aria-hidden="true">
+						
+					
 					<span></span>
 					<span></span>
 					<span></span>
@@ -2589,7 +2872,15 @@ button {
 		<span class="color-indigo">1.17x</span>
 		<span class="color-red">2.63x</span>
 		<span class="color-navy-blue">8.12x</span>
-		
+		<span class="color-brown">5.21x</span>
+		<span class="color-indigo">1.17x</span>
+		<span class="color-red">2.63x</span>
+		<span class="color-navy-blue">8.12x</span>
+		<span class="color-indigo">1.17x</span>
+		<span class="color-red">2.63x</span>
+		<span class="color-navy-blue">8.12x</span>
+		<span class="color-brown">5.21x</span>
+		<span class="color-purple">3.72x</span>
 	</div>
 
 

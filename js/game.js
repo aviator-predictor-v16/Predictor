@@ -488,8 +488,6 @@ async function crashRound() {
 
     historyItems.push(crashedAt);
 
-    renderRoundHistory();
-
     currentMultiplier = crashedAt;
 
     updateStage(
