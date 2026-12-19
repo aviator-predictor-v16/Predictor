@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================================
    AVIATOR PREDICTOR V16 PRO
    GAME CONTROLLER
@@ -299,8 +299,8 @@ async function initialize() {
 
             updateStage(
                 currentMultiplier,
-                "FLEW AWAY.",
-                "FLEW AWAY"
+                "FLEW AWAY!",
+                "FLEW AWAY!"
             );
 
             const statusDot =
@@ -488,13 +488,13 @@ async function crashRound() {
 
     historyItems.push(crashedAt);
 
-    renderHistory();
+    renderRoundHistory();
 
     currentMultiplier = crashedAt;
 
     updateStage(
         crashedAt,
-        "FLEW AWAY.",
+        "FLEW AWAY!",
         "FLEW AWAY"
     );
 
@@ -517,3 +517,4 @@ async function crashRound() {
     // Refresh the page silently after 10 seconds.
     scheduleRoundRefresh();
 }
+

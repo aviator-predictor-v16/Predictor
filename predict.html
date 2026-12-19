@@ -41,7 +41,6 @@
 }
 
 body {
-  min-height: 100vh;
   overflow-x: hidden;
 	overflow-y: auto;
   font-family: "Segoe UI", Arial, sans-serif;
@@ -51,6 +50,26 @@ body {
     radial-gradient(ellipse at 85% 80%, var(--green-glow), transparent 45%),
     linear-gradient(135deg,#030504,#07150e 45%,#020806 100%);
   transition: background .4s, color .4s;
+}
+
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -2;
+  background:
+    radial-gradient(40% 40% at 20% 25%, rgba(255,26,51,.28), transparent 70%),
+    radial-gradient(45% 45% at 80% 80%, rgba(16,180,90,.26), transparent 70%);
+  filter: blur(40px);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to { transform: translate3d(4%, -3%, 0) scale(1.12) rotate(4deg); }
+}
+
+/* subtle scanlines + vignette */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0,0,0,.65));
 }
 
 button, input {
@@ -85,6 +104,22 @@ button, input {
   box-shadow: 0 0 20px rgba(255,0,30,.25),
               inset 0 1px rgba(255,255,255,.3);
 }
+
+.top-bar, .tg-card {
+  background: linear-gradient(135deg, rgba(255,255,255,.10), rgba(219, 43, 31,.7));
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid rgba(255,190,90,.2);
+  box-shadow: 0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25);
+}
+/* moving light sweep */
+.top-bar { position: relative; overflow: hidden; }
+.top-bar::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.22), transparent);
+  transform: skewX(-20deg); animation: sweep 5s ease-in-out infinite;
+}
+@keyframes sweep { to { left: 130%; } }
 
 .top-controls {
   position: absolute;
@@ -191,6 +226,28 @@ button, input {
   text-shadow: 0 2px 5px rgba(0,0,0,.45);
   transition: transform .2s, box-shadow .2s;
 }
+
+.predict-btn-wrap { perspective: 800px; position: relative; }
+
+.predict-btn-wrap::before {            /* spinning conic ring */
+  content: ""; position: absolute; inset: -14px; border-radius: 50%;
+  background: conic-gradient(from 0deg, #10b45a, transparent 30%, #ff1a33, transparent 70%, #10b45a);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+          mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);
+  animation: spin 6s linear infinite;
+  filter: drop-shadow(0 0 10px rgba(16,180,90,.8));
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.predict-btn {
+  transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition: transform .15s ease-out, box-shadow .3s;
+  box-shadow: 0 20px 50px rgba(16,180,90,.35), inset 0 -8px 20px rgba(0,0,0,.35),
+              inset 0 8px 16px rgba(255,255,255,.35);
+  animation: breathe 3s ease-in-out infinite;
+}
+.predict-btn:active { transform: scale(.94) translateZ(-10px); }
+@keyframes breathe { 50% { box-shadow: 0 20px 80px rgba(16,180,90,.6), inset 0 -8px 20px rgba(0,0,0,.35), inset 0 8px 16px rgba(255,255,255,.4); } }
 
 .predict-button.generated {
   color: #35f28b;
@@ -581,6 +638,9 @@ button, input {
 }
 
 @media(max-width:480px) {
+body{
+	width: 90%;
+}
   .top-bar {
     margin: 10px 10px 0;
     padding: 13px 65px 13px 12px;
@@ -597,12 +657,6 @@ button, input {
   .activation-modal {
     padding: 30px 20px;
   }
-
-  .date{
-	position: absolute;
-	top: 10%;
-	left: 70%;
-}
 
   .footer {
   margin-top: 25px;
@@ -693,6 +747,580 @@ button, input {
   transform: translateY(-2px);
   box-shadow: 0 7px 20px rgba(32,216,121,.3);
 }
+
+
+/* =========================================
+   RESPONSIVE LAYOUT REFINEMENTS
+========================================= */
+
+/* Prevent horizontal overflow */
+html {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* TOP BAR */
+.top-bar {
+    width: calc(100% - 30px);
+    max-width: 900px;
+    min-height: 55px;
+    margin: 15px auto 0;
+    padding: 14px 105px 14px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+    font-size: clamp(13px, 3vw, 17px);
+}
+
+.top-controls {
+    right: 10px;
+    gap: 5px;
+}
+
+.top-controls button {
+    flex-shrink: 0;
+}
+
+/* MAIN CONTENT */
+.main {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: clamp(30px, 7vw, 55px) 16px 25px;
+}
+
+.logo-animation,
+.logo-text,
+.logo-tag {
+    max-width: 100%;
+}
+
+.plane img {
+    width: clamp(70px, 18vw, 95px);
+    height: clamp(70px, 18vw, 95px);
+}
+
+/* DATE */
+.date {
+    position: static;
+    display: block;
+    width: 100%;
+    margin: 15px auto 0;
+    transform: none;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+}
+
+/* PREDICTION BUTTON */
+.predict-wrap {
+    width: clamp(165px, 55vw, 215px);
+    height: clamp(165px, 55vw, 215px);
+    margin: clamp(35px, 9vw, 55px) auto 20px;
+}
+
+.predict-button {
+    width: 81%;
+    height: 81%;
+    max-width: 175px;
+    max-height: 175px;
+    font-size: clamp(19px, 5vw, 23px);
+}
+
+.predict-status {
+    width: 100%;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 8px;
+    overflow-wrap: anywhere;
+}
+
+/* PREDICT NEXT */
+.predict-next {
+    width: min(190px, 90%);
+    max-width: 100%;
+}
+
+/* FOOTER */
+.footer {
+    width: calc(100% - 30px);
+    max-width: 420px;
+    margin: 30px auto 20px;
+}
+
+.footer a {
+    max-width: 100%;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ACTIVATION MODAL */
+.modal-overlay {
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.activation-modal {
+    width: 100%;
+    max-width: 410px;
+    max-height: calc(100dvh - 28px);
+    overflow-y: auto;
+    padding: clamp(22px, 6vw, 35px) clamp(16px, 5vw, 27px);
+}
+
+.code-entry {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+#otpInput {
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* FLIGHT ANIMATION */
+.flight-plane {
+    font-size: clamp(65px, 18vw, 100px);
+    max-width: 100%;
+}
+
+.flight-message {
+    max-width: calc(100% - 30px);
+    text-align: center;
+    line-height: 1.6;
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+	body{
+		width: 90%;
+	}
+    .top-bar {
+        width: calc(100% - 20px);
+        margin-top: 10px;
+        padding: 12px 91px 12px 10px;
+        letter-spacing: 1px;
+        font-size: 12px;
+    }
+
+    .top-controls {
+        right: 7px;
+        gap: 4px;
+    }
+
+    .top-controls button {
+        width: 31px;
+        height: 31px;
+    }
+
+    .main {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .logo-text {
+        font-size: 36px;
+    }
+
+    .logo-tag {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .intro {
+        font-size: 11px;
+    }
+
+    .predict-status {
+        font-size: 10px;
+    }
+
+    .footer {
+        width: calc(100% - 24px);
+        padding: 14px 10px;
+    }
+
+    .footer a {
+        font-size: 11px;
+        padding: 10px 12px;
+    }
+}
+
+/* SHORT SCREENS */
+@media (max-height: 650px) {
+	body{
+		width: 90%;
+	}
+    .main {
+        padding-top: 22px;
+    }
+
+    .predict-wrap {
+        margin-top: 25px;
+    }
+
+    .footer {
+        margin-top: 20px;
+    }
+}
+
+/* REDUCED MOTION SUPPORT */
+@media (prefers-reduced-motion: reduce) {
+    .predict-wrap,
+    .logo-animation {
+        animation: none;
+    }
+}
+
+
+/* =========================================
+   V16 PRO — CINEMATIC 3D VISUAL UPGRADE
+   Preserves original colour palette
+========================================= */
+
+/* Atmospheric background */
+body {
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(circle at 50% 38%,
+            rgba(32,216,121,.055), transparent 35%),
+        radial-gradient(circle at 15% 15%,
+            rgba(255,23,46,.07), transparent 35%),
+        radial-gradient(circle at 85% 85%,
+            rgba(217,165,46,.055), transparent 35%),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            transparent 49px,
+            rgba(255,255,255,.012) 50px
+        );
+
+    animation: atmosphereDrift 16s ease-in-out infinite alternate;
+}
+
+/* Premium header depth */
+.top-bar {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,.35),
+        0 0 25px rgba(255,23,46,.16),
+        inset 0 1px 0 rgba(255,255,255,.35);
+
+    transform: perspective(900px) rotateX(2deg);
+    transition: box-shadow .4s ease, transform .4s ease;
+}
+
+/* Logo cinematic entrance */
+.logo-animation {
+    transform-style: preserve-3d;
+}
+
+.plane img {
+    filter:
+        drop-shadow(0 0 8px rgba(255,23,46,.35))
+        drop-shadow(0 8px 12px rgba(0,0,0,.45));
+
+    animation: planeFloat 4s ease-in-out infinite;
+}
+
+.logo-text {
+    text-shadow:
+        0 0 10px rgba(255,23,46,.35),
+        0 0 28px rgba(255,23,46,.18),
+        0 5px 15px rgba(0,0,0,.5);
+}
+
+.logo-line {
+    animation: lineEnergy 3s ease-in-out infinite;
+}
+
+/* 3D Prediction Reactor */
+.predict-wrap {
+    position: relative;
+    isolation: isolate;
+    perspective: 1000px;
+    transform-style: preserve-3d;
+
+    box-shadow:
+        0 0 0 8px rgba(32,216,121,.045),
+        0 0 40px rgba(32,216,121,.17),
+        0 20px 45px rgba(0,0,0,.35),
+        inset 0 0 30px rgba(0,0,0,.8);
+}
+
+/* Inner orbital ring */
+.predict-wrap::before {
+    content: "";
+    position: absolute;
+    inset: -13px;
+    border-radius: 50%;
+    border: 1px solid rgba(32,216,121,.4);
+
+    box-shadow:
+        0 0 15px rgba(32,216,121,.12),
+        inset 0 0 15px rgba(32,216,121,.08);
+
+    pointer-events: none;
+    animation: reactorOrbit 12s linear infinite;
+}
+
+/* Outer gold orbital ring */
+.predict-wrap::after {
+    content: "";
+    position: absolute;
+    inset: -25px;
+    border-radius: 50%;
+    border: 1px dashed rgba(217,165,46,.38);
+
+    box-shadow: 0 0 15px rgba(217,165,46,.08);
+
+    pointer-events: none;
+    animation: reactorOrbitReverse 24s linear infinite;
+}
+
+/* 3D prediction button */
+.predict-button {
+    position: relative;
+    z-index: 2;
+    transform: translateZ(18px);
+    transform-style: preserve-3d;
+
+    box-shadow:
+        0 10px 0 #034c27,
+        0 18px 30px rgba(0,0,0,.55),
+        0 0 35px rgba(32,216,121,.35),
+        inset 0 4px 12px rgba(255,255,255,.5);
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .4s ease;
+}
+
+.predict-button:hover {
+    transform: translateY(-5px) translateZ(25px);
+
+    box-shadow:
+        0 14px 0 #034c27,
+        0 24px 35px rgba(0,0,0,.55),
+        0 0 50px rgba(32,216,121,.55),
+        inset 0 4px 12px rgba(255,255,255,.5);
+}
+
+.predict-button:active {
+    transform: translateY(5px) translateZ(5px);
+    box-shadow:
+        0 3px 0 #034c27,
+        0 8px 18px rgba(0,0,0,.45);
+}
+
+/* Generated prediction state */
+.predict-button.generated {
+    animation: generatedEnergy 2.5s ease-in-out infinite;
+}
+
+/* Status text */
+.predict-status {
+    text-shadow: 0 0 12px rgba(32,216,121,.12);
+    transition: color .3s ease;
+}
+
+/* Predict next button */
+.predict-next {
+    position: relative;
+    overflow: hidden;
+
+    box-shadow:
+        0 6px 18px rgba(32,216,121,.18),
+        inset 0 1px rgba(255,255,255,.2);
+}
+
+.predict-next::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        100deg,
+        transparent,
+        rgba(255,255,255,.22),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: buttonSweep 4s ease-in-out infinite;
+}
+
+/* Futuristic activation modal */
+.activation-modal {
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,.65),
+        0 0 35px rgba(255,23,46,.12),
+        inset 0 1px rgba(255,255,255,.08);
+
+    transform-style: preserve-3d;
+}
+
+.code-entry {
+    box-shadow:
+        inset 0 4px 15px rgba(0,0,0,.3),
+        0 0 15px rgba(217,165,46,.05);
+
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.code-entry:focus-within {
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(217,165,46,.13);
+}
+
+/* Loader atmosphere */
+.loader {
+    background:
+        radial-gradient(circle at center,
+            rgba(32,216,121,.09),
+            transparent 38%),
+        #050807;
+}
+
+.loader-content {
+    animation: loaderFloat 3s ease-in-out infinite;
+}
+
+/* Flight screen atmosphere */
+.flight-screen {
+    background:
+        radial-gradient(ellipse at 50% 80%,
+            rgba(255,0,30,.2), transparent 55%),
+        radial-gradient(ellipse at 50% 40%,
+            rgba(32,216,121,.07), transparent 60%),
+        linear-gradient(180deg,#020504,#101a16 60%,#020504);
+}
+
+/* Footer depth */
+.footer {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,.2),
+        inset 0 1px rgba(255,255,255,.035);
+}
+
+/* =========================================
+   CINEMATIC ANIMATIONS
+========================================= */
+
+@keyframes atmosphereDrift {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+@keyframes planeFloat {
+    0%,100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-9px) rotate(-3deg); }
+}
+
+@keyframes reactorOrbit {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes reactorOrbitReverse {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes generatedEnergy {
+    0%,100% {
+        box-shadow:
+            0 0 0 5px rgba(32,216,121,.07),
+            0 0 25px rgba(32,216,121,.22),
+            inset 0 0 18px rgba(32,216,121,.08);
+    }
+    50% {
+        box-shadow:
+            0 0 0 9px rgba(32,216,121,.08),
+            0 0 42px rgba(32,216,121,.4),
+            inset 0 0 25px rgba(32,216,121,.15);
+    }
+}
+
+@keyframes lineEnergy {
+    0%,100% { opacity: .65; filter: brightness(1); }
+    50% { opacity: 1; filter: brightness(1.5); }
+}
+
+@keyframes buttonSweep {
+    0%,70% { left: -120%; }
+    100% { left: 160%; }
+}
+
+@keyframes loaderFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    .plane img,
+    .logo-line,
+    .predict-wrap::before,
+    .predict-wrap::after,
+    .predict-button.generated,
+    .predict-next::before,
+    .loader-content {
+        animation: none !important;
+    }
+}
+
+.logo { text-shadow: 0 0 8px #ff1a33, 0 0 28px rgba(255,26,51,.6); animation: flicker 6s infinite; }
+@keyframes flicker { 0%,92%,100% {opacity:1} 93% {opacity:.6} 95% {opacity:1} 97% {opacity:.75} }
+.plane-icon { animation: float 4s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(255,26,51,.7)); }
+@keyframes float { 50% { transform: translateY(-8px) rotate(-3deg); } }
+
+.result.reveal { animation: reveal .7s cubic-bezier(.2,.9,.2,1); }
+@keyframes reveal {
+  from { opacity: 0; filter: blur(14px); transform: scale(.8) translateY(10px); letter-spacing: .4em; }
+  to   { opacity: 1; filter: blur(0);   transform: none; }
+}
+
+.intro { position: fixed; inset: 0; background: #000; z-index: 99; pointer-events: none;
+         animation: fadeout 1.6s .3s forwards; }
+@keyframes fadeout { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+
 </style>
 </head>
 
@@ -716,7 +1344,7 @@ button, input {
 
 <main class="main">
   <div class="logo-animation">
-    <div class="plane"><img src="icons/aviator.svg" alt="Aviator airplane"/></div>
+    <div class="plane"><img src="icons/icon.png" alt="Aviator airplane"/></div>
     <span class="logo-text">Aviator</span>
     <span class="logo-tag">PREDICTOR V16 PRO</span>
     <div class="logo-line"></div>
@@ -729,7 +1357,7 @@ button, input {
     PREDICT
   </button>
   
-</div>
+</div><br>
 
 	<div class="date" id="date"></div>
 
@@ -1115,6 +1743,30 @@ syncRound();
 // Keep synchronization, but never overwrite a locked prediction.
 window.setInterval(syncRound, 3000);
 
+
+// Mouse tilt — safely targets the actual HTML elements.
+const wrap = document.querySelector(".predict-wrap");
+const btn = document.querySelector(".predict-button");
+
+if (wrap && btn && window.matchMedia("(pointer: fine)").matches) {
+  wrap.addEventListener("pointermove", (e) => {
+    const rect = wrap.getBoundingClientRect();
+
+    const rotateY =
+      ((e.clientX - rect.left) / rect.width - 0.5) * 16;
+
+    const rotateX =
+      ((e.clientY - rect.top) / rect.height - 0.5) * -16;
+
+    btn.style.setProperty("--rx", `${rotateX}deg`);
+    btn.style.setProperty("--ry", `${rotateY}deg`);
+  });
+
+  wrap.addEventListener("pointerleave", () => {
+    btn.style.setProperty("--rx", "0deg");
+    btn.style.setProperty("--ry", "0deg");
+  });
+}
 
 </script>
 

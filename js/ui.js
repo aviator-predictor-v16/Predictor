@@ -1,4 +1,4 @@
-
+﻿
 /* =========================================================
    AVIATOR PREDICTOR V16 PRO
    UI CONTROLLER
@@ -6,7 +6,7 @@
 
 
 /* =========================================================
-   TOAST — SUCCESSFUL CASH-OUT AMOUNTS ONLY
+   TOAST â€” SUCCESSFUL CASH-OUT AMOUNTS ONLY
    ========================================================= */
 
 
@@ -62,19 +62,26 @@ document.getElementById("toastClose")?.addEventListener(
    GAME STAGE
    ========================================================= */
 
+
 function updateStage(multiplier, message, status) {
     const display = document.getElementById("multiplier");
     const stageMessage = document.getElementById("stageMessage");
     const roundStatus = document.getElementById("roundStatus");
+
+    // Recognize both backend crash status and displayed crash message.
+    const normalizedStatus = String(status || "").trim().toLowerCase();
+    const normalizedMessage = String(message || "").trim().toLowerCase();
+
+    const isCrashed =
+        normalizedStatus === "crashed" ||
+        normalizedStatus === "flew away" ||
+        normalizedMessage.includes("flew away");
 
     if (display) {
         display.textContent =
             multiplier !== null && multiplier !== undefined
                 ? Number(multiplier).toFixed(2) + "X"
                 : "WAITING FOR ROUND";
-
-        const isCrashed =
-            String(status || "").toLowerCase() === "crashed";
 
         display.className =
             "multiplier" +
@@ -86,13 +93,14 @@ function updateStage(multiplier, message, status) {
 
     if (stageMessage) {
         stageMessage.textContent = message || "";
+        stageMessage.classList.remove("crashed");
+		stageMessage.style.color = "#fff";
     }
 
     if (roundStatus) {
         roundStatus.textContent = status || "";
     }
 }
-
 
 /* =========================================================
    PLANE POSITION AND FLIGHT PATH
@@ -192,8 +200,8 @@ function updatePlane(value) {
         1
     );
 
-    plane.style.left = (12 + progress * 65) + "%";
-    plane.style.bottom = (15 + progress * 48) + "%";
+    plane.style.left = (progress * 77) + "%";
+	plane.style.bottom = (progress * 63) + "%";
 
     drawFlightPath();
 }
@@ -315,19 +323,16 @@ function flyPlaneAway() {
    ROUND HISTORY
    ========================================================= */
 
-function renderHistory() {
+function renderRoundHistory() {
     const container = document.getElementById("history");
-
     if (!container) return;
 
     container.innerHTML = "";
 
     if (!Array.isArray(historyItems) || !historyItems.length) {
         const item = document.createElement("span");
-
         item.className = "history-chip";
         item.textContent = "NO PREVIOUS ROUNDS";
-
         container.appendChild(item);
         return;
     }
@@ -339,13 +344,185 @@ function renderHistory() {
             "history-chip " +
             (Number(value) >= 2 ? "high" : "low");
 
-        chip.textContent =
-            Number(value).toFixed(2) + "x";
-
+        chip.textContent = Number(value).toFixed(2) + "x";
         container.appendChild(chip);
     });
 }
 
+
+/* =========================================================
+   SIMULATED LIVE PLAYER HISTORY
+   FRONTEND DISPLAY ONLY
+   ========================================================= */
+
+const demoHistoryNames = [
+    "1***2", "5***3", "2***4", "8***1",
+    "3***7", "9***5", "4***8", "6***2",
+    "7***9", "2***6", "5***8", "1***4",
+    "3***9", "8***6", "4***1", "6***7"
+];
+
+const demoHistoryAvatars = [
+    "men/32", "women/44", "men/75",
+    "women/68", "men/46", "women/21",
+    "men/85", "women/12", "men/91",
+    "women/32", "men/59", "women/76",
+    "men/14", "women/53", "men/22",
+    "women/90", "men/11", "women/29"
+];
+
+window.aviatorDemoHistory = window.aviatorDemoHistory || [];
+window.aviatorHistoryTab = window.aviatorHistoryTab || "all";
+
+
+function generateDemoHistory() {
+    const players = [];
+
+    for (let i = 0; i < 18; i++) {
+        const name = demoHistoryNames[
+            Math.floor(Math.random() * demoHistoryNames.length)
+        ];
+
+        const avatar = demoHistoryAvatars[
+            Math.floor(Math.random() * demoHistoryAvatars.length)
+        ];
+
+        const stake = Math.floor(Math.random() * 29000 + 500);
+        const multiplier = Number(
+            (Math.random() * 8 + 1.05).toFixed(2)
+        );
+
+        const won = Math.random() > 0.32;
+
+        players.push({
+            name,
+            avatar,
+            stake,
+            multiplier,
+            win: won ? stake * multiplier : 0,
+            won
+        });
+    }
+
+    window.aviatorDemoHistory = players;
+}
+
+
+function renderPlayerHistory() {
+    const container = document.getElementById("historyRows");
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const players = window.aviatorDemoHistory || [];
+    const tab = window.aviatorHistoryTab;
+
+    let visiblePlayers = [...players];
+
+    if (tab === "previous") {
+        visiblePlayers = visiblePlayers.slice(6);
+    } else if (tab === "top") {
+        visiblePlayers.sort((a, b) => b.win - a.win);
+    }
+
+    const totalWin = players.reduce(
+        (total, player) => total + player.win, 0
+    );
+
+    const count = document.getElementById("historyBetCount");
+    const total = document.getElementById("historyTotalWin");
+    const currencyLabel = document.getElementById("historyCurrency");
+
+    if (count) {
+        count.textContent = `${players.length}/${players.length}`;
+    }
+
+    if (total) {
+        total.textContent = money(totalWin);
+    }
+
+    if (currencyLabel) {
+        currencyLabel.textContent =
+            typeof currency !== "undefined" ? currency : "NGN";
+    }
+
+    document.querySelectorAll(".historyCurrencyLabel").forEach(label => {
+        label.textContent =
+            typeof currency !== "undefined" ? currency : "NGN";
+    });
+
+    visiblePlayers.forEach(player => {
+        const row = document.createElement("div");
+        row.className = "column-item";
+
+        const playerCell = document.createElement("div");
+        playerCell.className = "column-player";
+
+        const avatar = document.createElement("img");
+        avatar.src =
+            `https://randomuser.me/api/portraits/${player.avatar}.jpg`;
+        avatar.alt = "Player";
+        avatar.loading = "lazy";
+
+        const name = document.createElement("span");
+        name.className = "column-item-random-text1";
+        name.textContent = player.name;
+
+        playerCell.append(avatar, name);
+
+        const bet = document.createElement("span");
+        bet.className = "column-item-random-amount1";
+        bet.textContent = money(player.stake);
+
+        const multiplier = document.createElement("span");
+        multiplier.className = "column-multiplier";
+        multiplier.textContent = player.multiplier.toFixed(2) + "x";
+
+        const win = document.createElement("span");
+        win.className = "column-win";
+        win.textContent = money(player.win);
+
+        row.append(playerCell, bet, multiplier, win);
+        container.appendChild(row);
+    });
+
+    if (!visiblePlayers.length) {
+        const empty = document.createElement("div");
+        empty.className = "history-loading";
+        empty.textContent = "NO PLAYER RECORDS";
+        container.appendChild(empty);
+    }
+}
+
+
+/* HISTORY TAB CONTROLS */
+
+document.querySelectorAll("[data-history-tab]").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll("[data-history-tab]").forEach(tab => {
+            tab.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+        window.aviatorHistoryTab = button.dataset.historyTab;
+
+        renderPlayerHistory();
+    });
+});
+
+
+/* INITIAL PLAYER HISTORY */
+
+generateDemoHistory();
+renderPlayerHistory();
+
+
+/* REFRESH SIMULATED PLAYERS */
+
+setInterval(() => {
+    generateDemoHistory();
+    renderPlayerHistory();
+}, 5000);
 
 /* =========================================================
    BETTING PANELS
@@ -471,9 +648,10 @@ function updateWaiting() {
    ========================================================= */
 
 function updateRandomPlayers() {
-    const playerCount = document.querySelector(".random-player-digits");
-    const avatarContainer = document.querySelector(".player-avatars");
+		const playerCount = document.querySelector(".game-stage .random-player-digits");
 
+		const avatarContainer = document.querySelector(".game-stage .player-avatars");
+		
     // Random player count between 29 and 5,434.
     if (playerCount) {
         const count = Math.floor(Math.random() * (5434 - 29 + 1)) + 29;
@@ -532,3 +710,4 @@ updateRandomPlayers();
 
 // Refresh the displayed players periodically.
 setInterval(updateRandomPlayers, 6000);
+

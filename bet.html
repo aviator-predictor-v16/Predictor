@@ -9,1022 +9,1120 @@
 <title>Aviator | V16 Pro</title>
 
 <style>
-	:root {
-		--bg: #101014;
-		--panel: #1b1b22;
-		--panel2: #24242c;
-		--red: #ed1c35;
-		--green: #00c875;
-		--text: #ffffff;
-		--muted: #92929d;
-	}
-	* { box-sizing: border-box; margin: 0; padding: 0; }
-	body {
-		background: var(--bg);
-		color: var(--text);
-		font-family: montserrat;
-		min-height: 100vh;
-	}
-	button, input, select { font: inherit; }
-	button { cursor: pointer; }
-	.topbar {
-		min-height: 65px;
-		padding: 12px 4%;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 15px;
-		background: #19191f;
-		border-bottom: 1px solid #303039;
-	}
-	.brand {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		font-size: 16px;
-		font-weight: 900;
-		letter-spacing: 1px;
-		white-space: nowrap;
-	}
-	.brand-icon {
-		width: 34px;
-		height: 34px;
-		min-width: 34px;
-		overflow: visible;
-		display: grid;
-		place-items: center;
-	}
 
-	.brand-icon img {
-		width: 22px;
-		height: 22px;
-		object-fit: contain;
-	}
-	.brand span { color: var(--red); }
-	.player-info {
-		display: flex;
-		align-items: center;
-		gap: 14px;
-		font-size: 8px;
-		color: var(--muted);
-	}
-	.player-name { color: white; font-weight: bold; }
-	.game-heading {
-		grid-area: heading;
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 12px;
-		margin: 0;
-		min-height: 42px;
-	}
+/* ==========================================
+   AVIATOR PREDICTOR V16 PRO
+   CONSOLIDATED VISUAL STYLESHEET
+========================================== */
 
-	.game-heading h2 {
-		margin: 0;
-	}
+/* THEME VARIABLES */
+:root {
+    --bg: #05070b;
+    --panel: #17191c;
+    --panel2: #222528;
+    --border: #292d31;
 
-	.game-heading .account-controls {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		margin-left: auto;
-	}
-	
-	@media(max-width: 430px) {
-    .game-heading {
-        gap: 6px;
-    }
+    --red: #ed1c35;
+    --green: #00c875;
+    --text: #f5f7fa;
+    --muted: #929da3;
 
-    .game-heading h2 {
-        font-size: 14px !important;
-    }
+    /* Platform theme variables controlled by theme.js */
+    --shell: #062733;
+    --shell-deep: #041d27;
+    --accent: #24b900;
+    --accent-hover: #31d20a;
+    --plane-color: #f0184b;
+    --game-glow: rgba(0,91,255,.24);
 
-    .game-heading .account-controls {
-        gap: 4px;
-        padding: 4px;
-    }
-
-    .game-heading .currency-select {
-        max-width: 58px;
-        font-size: 6px;
-    }
-
-    .game-heading .balance-input {
-        width: 75px;
-        min-width: 65px;
-        font-size: 7px;
-    }
+    --visual-glow: rgba(24,112,255,.28);
 }
-	
-	
-	.top {
-            display: flex;
-            align-items: center;
-            gap: 9px;
-            padding: 12px;
-            overflow-x: auto;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            scrollbar-width: thin;
-        }
 
-        .top span {
-            flex-shrink: 0;
-            padding: 8px 12px;
-            background: #222a38;
-            border-radius: 7px;
-            font-size: 8px;
-            font-weight: 800;
-        }
+/* GLOBAL */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        .color-red { color: #ff526b; }
-        .color-blue { color: #39a5ff; }
-        .color-navy-blue { color: #758cff; }
-        .color-purple { color: #c17aff; }
-        .color-pink { color: #ff83bb; }
-        .color-brown { color: #d7a078; }
-        .color-indigo { color: #9992ff; }
-        .color-black { color: #fff; }
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
 
-	/* NOTIFICATION */
+button,
+input,
+select {
+    font: inherit;
+}
 
-        .hidden {
-            display: none !important;
-        }
+button {
+    cursor: pointer;
+}
 
-        .pop-up-notification {
-            position: fixed;
-            top: 22px;
-            right: 22px;
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            min-width: 300px;
-            max-width: calc(100vw - 30px);
-            padding: 15px 17px;
-            background: rgba(17,25,32,.97);
-            border: 1px solid rgba(0,214,143,.35);
-            border-radius: 13px;
-            backdrop-filter: blur(15px);
-            box-shadow: 0 12px 40px rgba(0,0,0,.4);
-            animation: notification-in .3s ease;
-        }
+.hidden {
+    display: none !important;
+}
 
-        .position-left,
-        .position-center {
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
+/* ==========================================
+   HEADER
+========================================== */
 
-        .position-left .action {
-            color: var(--green);
-            font-size: 8px;
-            font-weight: 800;
-        }
+.topbar {
+    min-height: 62px;
+    padding: 9px 3%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
 
-        .cash-out-odd {
-            color: white;
-            font-size: 14px;
-            font-weight: 900;
-        }
+    background: var(--shell-deep);
+    border-bottom: 1px solid #1c3b45;
+    box-shadow: 0 8px 28px rgba(0,0,0,.22);
+}
 
-        .button-style {
-            padding-left: 15px;
-            border-left: 1px solid var(--border);
-        }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 20px;
+    font-weight: 900;
+}
 
-        .selected-currency {
-            color: var(--muted);
-            font-size: 9px;
-            font-weight: 700;
-        }
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+}
 
-        .cash-out-amount {
-            color: var(--green);
-            font-size: 17px;
-            font-weight: 900;
-        }
+.brand-icon img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
 
-        .position-right {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 27px;
-            height: 27px;
-            margin-left: auto;
-            flex-shrink: 0;
-            border-radius: 7px;
-            background: #29323e;
-            color: #c7d0df;
-            font-size: 11px;
-            font-weight: 900;
-            cursor: pointer;
-            transition: .2s;
-        }
+.platform-brand {
+    color: #fff !important;
+    font-size: 20px;
+    font-weight: 900;
+    font-style: italic;
+}
 
-        .position-right:hover {
-            background: var(--red);
-            color: white;
-        }
+.platform-theme-select {
+    width: 15px;
+    max-width: 10px;
+    padding: 5px 2px;
+    border: 1px solid #245160;
+    border-radius: 9px;
+    background: #123846;
+    color: #eaf3f6;
+    font-size: 5px;
+    cursor: pointer;
+}
 
-        @keyframes notification-in {
-            from {
-                opacity: 0;
-                transform: translateY(-12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+.platform-theme-select option {
+    background: #10232b;
+    color: #fff;
+}
 
-        /* SCROLLBAR */
 
-        .top::-webkit-scrollbar {
-            height: 5px;
-        }
 
-        .top::-webkit-scrollbar-thumb {
-            background: #394456;
-            border-radius: 20px;
-        }
+/* ==========================================
+   HEADER AND DESKTOP GRID CORRECTIONS
+========================================== */
 
-	.grid{
-		width: 100%;
-		display: grid;
-		grid-template-columns: auto auto;
-		padding: 10px;
-	}
+.game-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    gap: 12px;
+}
 
-	.grid-item{
-		padding: 5px;
-	}
+.game-title {
+    flex-shrink: 0;
+    margin: 0;
+    color: #ed1c35;
+    font-size: 22px;
+    font-weight: 900;
+    font-style: italic;
+}
 
 .account-controls {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 6px;
-    border-radius: 8px;
-    background: #292930;
-    border: 1px solid #3b3b45;
-}
-.currency-select, .balance-input {
-    color: var(--green);
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    padding: 0;
     background: transparent;
     border: 0;
-    outline: none;
-    font-weight: bold;
+    min-width: 0;
 }
+
+/* Remove the empty status row */
+.main {
+    grid-template-areas:
+        "heading heading"
+        "history ticker"
+        "history stage"
+        "history bets"
+        "notice notice";
+    grid-template-columns: minmax(225px, 29%) minmax(0, 1fr);
+    gap: 7px 9px;
+}
+
+.game-heading { grid-area: heading; }
+.history { grid-area: history; }
+.top { grid-area: ticker; }
+.game-stage { grid-area: stage; }
+.betting-area { grid-area: bets; }
+.notice { grid-area: notice; }
+
+.account-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-left: auto;
+    min-width: 0;
+    flex-shrink: 0;
+}
+
+.header-menu-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.header-menu-icon span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 5px;
+    background: #fff;
+}
+
+@media (max-width: 480px) {
+    .game-heading {
+        gap: 8px;
+    }
+
+    .account-controls {
+        gap: 6px;
+    }
+
+    .header-menu-icon {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+
+.account-controls {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    padding: 9px 11px;
+
+    background: #10232b;
+    border: 1px solid #1a4b5a;
+    border-radius: 8px;
+}
+
+.currency-select,
+.balance-input {
+    color: var(--accent-hover);
+    border: 0;
+    outline: none;
+    font-weight: 800;
+}
+
 .currency-select {
     max-width: 95px;
     padding: 5px 2px;
     cursor: pointer;
 }
-.currency-select option { background: #202027; color: white; }
+
+.currency-select option {
+    background: #10232b;
+    color: #fff;
+}
+
 .balance-input {
+    background: #10232b;
+	color: #fff;
     width: 125px;
     min-width: 85px;
     text-align: right;
-    font-size: 12px;
+    font-size: 14px;
 }
+
 .account-hint {
     display: block;
-    text-align: right;
     margin-top: 3px;
-    color: #777783;
-    font-size: 7px;
+    color: #78949e;
+    font-size: 10px;
+    text-align: right;
 }
-.main { 
-	width: min(1200px, 95%); 
-	margin: 22px auto; 
-	}
-.game-heading {
-    display: flex;
-    justify-content: space-between;
+
+/* CURRENCY DROPDOWN */
+
+.currency-dropdown {
+    position: relative;
+    display: inline-flex;
     align-items: center;
-    margin-bottom: 16px;
-    gap: 10px;
+    z-index: 100;
 }
-.game-heading h2 { font-size: 15px; letter-spacing: 1px; }
-.game-heading small { color: var(--muted); font-size: 9px; }
+
+.currency-menu-button {
+    min-width: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 11px;
+
+    background: #19191f;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 9px;
+
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.currency-menu-button i {
+    color: #aaa;
+    font-size: 10px;
+}
+
+.currency-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 9999;
+
+    width: 145px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding: 6px;
+
+    display: none;
+
+    background: #19191f;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+
+.currency-menu.open {
+    display: block;
+}
+
+.currency-menu button {
+    width: 100%;
+    display: block;
+    padding: 10px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+
+    color: #ddd;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.currency-menu button:hover,
+.currency-menu button.active {
+    background: rgba(0,180,255,.15);
+    color: #00b4ff;
+}
+
+.header-menu-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.header-menu-icon span {
+    display: block;
+    width: 17px;
+    height: 2px;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+/* ==========================================
+   MAIN PAGE LAYOUT
+========================================== */
+
+.main {
+    width: min(1200px, 97%);
+    margin: 12px auto;
+
+    display: grid;
+    grid-template-columns: minmax(225px, 29%) minmax(0, 1fr);
+
+    grid-template-areas:
+        "heading heading"
+        "history ticker"
+        "history stage"
+        "history status"
+        "history bets"
+        "notice notice";
+
+    gap: 7px 9px;
+}
+
+/* ==========================================
+   ODDS TICKER
+========================================== */
+
+.top {
+    grid-area: ticker;
+
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 6px;
+
+    padding: 9px;
+    overflow: hidden;
+    white-space: nowrap;
+
+    background: #111a20;
+    border: 1px solid #263640;
+    border-radius: 10px;
+}
+
+.top span {
+    min-width: 0;
+    padding: 8px 3px;
+
+    background: #202b34;
+    border-radius: 6px;
+
+    text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.color-red { color: #ff526b; }
+.color-blue { color: #39a5ff; }
+.color-navy-blue { color: #758cff; }
+.color-purple { color: #c17aff; }
+.color-pink { color: #ff83bb; }
+.color-brown { color: #d7a078; }
+.color-indigo { color: #9992ff; }
+.color-black { color: #fff; }
+
+.top::-webkit-scrollbar {
+    height: 5px;
+}
+
+.top::-webkit-scrollbar-thumb {
+    background: #394456;
+    border-radius: 20px;
+}
+
+/* ==========================================
+   ROUND HISTORY
+========================================== */
+
+/* ==========================================
+   LIVE SIMULATED BET HISTORY
+========================================== */
+
+
+/* ==========================================
+   HISTORY PANEL — DESKTOP
+========================================== */
+
 .history {
     display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 8px;
-    overflow-x: auto;
-    padding: 12px;
-    background: var(--panel);
-    border-radius: 9px 9px 0 0;
-    min-height: 48px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 10px;
+    background: #15171a;
+    border: 1px solid #292d31;
+    border-radius: 14px;
 }
-.history-chip {
-    background: #303039;
-    color: #ddd;
+
+.history-grid {
+    width: 100%;
+    min-height: 36px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    padding: 4px;
+    background: #0e0f12;
+    border: 1px solid #24272b;
+    border-radius: 25px;
+}
+
+.history-top-item {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    padding: 7px 3px;
+    color: #aab2b8;
+    font-size: 10px;
+    text-align: center;
+}
+
+.history-top-item.selected {
+    color: #fff;
+    font-weight: 800;
+    background: #303338;
     border-radius: 20px;
-    padding: 6px 11px;
+}
+
+.history-player {
+    width: 100%;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 3px;
+    border-bottom: 1px solid #292d31;
+}
+
+.history-player-left,
+.history-player-right {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.history-player-left {
+    align-items: flex-start;
+}
+
+.history-player-right {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.history .player-avatars {
+    display: flex;
+    align-items: center;
+}
+
+.history .player-avatar {
+    width: 23px;
+    height: 23px;
+    margin-left: -5px;
+    border: 2px solid #17191c;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.history .player-avatar:first-child {
+    margin-left: 0;
+}
+
+.random-player-digits {
+    color: #e7ebef;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.amount-bold {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.amount-text {
+    color: #89949b;
+    font-size: 9px;
+}
+
+.space-rule {
+    display: none;
+}
+
+.no-bg {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) 1fr .35fr 1fr;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 2px;
+}
+
+.no-bg-item {
+    color: #89949b;
     font-size: 9px;
     white-space: nowrap;
 }
-.history-chip.low { color: #f45a69; }
-.history-chip.high { color: #b28aff; }
-.game-stage {
-    min-height: 340px;
-    background: radial-gradient(ellipse at 50% 110%, #452027 0%, #21191e 35%, #15151b 75%);
-    border: 1px solid #303039;
-    position: relative;
+
+.no-bg-item:not(:first-child) {
+    text-align: right;
+}
+
+.columns {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    overflow-y: auto;
+}
+
+.column-item {
+    width: 100%;
+    min-height: 34px;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1.4fr) 1fr .35fr 1fr;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 7px;
+    background: #202226;
+    border-radius: 18px;
+}
+
+.column-item img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.column-item span {
+    min-width: 0;
+    color: #dce1e5;
+    font-size: 9px;
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.column-item span:not(:first-of-type) {
+    text-align: right;
+}
+
+
+/* TABS */
+
+.history-grid {
+    flex: 0 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+
+    padding: 4px;
+    margin-bottom: 9px;
+
+    background: #101114;
+    border: 1px solid #25282c;
+    border-radius: 22px;
+}
+
+.history-top-item {
+    min-width: 0;
+    padding: 7px 4px;
+
+    background: transparent;
+    border: 0;
+    border-radius: 20px;
+
+    color: #9ba1a7;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.history-top-item.selected {
+    background: #303236;
+    color: #fff;
+
+    box-shadow:
+        0 2px 8px rgba(0,0,0,.3),
+        inset 0 1px 2px rgba(255,255,255,.04);
+}
+
+.history-top-item:hover:not(.selected) {
+    color: #fff;
+    background: rgba(255,255,255,.04);
+}
+
+/* SUMMARY */
+
+.history-player {
+    flex: 0 0 auto;
+
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    padding: 3px 4px 8px;
+}
+
+.history-player-left {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.history-avatar-stack {
+    display: flex;
+    align-items: center;
+    padding-left: 2px;
+}
+
+.history-avatar-stack img {
+    width: 25px;
+    height: 25px;
+    margin-left: -4px;
+
+    object-fit: cover;
+
+    background: #30363b;
+    border: 2px solid #17191c;
+    border-radius: 50%;
+}
+
+.history-bet-count {
+    color: #c2c9cd;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.history-bet-count strong {
+    color: #fff;
+    font-weight: 800;
+}
+
+.history-player-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+
+.history-player-right .amount-bold {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.history-player-right .amount-text {
+    color: #828b91;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* DIVIDER */
+
+.history .space-rule {
+    flex: 0 0 auto;
+
+    width: 100%;
+    height: 5px;
+    margin: 2px 0 9px;
+
+    background: #101114;
+    border: 0;
+    border-radius: 10px;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,.3);
+}
+
+/* TABLE HEADINGS */
+
+.history .no-bg {
+    flex: 0 0 auto;
+
+    display: grid;
+    grid-template-columns: minmax(0,1.25fr) minmax(0,1fr)
+                           25px minmax(0,1fr);
+    gap: 5px;
+
+    padding: 5px 5px 9px;
+
+    color: #858d93;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+.history .no-bg span:nth-child(2),
+.history .no-bg span:nth-child(3),
+.history .no-bg span:nth-child(4) {
+    text-align: right;
+}
+
+/* PLAYER ROW SCROLLER */
+
+.history .columns {
+    flex: 1 1 auto;
+
+    min-height: 0;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    padding: 0 1px 3px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #343a3e transparent;
+}
+
+.history .columns::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history .columns::-webkit-scrollbar-thumb {
+    background: #343a3e;
+    border-radius: 10px;
+}
+
+/* INDIVIDUAL PLAYER */
+
+.history .column-item {
+    flex: 0 0 auto;
+
+    width: 100%;
+    min-height: 34px;
+
+    display: grid;
+    grid-template-columns: minmax(0,1.25fr) minmax(0,1fr)
+                           25px minmax(0,1fr);
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 6px;
+
+    background: #202225;
+    border: 1px solid rgba(255,255,255,.025);
+    border-radius: 20px;
+
+    color: #e5e8ea;
+    font-size: 10px;
+
+    transition: background .2s ease;
+}
+
+.history .column-item:hover {
+    background: #2a2d31;
+}
+
+/* PLAYER NAME AND AVATAR */
+
+.history .column-player {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    overflow: hidden;
+}
+
+.history .column-player img {
+    flex: 0 0 auto;
+
+    width: 25px;
+    height: 25px;
+
+    object-fit: cover;
+
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.history .column-item-random-text1 {
+    overflow: hidden;
+
+    color: #e4e9ec;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* BET, MULTIPLIER AND WIN */
+
+.history .column-item-random-amount1,
+.history .column-multiplier,
+.history .column-win {
+    min-width: 0;
+
+    overflow: hidden;
+
+    color: #d2d7da;
+    font-size: 10px;
+    font-weight: 500;
+    text-align: right;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.history .column-multiplier {
+    color: #a8b0b6;
+}
+
+.history .column-win {
+    color: #fff;
+    font-weight: 700;
+}
+
+.history-loading {
+    padding: 20px 5px;
+    color: #89939a;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 760px) {
+    .history {
+        height: 280px !important;
+        min-height: 240px !important;
+        max-height: 320px !important;
+
+        display: flex !important;
+        flex-direction: column !important;
+
+        overflow: hidden !important;
+    }
+
+    .history .columns {
+        flex-direction: column !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .history .column-item {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 430px) {
+    .history {
+        height: 265px !important;
+        min-height: 230px !important;
+        padding: 8px;
+    }
+
+    .history .no-bg {
+        font-size: 8px;
+        gap: 3px;
+    }
+
+    .history .column-item {
+        gap: 3px;
+        padding: 4px;
+        min-height: 32px;
+    }
+
+    .history .column-player img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .history .column-item-random-text1,
+    .history .column-item-random-amount1,
+    .history .column-multiplier,
+    .history .column-win {
+        font-size: 9px;
+    }
+}
+
+
+/* ==========================================
+   GAME STAGE
+========================================== */
+
+/* ==========================================
+   AVIATOR — BOTTOM-LEFT RADIAL STAGE
+========================================== */
+
+.game-stage {
+    grid-area: stage;
+    position: relative;
+    isolation: isolate;
+
+    min-width: 0;
+    min-height: 250px;
+
     display: flex;
     align-items: center;
     justify-content: center;
-}
-.stage-grid {
-    position: absolute;
-    inset: 0;
-    opacity: .14;
-    background-image: linear-gradient(#777 1px, transparent 1px), linear-gradient(90deg, #777 1px, transparent 1px);
-    background-size: 55px 55px;
-    transform: perspective(300px) rotateX(18deg) scale(1.5);
-    transform-origin: bottom;
-}
-.flight-path {
-    position: absolute;
-    width: 75%;
-    height: 65%;
-    left: 8%;
-    bottom: 5%;
-    border-top: 2px dashed rgba(255,255,255,.12);
-    border-radius: 50%;
-    transform: rotate(-13deg);
-}
-.flight-content {
-    z-index: 2;
-    text-align: center;
-    position: relative;
-    margin-top: -10px;
-    padding: 0 12px;
-}
-.multiplier {
-    font-size: clamp(42px, 7vw, 83px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    text-shadow: 0 4px 25px rgba(0,0,0,.4);
-}
-.multiplier.waiting { font-size: 27px; letter-spacing: 0; }
-.multiplier.crashed { color: var(--red); }
-.stage-message { color: #b9b9c3; font-size: 11px; margin-top: 9px; }
-.plane {
-    position: absolute;
-    width: 110px;
-    height: 70px;
-    left: 12%;
-    bottom: 15%;
-    z-index: 3;
-    transition: left .1s linear, bottom .1s linear;
-    filter: drop-shadow(0 0 12px rgba(237,28,53,.45));
-}
-.plane svg { width: 100%; height: 100%; }
-.plane img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-/*.status-line {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px;
-    background: #1b1b22;
-    color: var(--muted);
-    font-size: 9px;
-}
-.status-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--green);
-    margin-right: 5px;
-}*/
-/* WIDER ACTION BUTTON — MAINTAIN ORIGINAL HEIGHT */
-.bet-panel .grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 8px;
-    align-items: center;
-    width: 100%;
-    padding: 0;
-}
 
-.bet-panel .grid-item {
-    min-width: 0;
-    width: 100%;
-}
-
-.bet-panel .action-label {
-    display: block;
-    width: 100%;
-    text-align: center;
-}
-
-.bet-panel .action-button {
-    width: 100%;
-    height: 100px;
-    min-height: unset;
-    box-sizing: border-box;
-}
-
-.bet-panel .
-
-.bet-panel .stake-row,
-.bet-panel .quick-amounts {
-    width: 100%;
-    min-width: 0;
-}
-.notice {
-    margin-top: 15px;
-    padding: 12px;
-    background: #1c1c23;
-    border-left: 3px solid var(--red);
-    border-radius: 5px;
-    color: #c4c4cc;
-    font-size: 9px;
-    line-height: 1.6;
-}
-.toast {
-    position: fixed;
-    right: 7%;
-    top: 25px;
-    transform: translateX(-50%) translateY(20px);
-    background: #292930;
-    border: 1px solid #484851;
-    padding: 13px 20px;
-    border-radius: 8px;
-    font-size: 10px;
-    opacity: 0;
-    pointer-events: none;
-    transition: .25s;
-    z-index: 20;
-    width: max-content;
-    max-width: 90%;
-    text-align: center;
-}
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-.footer { text-align: center; color: #696974; font-size: 8px; padding: 25px 10px; }
-
-@media(max-width:650px) {
-    .topbar { padding: 10px 3%; align-items: flex-start; }
-    .brand { font-size: 13px; gap: 7px; }
-    .brand-icon { width: 30px; height: 30px; font-size: 14px; }
-    .player-info { gap: 7px; font-size: 8px; }
-    .player-date { display: none; }
-    .account-controls { padding: 5px; gap: 3px; }
-    .currency-select { max-width: 75px; font-size: 8px; }
-    .balance-input { width: 90px; min-width: 70px; font-size: 10px; }
-    .main { width: 96%; margin-top: 13px; }
-    .game-stage { min-height: 280px; }
-    .betting-area { gap: 8px; }
-    .bet-panel { padding: 11px; }
-    .quick-amounts { flex-wrap: wrap; }
-    .quick-amounts button { min-width: 40%; }
-    .plane { width: 85px; }
-	.top {
-                padding: 9px;
-                gap: 7px;
-            }
-
-            .top span {
-                padding: 7px 10px;
-                font-size: 9px;
-            }
-
-}
-@media(max-width:420px) {
-    .topbar { flex-wrap: wrap; align-items: center; }
-    .player-info { width: 100%; justify-content: space-between; }
-    .account-controls { margin-left: auto; }
-    .betting-area { grid-template-columns: 1fr; }
-    .bet-panel { padding: 15px; }
-    .quick-amounts { flex-wrap: nowrap; }
-    .quick-amounts button { min-width: 0; }
-    .game-stage { min-height: 260px; }
-}
-
-
-/* BETWAY-INSPIRED AVIATOR LAYOUT — CSS override only */
-:root {
-    --bg: #05070b;
-    --panel: #26343a;
-    --panel2: #34434a;
-    --red: #f12d3e;
-    --green: #00d96f;
-    --text: #f5f7fa;
-    --muted: #9aa6ac;
-}
-body {
-    background: #05070b;
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-}
-.topbar {
-    min-height: 58px;
-    padding: 10px 3%;
-    background: #05070b;
-    border-bottom: 1px solid #20272d;
-}
-.brand {
-    gap: 8px;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -.5px;
-}
-.brand-icon {
-    width: 0;
-    height: 0;
     overflow: hidden;
-    display: none;
-}
-.brand span {
-    color: #ed3144;
-    font-size: 13px;
-    letter-spacing: .1px;
-    margin-left: 2px;
-}
-.player-info {
-    gap: 10px;
-    color: #9aa6ac;
-    font-size: 10px;
-}
-.player-name { color: #f5f7fa; }
-.account-controls {
-    background: #101419;
-    border: 1px solid #2b343a;
-    border-radius: 8px;
-    padding: 5px 8px;
-}
-.currency-select, .balance-input { color: #00df70; }
-.currency-select option { background: #101419; }
-.account-hint { color: #66747b; }
-.main {
-    width: min(1120px, 96%);
-    margin: 12px auto 0;
-}
-.game-heading {
-    margin-bottom: 8px;
-}
-.game-heading h2 {
-    font-size: 15px;
-    letter-spacing: 0;
-}
-.game-heading small {
-    color: #8e9aa1;
-    font-size: 8px;
-}
-.history {
-    background: #10161b;
-    border: 1px solid #202a31;
-    border-bottom: 0;
-    border-radius: 10px 10px 0 0;
-    min-height: 36px;
-    padding: 7px 10px;
-    gap: 6px;
-}
-.history-chip {
-    background: transparent;
-    border: 0;
-    border-radius: 4px;
-    padding: 5px 8px;
-    font-size: 8px;
-    font-weight: 700;
-    color: #b8c2c8;
-}
-.history-chip.low { color: #f34b58; }
-.history-chip.high { color: #00d96f; }
-.game-stage {
-    min-height: 400px;
+
     background:
-        radial-gradient(ellipse at 62% 42%, rgba(0, 83, 255, .44) 0%, rgba(0, 48, 130, .20) 24%, transparent 51%),
-        linear-gradient(180deg, #060a12 0%, #080e18 70%, #070a10 100%);
-    border: 1px solid #202a31;
-    border-top: 0;
-    overflow: hidden;
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(240,24,75,.20) 0%,
+            rgba(110,10,32,.10) 24%,
+            transparent 53%
+        ),
+        repeating-conic-gradient(
+            from 270deg at 0% 100%,
+            #111113 0deg 10deg,
+            #050506 10deg 20deg
+        );
+
+    border: 1px solid #292d31;
+    border-radius: 15px;
+
+    box-shadow:
+        inset 0 0 65px rgba(0,0,0,.45),
+        0 12px 34px rgba(0,0,0,.18);
 }
+
 .game-stage::before {
     content: "";
     position: absolute;
     inset: 0;
+    z-index: 0;
     pointer-events: none;
-    opacity: .85;
+
     background:
-        radial-gradient(ellipse at 65% 45%, rgba(18, 91, 255, .24), transparent 45%),
-        linear-gradient(115deg, transparent 35%, rgba(20, 74, 180, .13) 48%, transparent 67%);
-}
-.stage-grid {
-    opacity: .08;
-    background-image:
-        linear-gradient(rgba(112,151,205,.35) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(112,151,205,.35) 1px, transparent 1px);
-    background-size: 54px 54px;
-    transform: perspective(330px) rotateX(12deg) scale(1.45);
-}
-.flight-path {
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 66%;
-    border: 0;
-    border-radius: 0;
-    transform: none;
-    background: rgba(207, 47, 49, .48);
-    clip-path: polygon(0 93%, 14% 89%, 28% 81%, 42% 70%, 56% 57%, 70% 39%, 84% 19%, 84% 100%, 0 100%);
+        radial-gradient(
+            ellipse at 0% 100%,
+            rgba(255,35,75,.13),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            transparent 35%,
+            rgba(255,255,255,.012) 55%,
+            transparent 75%
+        );
+
     opacity: .9;
 }
-.flight-path::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: #ef3b4f;
-    clip-path: polygon(0 92%, 14% 88%, 28% 80%, 42% 69%, 56% 56%, 70% 38%, 84% 18%, 84% 20%, 70% 40%, 56% 58%, 42% 71%, 28% 82%, 14% 90%, 0 94%);
-}
-.flight-content {
-    margin-top: -16px;
-}
-.multiplier {
-    color: #dceeff;
-    font-size: clamp(43px, 6vw, 80px);
-    text-shadow: 0 0 26px rgba(42, 132, 255, .55);
-    letter-spacing: -2px;
-}
-.multiplier.waiting {
-    font-size: 23px;
-    color: #d2dbe2;
-    letter-spacing: 0;
-}
-.multiplier.crashed {
-    color: #ff4558;
-    text-shadow: 0 0 22px rgba(241,45,62,.4);
-}
-.stage-message {
-    color: #a5b3bd;
-    font-size: 10px;
-}
-.plane {
-    width: 100px;
-    height: 64px;
-    filter: drop-shadow(0 0 12px rgba(239,59,79,.35));
-}
-.plane svg path:first-child { fill: #ef3548; }
-.plane svg path:nth-child(2) { fill: #ff6575; }
-.plane svg path:nth-child(3) { fill: #bd1b30; }
-.status-line {
-    background: #10161b;
-    border: 1px solid #202a31;
-    border-top: 0;
-    padding: 10px 12px;
-    color: #89969e;
-    font-size: 8px;
-}
-.status-dot { background: #00d96f; }
-.betting-area {
-    gap: 8px;
-    margin-top: 8px;
-}
-.bet-panel {
-    background: linear-gradient(180deg, #34434a 0%, #26343a 100%);
-    border: 1px solid #3d4b51;
-    border-radius: 14px;
-    padding: 12px;
-    box-shadow: none;
-}
-.panel-title {
-    margin-bottom: 10px;
-    padding: 0 3px 8px;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    font-size: 10px;
-    color: #f1f4f5;
-}
-.panel-title span { color: #a8b5bb; }
-.stake-label {
-    color: #b2bec4;
-    font-size: 8px;
-    margin-bottom: 5px;
-}
-.stake-row { margin-bottom: 8px; }
-.stake-input {
-    background: #202b31;
-    border: 1px solid #425057;
-    border-radius: 7px;
-    padding: 10px;
-    font-size: 12px;
-}
-.stake-input:focus { border-color: #00d96f; }
-.quick-amounts {
-    gap: 5px;
-    margin-bottom: 9px;
-}
-.quick-amounts button {
-    background: #3d4b51;
-    color: #e4eaed;
-    border: 1px solid #4b5a60;
-    border-radius: 6px;
-    padding: 7px 3px;
-    font-size: 8px;
-    font-weight: 700;
-}
-.quick-amounts button:hover {
-    background: #4a5b62;
-}
-.action-button {
-    border-radius: 9px;
-    padding: 13px 9px;
-    background: #00d96f;
-    color: #fff;
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0;
-    box-shadow: none;
-}
-.action-button.cashout {
-    background: #ff9700;
-    color: #fff;
-}
-.action-button:disabled {
-    background: #4a555a;
-    color: #a4afb4;
-}
-.bet-summary {
-    margin-top: 9px;
-    color: #b0bcc2;
-    font-size: 8px;
-	text-align: center;
-	display: grid;
+
+/* Remove the old blue technical grid */
+.stage-grid {
+    display: none !important;
 }
 
-.betMetricValue{
-	width: 100%;
-	font-weigth: 100;
-}
-
-.bet-summary strong { 
-color: #fff;
-	text-align: center; }
-.notice {
-    margin-top: 8px;
-    padding: 12px;
-    background: #c9d8d0;
-    border: 0;
-    border-left: 3px solid #00d96f;
-    border-radius: 10px;
-    color: #34443d;
-    font-size: 8px;
-    line-height: 1.5;
-}
-.toast {
-    background: #17232a;
-    border: 1px solid #40515a;
-    border-radius: 12px;
-}
-.footer {
-    color: #64737b;
-    padding: 15px 10px;
-}
-@media(max-width:650px) {
-    .topbar {
-        padding: 9px 3%;
-        background: #05070b;
-        align-items: center;
-    }
-    .brand { font-size: 17px; gap: 6px; }
-    .brand span { font-size: 10px; }
-    .player-info { gap: 7px; font-size: 8px; }
-    .account-controls { padding: 4px 6px; }
-    .currency-select { max-width: 60px; font-size: 8px; }
-    .balance-input { width: 72px; min-width: 62px; font-size: 9px; }
-    .main { width: 98%; margin-top: 8px; }
-    .game-heading { margin-bottom: 6px; }
-    .history { min-height: 32px; padding: 5px 7px; }
-    .game-stage { min-height: 285px; }
-    .flight-path { height: 58%; }
-    .plane { width: 78px; height: 54px; }
-    .status-line { padding: 8px 9px; }
-    .betting-area { gap: 7px; margin-top: 7px; }
-    .bet-panel { padding: 10px; border-radius: 12px; }
-    .panel-title { margin-bottom: 8px; padding-bottom: 6px; }
-    .quick-amounts { gap: 4px; margin-bottom: 7px; }
-    .quick-amounts button { padding: 7px 2px; min-width: 0; }
-    .action-button { color: #fff; padding: 12px 8px; }
-    .notice { padding: 10px; }
-}
-@media(max-width:420px) {
-    .topbar { flex-wrap: wrap; align-items: center; }
-    .player-info { width: 100%; justify-content: space-between; }
-    .account-controls { margin-left: auto; }
-    /* Betway mobile reference shows two compact panels stacked. */
-    .betting-area { grid-template-columns: 1fr; }
-    .bet-panel { padding: 12px; }
-    .quick-amounts { flex-wrap: nowrap; }
-    .quick-amounts button { min-width: 0; }
-    .game-stage { min-height: 260px; }
-}
-
-
-/* 1win-inspired page layout; original game logic untouched */
-:root{--shell:#062733;--shell-deep:#041d27;--accent:#24b900;--accent-hover:#31d20a;--plane-color:#f0184b;--game-glow:rgba(0,91,255,.24)}
-body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
-.topbar{background:var(--shell-deep);border-bottom:1px solid #1c3b45;min-height:62px;padding:9px 3%}
-.brand{display:flex;align-items:center;gap:8px;font-size:40px;font-weight:900}
-.brand-icon{display:none}
-.platform-brand{color:#fff!important;font-size:32px;font-style:italic;font-weight:900}
-.brand-game{color:#f12d48!important;font-size:16px;font-style:italic;font-weight:800}
-.platform-theme-select{max-width:20px;background:#123846;color:#eaf3f6;border:1px solid #245160;border-radius:7px;padding:5px 3px;font-size:2px}
-.platform-theme-select option{background:#10232b;color:#fff}
-.account-controls{background:#0b303d;border:1px solid #1a4b5a;border-radius:8px}
-.currency-select,.balance-input{color:var(--accent-hover)}
-.account-hint{color:#78949e}
-.main{width:min(1200px,97%);margin:12px auto;display:grid;grid-template-columns:minmax(225px,29%) minmax(0,1fr);grid-template-areas:"heading heading" "history stage" "history status" "history bets" "notice notice";gap:7px 9px}
-.game-heading{grid-area:heading;margin:0;min-height:27px}.game-heading h2{font-size:14px;color:#f12d48;letter-spacing:0}.game-heading small{color:#a6b9c0;font-size:8px}
-.history{grid-area:history;min-height:420px;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:10px;background:#17191c;border:1px solid #2b3034;border-radius:14px;overflow:auto}
-.history-chip{display:block;width:100%;text-align:left;background:#222528;border:1px solid #292d30;border-radius:7px;color:#c7d0d4;padding:8px 10px;font-size:9px}
-.history-chip:first-child{text-align:center;background:#303438;color:#e9eef0;font-weight:700}.history-chip.low{color:#f04c61}.history-chip.high{color:#8b68e8}
-.game-stage{grid-area:stage;min-height:250px;border:1px solid #292d31;border-radius:15px;background:radial-gradient(ellipse at 55% 53%,var(--game-glow),transparent 43%),repeating-conic-gradient(from 250deg at 50% 50%,#101113 0deg 11deg,#08090a 11deg 22deg);overflow:hidden}
-.stage-grid{display:none}.flight-path{left:0;bottom:0;width:100%;height:62%;border:0;border-radius:0;transform:none;background:rgba(220,26,57,.56);clip-path:polygon(0 96%,12% 89%,26% 79%,40% 66%,54% 52%,68% 36%,82% 15%,82% 100%,0 100%)}
-.flight-path:after{content:"";position:absolute;inset:0;background:var(--plane-color);clip-path:polygon(0 94%,12% 87%,26% 77%,40% 64%,54% 50%,68% 34%,82% 13%,82% 15%,68% 37%,54% 53%,40% 67%,26% 80%,12% 90%,0 97%)}
-.multiplier{color:#d9eaff;text-shadow:0 0 24px rgba(36,126,255,.55);letter-spacing:-2px}.multiplier.waiting{color:#e1e7ec;font-size:20px;letter-spacing:0}.multiplier.crashed{color:#f12d48}
-.stage-message{color:#a4b2ba;font-size:9px}.plane{width:90px;height:58px;filter:drop-shadow(0 0 8px rgba(240,24,75,.35))}.plane svg path:first-child{fill:var(--plane-color)}.plane svg path:nth-child(2){fill:#ff607d}.plane svg path:nth-child(3){fill:#b70f36}
-.status-line{grid-area:status;background:#17191c;border:1px solid #292d31;border-radius:8px;padding:8px 11px;color:#929da3;font-size:8px}.status-dot{background:var(--accent)}
-.betting-area{grid-area:bets;margin:0;gap:7px}.bet-panel{min-width:0;background:#17191c;border:1px solid #292d31;border-radius:14px;padding:12px;box-shadow:none}
-.panel-title{justify-content:center;margin-bottom:10px;padding:7px 12px;background:#2a2d31;border:1px solid #34393d;border-radius:18px;font-size:9px}.panel-title span{color:#a8b2b7}
-.stake-label{color:#aab4ba;font-size:8px}.stake-input{background:#202326;border:1px solid #343a3e;border-radius:7px;padding:10px}.stake-input:focus{border-color:var(--accent)}
-.quick-amounts{gap:5px;margin-bottom:9px}.quick-amounts button{background:transparent;border:0;color:#aab5bb;border-radius:5px;padding:6px 2px;font-size:8px}.quick-amounts button:hover{background:#292e32}
-.action-button{background:var(--accent);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:10px;padding:13px 8px;font-size:12px;font-weight:800;letter-spacing:0;box-shadow:0 3px 12px rgba(0,0,0,.25)}.action-button:hover{background:var(--accent-hover)}.action-button.cashout{background:#ff9700;color:#fff}.action-button:disabled{background:#454b4f;color:#a7b0b4}
-.bet-summary{color:#fff;font-size:8px;margin-top:9px; background: none;}.bet-summary strong{color:#eaf0f3}
-.notice{grid-area:notice;margin-top:1px;background:#17191c;border:1px solid #292d31;border-left:3px solid var(--accent);border-radius:9px;color:#aeb8bd;font-size:8px}
-@media(max-width:760px){.topbar{padding:9px 2%;gap:8px}.brand{gap:5px;font-size:18px;flex-wrap:wrap}.platform-brand{font-size:31px}.brand-game{font-size:16px}.platform-theme-select{max-width:14px;font-size:8px}.player-info{gap:6px;font-size:8px}.account-controls{padding:4px 5px}.currency-select{max-width:57px;font-size:8px}.balance-input{width:68px;min-width:55px;font-size:9px}.main{width:98%;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "stage" "status" "bets" "history" "notice";gap:6px;margin-top:8px}.game-stage{min-height:250px}.history{min-height:72px;max-height:150px;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;border-radius:10px}.history-chip{width:auto;min-width:max-content;text-align:center}.history-chip:first-child{min-width:max-content}.betting-area{grid-template-columns:1fr 1fr}.bet-panel{padding:9px}.panel-title{padding:6px 7px;margin-bottom:8px}.quick-amounts{gap:2px}.quick-amounts button{font-size:7px}.action-button{padding:12px 5px;font-size:10px; color: #fff;}.notice{padding:10px}}
-@media(max-width:430px){.topbar{flex-wrap:wrap;align-items:center}.brand{width:100%;justify-content:space-between}.player-info{width:100%;justify-content:space-between}.betting-area{grid-template-columns:1fr 1fr}.game-stage{min-height:225px}.multiplier{font-size:40px}}
-
-
-/* Stake field: clean amount display without browser +/- steppers */
-.stake-input {
-    appearance: textfield;
-    -moz-appearance: textfield;
-    padding-right: 14px;
-}
-.stake-input::-webkit-inner-spin-button,
-.stake-input::-webkit-outer-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
-}
-
-/* Sponsor splash displayed in place of the waiting-round text */
-.partner-splash {
-    position: absolute;
-    z-index: 4;
-    left: 50%;
-    top: 16%;
-    transform: translateX(-50%);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 7px;
-    width: min(250px, 78%);
-    pointer-events: none;
-    text-align: center;
-}
-.game-stage:has(.multiplier.waiting) .partner-splash {
-    display: flex;
-}
-.game-stage:has(.multiplier.waiting) .multiplier {
-    font-size: 0 !important;
-    line-height: 0;
-    text-shadow: none;
-}
-.game-stage:has(.multiplier.waiting) .stage-message {
-    display: none;
-}
-.partner-lockup {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-}
-.partner-ufc {
-    color: #e51e3c;
-    font-family: Impact, "Arial Black", sans-serif;
-    font-size: clamp(31px, 5vw, 46px);
-    font-style: italic;
-    font-weight: 900;
-    letter-spacing: -2px;
-    line-height: .9;
-    text-shadow: 0 2px 0 #650817;
-}
-.partner-divider {
-    width: 1px;
-    height: 34px;
-    background: rgba(255,255,255,.22);
-}
-.partner-aviator {
-    color: #f04a62;
-    font-family: Georgia, serif;
-    font-size: 18px;
-    font-style: italic;
-    font-weight: 900;
-    text-shadow: 0 0 10px rgba(240,24,75,.2);
-}
-.partner-caption {
-    color: #e9e9eb;
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    border-bottom: none;
-    padding: 0 16px 5px;
-}
-.partner-spribe {
-    margin-top: 3px;
-    padding: 8px 14px 6px;
-    color: #f0f2f4;
-    background: rgba(22, 32, 25, .88);
-    border: 1px solid rgba(126, 196, 67, .55);
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 900;
-    box-shadow: 0 0 18px rgba(80, 150, 50, .12);
-}
-.partner-spribe small {
-    display: block;
-    color: #a9c88b;
-    font-size: 8px;
-    font-weight: 500;
-    margin-top: 3px;
-}
-.partner-spribe .partner-check {
-    color: #72e34c;
-    font-size: 11px;
-}
-.plane {
-    width: 118px;
-    height: 78px;
-    filter: drop-shadow(0 0 8px rgba(240,24,75,.48));
-    transform: rotate(-2deg);
-}
-.plane svg {
-    overflow: visible;
-}
-.plane svg path:first-child {
-    fill: var(--plane-color);
-}
-.plane svg path:nth-child(2) {
-    fill: #ff6b87;
-}
-.plane svg path:nth-child(3) {
-    fill: #9e0b2b;
-}
-.plane svg path:nth-child(4) {
-    fill: #e91d48;
-}
-.plane svg path:nth-child(5) {
-    fill: #ffb0bf;
-}
-@media(max-width:760px) {
-    .partner-splash { top: 13%; width: min(220px, 82%); gap: 6px; }
-    .partner-ufc { font-size: 34px; }
-    .partner-aviator { font-size: 16px; }
-    .partner-caption { font-size: 9px; }
-    .partner-spribe { font-size: 13px; padding: 7px 12px 5px; }
-    .plane { width: 92px; height: 62px; }
-}
-
-/* DYNAMIC FLIGHT CURVE */
-.flight-path {
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    border-radius: 0;
-    background: none !important;
-    clip-path: none !important;
-    transform: none;
-    opacity: 1;
-    overflow: visible;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.flight-path::after {
-    display: none;
+/* Flight trail */
+#flightLine {
+    filter:
+        drop-shadow(0 0 5px var(--plane-color))
+        drop-shadow(0 0 12px rgba(240,24,75,.3));
 }
 
 #flightArea {
-    fill: rgba(220, 26, 57, .25);
+    fill: rgba(240,24,75,.18);
+}
+
+/* Aircraft enhancement */
+.plane {
+    filter:
+        drop-shadow(0 0 5px var(--plane-color))
+        drop-shadow(0 0 12px rgba(240,24,75,.5))
+        drop-shadow(0 5px 8px rgba(0,0,0,.7));
+}
+
+/* Keep the existing flight text readable */
+.multiplier {
+    text-shadow: 0 0 20px rgba(240,24,75,.22);
+}
+
+/* Desktop aircraft proportions */
+@media (min-width: 761px) {
+    .plane {
+        width: 140px;
+        height: 92px;
+    }
+}
+
+
+.stage-grid {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+
+    display: block;
+    pointer-events: none;
+    opacity: .16;
+
+    background-image:
+        linear-gradient(rgba(90,150,255,.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(90,150,255,.25) 1px, transparent 1px);
+
+    background-size: 45px 45px;
+}
+
+.stage-message.crashed {
+    color: #ff304b !important;
+    font-weight: 900;
+    text-shadow: 0 0 12px rgba(255, 48, 75, .35);
+}
+
+/* ACTUAL SVG FLIGHT PATH */
+
+.flight-path {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+    pointer-events: none;
+
+    background: none;
+    border: 0;
+    clip-path: none;
+    transform: none;
+}
+
+#flightArea {
+    fill: rgba(220,26,57,.25);
     stroke: none;
 }
 
@@ -1037,743 +1135,218 @@ body{background:var(--shell);font-family:Arial,Helvetica,sans-serif}
     filter: drop-shadow(0 0 7px var(--plane-color));
 }
 
-.stage-grid {
-    display: block;
+/* MULTIPLIER AND ROUND MESSAGE */
+
+.flight-content {
+    position: relative;
+    z-index: 2;
+
+    margin-top: -10px;
+    padding: 0 12px;
+
+    text-align: center;
+}
+
+.multiplier {
+    color: #d9eaff;
+    font-size: clamp(40px, 9vw, 84px);
+    font-weight: 900;
+    letter-spacing: -2px;
+
+    text-shadow: 0 0 24px rgba(36,126,255,.55);
+}
+
+.multiplier.waiting {
+    color: #e1e7ec;
+    font-size: 20px;
+    letter-spacing: 0;
+}
+
+.multiplier.crashed {
+    color: #ff304b !important;
+    text-shadow: 0 0 22px rgba(255,48,75,.55);
+}
+
+.stage-message {
+    margin-top: 9px;
+    color: #a4b2ba;
+    font-size: 9px;
+}
+
+.game-stage .multiplier.crashed ~ .stage-message {
+    color: #ff304b;
+}
+
+/* AIRCRAFT */
+
+.plane {
     position: absolute;
-    inset: 0;
-    opacity: 0.16;
+    left: 12%;
+    bottom: 15%;
+    z-index: 3;
+
+    width: 118px;
+    height: 78px;
+
+    transform: rotate(-2deg);
+    transition: left .1s linear, bottom .1s linear;
+
+    filter: drop-shadow(0 0 8px rgba(240,24,75,.48));
+}
+
+.plane img,
+.plane svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    overflow: visible;
+}
+
+.plane svg path:first-child {
+    fill: var(--plane-color);
+}
+
+.plane svg path:nth-child(2) { fill: #ff6b87; }
+.plane svg path:nth-child(3) { fill: #9e0b2b; }
+.plane svg path:nth-child(4) { fill: #e91d48; }
+.plane svg path:nth-child(5) { fill: #ffb0bf; }
+
+/* ==========================================
+   WAITING ROUND PARTNER SPLASH
+========================================== */
+
+.partner-splash {
+    position: absolute;
+    left: 50%;
+    top: 16%;
+    z-index: 4;
+
+    width: min(250px, 78%);
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    transform: translateX(-50%);
     pointer-events: none;
-    background-image:
-        linear-gradient(rgba(90, 150, 255, .25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(90, 150, 255, .25) 1px, transparent 1px);
-    background-size: 45px 45px;
-    z-index: 0;
-}
-
-.stake-row {
-    display: flex;
-    align-items: stretch;
-    gap: 5px;
-	background-color: #13131a;
-	padding: 2px;
-	border-radius: 11px;
-}
-
-.stake-adjust-btn {
-    width: 28px;
-    min-width: 28px;
-    border: 1px solid #40515a;
-    border-radius: 11px;
-    background: #31313a;
-    color: #fff;
-    font-size: 23px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.stake-adjust-btn:hover {
-    background: #00b95e;
-    border-color: #00d96f;
-}
-
-.stake-input {
-	padding: 0;
-	font-weight: bolder;
-    flex: 1;
-    width: 100%;
-    min-width: 30%;
     text-align: center;
 }
 
-.panel-title{
-	color: #fff;
-	width: 50%;
-	display: flex;
-	gap: 18px;
-	color: #fff;
-	text-transform: capitalize;
-	font-size: 14px;
-	margin: auto;
-	margin-bottom: 3px;
-	background-color: #19191f;
-	padding: 5px;
+.game-stage:has(.multiplier.waiting) .partner-splash {
+    display: flex;
 }
 
-.title-text1{
-	background-color: #0c1f29;
-	width: 50%;
-	justify-content: center;
-	padding: 5px;
-	border-radius: 10px;
-	font-weight: 100%;
+.game-stage:has(.multiplier.waiting) .multiplier {
+    font-size: 0 !important;
+    line-height: 0;
+    text-shadow: none;
 }
 
-.title-text2{
-	width: 50%;
-	justify-content: right;	
-	padding: 5px;
+.game-stage:has(.multiplier.waiting) .stage-message {
+    display: none;
 }
 
-.amount-grid{
-	display: grid;
-	grid-template-columns: auto auto;
+.partner-splash.splash-hidden {
+    display: none !important;
 }
 
-.selection-amount{
-	background-color: #19191f;
-	font-size: 14px;
-	background-color: #19191f;
-}
-
-/* BET SUMMARY — CENTERED, REGULAR WEIGHT, SLIGHTLY LARGER */
-/* BET SUMMARY — CENTERED INSIDE THE BUTTON */
-
-.bet-panel .action-button .bet-summary {
+.partner-lockup {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background: transparent;
-    border: none;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 100;
-    line-height: 1.3;
-    text-transform: capitalize;
-}
-
-.bet-panel .action-button .bet-summary span {
-    font-size: inherit;
-    font-weight: 400;
-    color: inherit;
-}
-
-
-/* CURRENCY MOBILE MENU */
-
-.currency-dropdown {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    z-index: 100;
-}
-
-.currency-menu-button {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
     gap: 12px;
-    min-width: 105px;
-    padding: 10px 12px;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 9px;
-    background: #19191f;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
 }
 
-.currency-menu-button i {
+.partner-ufc {
+    color: #e51e3c;
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: clamp(31px, 5vw, 46px);
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: .9;
+    text-shadow: 0 2px 0 #650817;
+}
+
+.partner-divider {
+    width: 1px;
+    height: 34px;
+    background: rgba(255,255,255,.22);
+}
+
+.partner-aviator {
+    display: flex;
+    align-items: center;
+    color: #f04a62;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    font-style: italic;
+    font-weight: 900;
+}
+
+.partner-aviator img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+.partner-caption {
+    padding: 0 16px 5px;
+    color: #e9e9eb;
     font-size: 10px;
-    color: #aaa;
-}
-
-.currency-menu {
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    width: 145px;
-    max-height: 260px;
-    overflow-y: auto;
-    padding: 6px;
-    background: #19191f;
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 10px;
-    box-shadow: 0 12px 30px rgba(0,0,0,0.4);
-    display: none;
-    z-index: 9999;
-}
-
-.currency-menu.open {
-    display: block;
-}
-
-.currency-menu button {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    border: 0;
-    border-radius: 6px;
-    background: transparent;
-    color: #ddd;
-    text-align: left;
-    font-size: 12px;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.currency-menu button:hover,
-.currency-menu button.active {
-    background: rgba(0,180,255,0.15);
-    color: #00b4ff;
-}
-
-
-
-/* QUICK AMOUNT BUTTONS */
-
-.quick-amounts {
-    padding: 2px;
-    border-radius: 9px;
-    background: #17191f;
-    gap: 3px;
-}
-
-.quick-amounts button {
-    min-height: 23px;
-    border: 1px solid rgba(255,255,255,0.07);
-    border-radius: 6px;
-    background: #292c34;
-    color: #fff;
-    font-size: 12px;
-    font-weight: 700;
-    transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.quick-amounts button:hover:not(:disabled) {
-    background: #343b48;
-    border-color: #00b4ff;
-}
-
-.quick-amounts button:disabled {
-    opacity: 0.5;
-}
-
-/* BET PANEL TEXT */
-
-.bet-panel .panel-title,
-.bet-panel .action-label,
-.bet-panel .bet-summary,
-.bet-panel .stake-label,
-.bet-panel .stake-row,
-.bet-panel .quick-amounts {
-    text-transform: none;
-}
-
-</style>
-
-<style id="aviator-visual-refinements">
-/* Visual refinements merged into the original page structure. */
-:root { --visual-glow: rgba(24, 112, 255, .28); }
-body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); }
-.topbar { box-shadow: 0 8px 28px rgba(0,0,0,.22); }
-.brand-icon { display:grid; place-items:center; color:#fff; }
-.brand-icon .fa-plane { font-size:17px; transform:rotate(-12deg); }
-.partner-aviator .fa-plane { margin-right:5px; }
-.partner-spribe .fa-circle-dot { margin-right:4px; }
-.partner-check .fa-circle-check { color:#22d879; }
-.game-stage {
-  isolation:isolate;
-  box-shadow: inset 0 0 70px rgba(0,0,0,.24), 0 12px 34px rgba(0,0,0,.18);
-}
-.game-stage::before {
-  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  background: radial-gradient(ellipse at 62% 45%, var(--visual-glow), transparent 52%),
-              linear-gradient(135deg, rgba(255,255,255,.025), transparent 48%);
-}
-.flight-content, .plane { z-index:2; }
-.history-chip {
-	transition: transform .15s ease,
-	background .15s ease;
-	}
-.history-chip:hover {
-	transform: translateY(-1px);
-	}
-.bet-panel {
-	box-shadow: 0 10px 26px rgba(0,0,0,.16);
-	}
-.action-button {
-	transition: filter .15s ease,
-	transform .15s ease;
-	color: #fff;
-	}
-.action-button:not(:disabled):hover {
-	filter:brightness(1.08);
-	transform:translateY(-1px);
-	}
-.brand-icon i, .partner-aviator i, .partner-spribe i, .partner-check i { line-height:1; }
-@media (prefers-reduced-motion: reduce) {
-  .history-chip, .action-button { transition:none;  color: #fff;}
-}
-
- .players {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        padding: 8px 12px;
-        background: #171d22;
-        border-radius: 9px;
-      }
-      .player-avatars {
-        display: flex;
-        align-items: center;
-        padding-left: 5px;
-      }
-      .player-avatar {
-        display: block;
-        width: 27px;
-        height: 27px;
-        margin-left: -6px;
-        object-fit: cover;
-        border: 2px solid #171d22;
-        border-radius: 50%;
-        background: #303b46;
-      }
-	  /* FINAL LAYOUT CORRECTIONS */
-
-.main {
-    grid-template-columns: minmax(225px, 29%) minmax(0, 1fr);
-
-    grid-template-areas:
-        "heading heading"
-        "history ticker"
-        "history stage"
-        "history players"
-        "history status"
-        "history bets"
-        "notice notice";
-}
-
-.game-heading { grid-area: heading; }
-.history { grid-area: history; }
-.top { grid-area: ticker; min-width: 0; }
-.game-stage { grid-area: stage; }
-.players { grid-area: players; }
-.status-line { grid-area: status; }
-.betting-area { grid-area: bets; }
-.notice { grid-area: notice; }
-
-@media(max-width:760px) {
-    .main {
-        grid-template-columns: minmax(0, 1fr);
-
-        grid-template-areas:
-            "heading"
-            "ticker"
-            "stage"
-            "players"
-            "status"
-            "bets"
-            "history"
-            "notice";
-    }
-}
-
-/* ODDS TICKER — FIT ABOVE THE FLIGHT PANEL */
-
-.top {
-    grid-area: ticker;
-    width: 100%;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    gap: 6px;
-    padding: 9px;
-    overflow: hidden;
-    background: #111a20;
-    border: 1px solid #263640;
-    border-radius: 10px;
-}
-
-.top span {
-    min-width: 0;
-    text-align: center;
-    padding: 8px 3px;
-    border-radius: 6px;
-    background: #202b34;
-    font-size: 11px;
     font-weight: 800;
-    white-space: nowrap;
+    letter-spacing: 1.2px;
 }
 
-@media(max-width:760px) {
-    .top {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-        gap: 5px;
-        padding: 7px;
-    }
+.partner-spribe {
+    margin-top: 3px;
+    padding: 8px 14px 6px;
 
-    .top span {
-        padding: 7px 2px;
-        font-size: 10px;
-    }
-}
-
-@media(max-width:430px) {
-    .top {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-}
-
-/* GREEN NOTIFICATION */
-
-.toast {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 2000;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-
-    width: max-content;
-    min-width: 280px;
-    max-width: calc(100vw - 30px);
-
-    padding: 13px 14px;
-
-    background: #102c21;
-    border: 1px solid #00d96f;
-    border-left: 4px solid #00d96f;
+    color: #f0f2f4;
+    background: rgba(22,32,25,.88);
+    border: 1px solid rgba(126,196,67,.55);
     border-radius: 10px;
 
-    color: #eafff3;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 1.5;
-
-    box-shadow: 0 10px 35px rgba(0,0,0,.4);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-12px);
-
-    transition: .25s ease;
-}
-
-.toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-}
-
-#toastMessage {
-    flex: 1;
-    min-width: 0;
-}
-
-.toast-close {
-    flex-shrink: 0;
-    width: 28px;
-    height: 28px;
-
-    display: grid;
-    place-items: center;
-
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 6px;
-
-    color: white;
-    font-size: 21px;
-    line-height: 1;
-
-    cursor: pointer;
-}
-
-.toast-close:hover {
-    background: #ed1c35;
-    border-color: #ed1c35;
-}
-
-@media(max-width:600px) {
-    .toast {
-        top: 12px;
-        right: 12px;
-        left: 12px;
-        width: auto;
-        min-width: 0;
-        max-width: none;
-    }
-}
-
-/* BET BUTTON */
-
-.action-button {
-    width: 100%;
-    background: #00c875;
-    color: #fff;
-    border: 0;
-    border-radius: 9px;
-    padding: 15px 10px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 900;
-    cursor: pointer;
+    box-shadow: 0 0 18px rgba(80,150,50,.12);
 }
 
-/* CASH OUT BUTTON */
-
-.action-button.cashout {
-    background: #ff9700;
-    color: #fff;
+.partner-spribe small {
+    display: block;
+    margin-top: 3px;
+    color: #a9c88b;
+    font-size: 8px;
+    font-weight: 500;
 }
 
-/* CANCEL BUTTON */
-
-.action-button.cancel {
-    background: #ed1c35;
-    color: #fff;
-}
-
-/* DISABLED BUTTON */
-
-.action-button:disabled {
-    background: #414b50;
-    color: #aab4b8;
-    cursor: not-allowed;
-    opacity: .8;
-}
-
-/* AMOUNT DISPLAY UNDER BUTTON */
-
-.bet-summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    margin-top: 2px;
-    padding: 4px 7px;
-    background: none;
-    border: 1px solid none;
-    border-radius: 7px;
-    color: #fff;
+.partner-check {
+    color: #72e34c;
     font-size: 11px;
 }
 
-.bet-summary strong {
-    color: #fff;
-    font-size: 12px;
-    font-weight: 900;
-}
-/* BETTING AREA — ALWAYS TWO PANELS SIDE BY SIDE */
+/* ROUND PROGRESS */
 
-.betting-area {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
-}
-
-.bet-panel {
-    min-width: 0;
-    width: 100%;
-}
-
-@media (max-width: 430px) {
-    .betting-area {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
-    }
-
-    .bet-panel {
-        padding: 9px;
-    }
-
-    .stake-adjust-btn {
-        width: 29px;
-        min-width: 29px;
-        font-size: 18px;
-    }
-
-    .stake-input {
-        padding: 9px 3px;
-        font-size: 12px;
-    }
-
-    .quick-amounts {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 4px;
-    }
-
-    .quick-amounts button {
-        min-width: 0;
-        padding: 7px 2px;
-        font-size: 9px;
-    }
-
-    .action-button {
-        padding: 11px 3px;
-        font-size: 11px;
-		color: #fff;
-    }
-
-    .bet-summary {
-        padding: 7px 5px;
-        gap: 3px;
-        font-size: 9px;
-    }
-
-    .bet-summary strong {
-        font-size: 10px;
-    }
-}
-
-/* BETTING PANELS — RESPONSIVE LAYOUT */
-
-.betting-area {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 1fr;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
-}
-
-.bet-panel {
-    width: 100%;
-    min-width: 0;
-}
-
-/* Mobile: Panel 1 above Panel 2 */
-@media (max-width: 600px) {
-    .betting-area {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto;
-        gap: 10px;
-    }
-}
-
-
-/* =========================================
-   FINAL MOBILE HEADER AND ODDS TICKER
-========================================= */
-
-/* 1. MOBILE PLAYER NAME ABOVE BALANCE BOX */
-
-@media (max-width: 650px) {
-    .topbar {
-        flex-wrap: wrap;
-    }
-
-    .brand {
-        width: 100%;
-    }
-
-    .player-info {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        justify-content: flex-start;
-        gap: 4px;
-    }
-
-    .player-info > div:first-child {
-        align-self: flex-end;
-        text-align: right;
-    }
-
-    .player-info > div:last-child {
-        align-self: flex-end;
-    }
-
-    .player-name {
-        font-size: 11px;
-        font-weight: 800;
-    }
-
-    .account-controls {
-        margin-left: 0;
-    }
-}
-
-
-/* 2. ODDS TICKER — ONE LINE WITH CONTINUATION (...) */
-
-.top {
-    display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
-    grid-auto-flow: row;
+#roundProgressTrack {
+    width: 70%;
+    height: 3px;
     overflow: hidden;
-    white-space: nowrap;
-    min-width: 0;
+    background: rgba(255,255,255,.2);
+    border-radius: 10px;
 }
 
-.top::after {
-    display: none;
-    content: "...";
-    min-width: 0;
-    align-items: center;
-    justify-content: center;
-    padding: 7px 2px;
-    background: #202b34;
-    color: #ffffff;
-    border-radius: 6px;
-    font-size: 13px;
-    font-weight: 900;
+#roundProgress {
+    width: 100%;
+    height: 100%;
+    background: #ed1c35;
+    border-radius: 10px;
 }
 
-/* Tablet and smaller screens:
-   5 odds + continuation indicator */
-
-@media (max-width: 760px) {
-    .top {
-        grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    .top span:nth-child(n+6) {
-        display: none;
-    }
-
-    .top::after {
-        display: flex;
-    }
-}
-
-/* Mobile:
-   4 odds + continuation indicator */
-
-@media (max-width: 430px) {
-    .top {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .top span:nth-child(n+5) {
-        display: none;
-    }
-}
-
-/* Very narrow mobile screens:
-   3 odds + continuation indicator */
-
-@media (max-width: 350px) {
-    .top {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 4px;
-        padding: 6px;
-    }
-
-    .top span:nth-child(n+4) {
-        display: none;
-    }
-
-    .top span {
-        font-size: 9px;
-        padding: 6px 1px;
-    }
-}
-
-.game-stage {
-    position: relative;
-}
+/* ==========================================
+   PLAYERS
+========================================== */
 
 .game-stage .players {
     position: absolute;
@@ -1787,9 +1360,9 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 
     padding: 0;
     margin: 0;
+
     background: transparent;
-    border: none;
-    border-radius: 0;
+    border: 0;
 
     color: #aab4ba;
     font-size: 11px;
@@ -1802,30 +1375,1122 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 }
 
 .game-stage .player-avatar {
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
+    display: block;
+    width: 20px;
+    height: 20px;
     margin-left: -5px;
+
+    object-fit: cover;
+    background: #303b46;
+    border: 2px solid #171d22;
+    border-radius: 50%;
 }
 
-#roundProgressTrack {
-    width: 70%;
-    height: 3px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 10px;
-    overflow: hidden;
+/* ==========================================
+   STATUS
+========================================== */
+
+.status-line {
+    grid-area: status;
+
+    padding: 8px 11px;
+
+    background: #17191c;
+    border: 1px solid #292d31;
+    border-radius: 8px;
+
+    color: #929da3;
+    font-size: 8px;
 }
 
-#roundProgress {
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+/* ==========================================
+   BETTING AREA
+========================================== */
+
+.betting-area {
+    grid-area: bets;
+
     width: 100%;
-    height: 100%;
-    background: #ed1c35;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.bet-panel {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    background: #17191c;
+    border: 1px solid #292d31;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 26px rgba(0,0,0,.16);
+
+    color: #fff;
+    text-transform: capitalize;
+}
+
+/* PANEL TITLE */
+
+.panel-title {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin: 0 auto 8px;
+    padding: 5px;
+
+    background: #19191f;
+    border: 1px solid #34393d;
+    border-radius: 18px;
+
+    color: #fff;
+    font-size: 9px;
+    text-transform: capitalize;
+}
+
+.panel-title span {
+    width: 50%;
+    padding: 5px;
+    color: #a8b2b7;
+}
+
+.title-text1 {
+    display: flex;
+    justify-content: center;
+    background: #0c1f29;
     border-radius: 10px;
 }
 
-.partner-splash.splash-hidden {
-    display: none !important;
+.title-text2 {
+    text-align: right;
 }
+
+/* HIDDEN STAKE LABEL */
+
+.stake-label {
+    margin-bottom: 5px;
+    color: #aab4ba;
+    font-size: 8px;
+}
+
+/* STAKE AND ACTION GRID */
+
+.bet-panel .grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+}
+
+.bet-panel .grid-item {
+    width: 100%;
+    min-width: 0;
+}
+
+/* STAKE INPUT ROW */
+
+.stake-row {
+    width: 100%;
+    min-width: 0;
+
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+
+    margin-bottom: 8px;
+    padding: 2px;
+
+    background: #13131a;
+    border-radius: 11px;
+}
+
+.stake-adjust-btn {
+    width: 28px;
+    min-width: 28px;
+
+    background: #31313a;
+    border: 1px solid #40515a;
+    border-radius: 9px;
+
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.stake-adjust-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent-hover);
+}
+
+.stake-input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+
+    padding: 0;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+
+    background: #202326;
+    border: 1px solid #343a3e;
+    border-radius: 7px;
+
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.stake-input::-webkit-inner-spin-button,
+.stake-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.stake-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+/* QUICK AMOUNTS */
+
+.quick-amounts {
+    width: 100%;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 4px;
+
+    margin-bottom: 8px;
+    padding: 3px;
+
+    background: #17191f;
+    border-radius: 9px;
+}
+
+.quick-amounts button {
+    min-width: 0;
+    min-height: 25px;
+    padding: 6px 3px;
+
+    background: #292c34;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 6px;
+
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+
+    transition: background .2s ease, border-color .2s ease;
+}
+
+.quick-amounts button:hover:not(:disabled) {
+    background: #343b48;
+    border-color: var(--accent);
+}
+
+.quick-amounts button:disabled {
+    opacity: .5;
+}
+
+/* ACTION BUTTON */
+
+.bet-panel .action-button {
+    width: 100%;
+    height: 100px;
+    min-height: 100px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 10px 8px;
+
+    background: var(--accent);
+    border: 1px solid rgba(255,255,255,.4);
+    border-radius: 10px;
+
+    color: #fff;
+    font-size: 12px;
+    font-weight: 900;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.25);
+
+    transition: filter .15s ease, transform .15s ease;
+}
+
+.action-button:not(:disabled):hover {
+    background: var(--accent-hover);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+}
+
+.action-button.cashout {
+    background: #ff9700;
+    color: #fff;
+}
+
+.action-button.cancel {
+    background: #ed1c35;
+    color: #fff;
+}
+
+.action-button:disabled {
+    background: #414b50;
+    color: #aab4b8;
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+.bet-panel .action-label {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+/* BET SUMMARY INSIDE ACTION BUTTON */
+
+.bet-panel .action-button .bet-summary {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin: 0;
+    padding: 4px 5px;
+
+    background: transparent;
+    border: 0;
+
+    color: #fff;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.bet-panel .action-button .bet-summary strong {
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   NOTICE
+========================================== */
+
+.notice {
+    grid-area: notice;
+
+    margin-top: 1px;
+    padding: 12px;
+
+    background: #17191c;
+    border: 1px solid #292d31;
+    border-left: 3px solid var(--accent);
+    border-radius: 9px;
+
+    color: #aeb8bd;
+    font-size: 8px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   TOAST NOTIFICATION
+========================================== */
+
+
+/* =========================================
+   AVIATOR CASHOUT NOTIFICATION
+========================================= */
+
+.toast {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    width: min(405px, calc(100vw - 30px));
+    min-height: 62px;
+    padding: 8px 34px 8px 18px;
+
+    color: #fff;
+    background: linear-gradient(
+        110deg,
+        rgba(7, 37, 20, .98),
+        rgba(12, 54, 25, .96)
+    );
+
+    border: 1px solid rgba(0, 255, 125, .35);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 10px rgba(0, 255, 125, .18),
+        inset 0 0 15px rgba(0, 255, 125, .08);
+
+    overflow: visible;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px);
+    transition: opacity .3s ease, transform .3s ease,
+                visibility .3s ease;
+}
+
+/* Notification visible state */
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* Neon curved edge */
+.toast::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    right: -5px;
+
+    width: 34px;
+    height: calc(100% + 14px);
+
+    border-right: 8px solid #00ff9d;
+    border-radius: 50%;
+
+    transform: rotate(-12deg);
+
+    filter: drop-shadow(0 0 5px #00ff9d)
+            drop-shadow(0 0 10px rgba(0,255,125,.7));
+
+    animation: neonPulse 1.8s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Left notification text */
+#toastMessage {
+    position: relative;
+    z-index: 2;
+
+    display: block;
+    flex: 1;
+    min-width: 0;
+
+    color: rgba(255,255,255,.72);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    text-transform: none;
+}
+
+#flight-odd {
+    display: inline-block;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: .4px;
+}
+
+/* Winnings capsule */
+#act {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    flex: 0 0 135px;
+    min-height: 46px;
+    padding: 5px 12px !important;
+
+    color: #fff;
+    background: linear-gradient(
+        135deg,
+        #438d28,
+        #65b934
+    ) !important;
+
+    border: 1px solid rgba(175,255,130,.18);
+    border-radius: 28px !important;
+
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-align: center;
+
+    box-shadow:
+        0 0 12px rgba(92, 255, 75, .17),
+        inset 0 1px 5px rgba(255,255,255,.12);
+
+    overflow: visible;
+}
+
+/* Amount won */
+#betMetricValue {
+    font-size: 15px;
+    font-weight: 900;
+    white-space: nowrap;
+}
+
+/* Twinkling stars around winnings capsule */
+#act::before,
+#act::after {
+    content: "✧  ✦";
+    position: absolute;
+    color: #d7ffad;
+    font-size: 16px;
+    letter-spacing: 12px;
+    pointer-events: none;
+
+    animation: starTwinkle 1.5s ease-in-out infinite;
+}
+
+#act::before {
+    top: 3px;
+    left: 7px;
+}
+
+#act::after {
+    bottom: 3px;
+    right: -8px;
+    animation-delay: .7s;
+}
+
+/* Close button */
+.toast-close {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    z-index: 5;
+
+    transform: translateY(-50%);
+    padding: 3px;
+
+    color: #fff;
+    background: transparent;
+    border: none;
+
+    font-size: 22px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* Animations */
+@keyframes neonPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 4px #00ff9d)
+                drop-shadow(0 0 8px rgba(0,255,125,.5));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 8px #00ff9d)
+                drop-shadow(0 0 16px rgba(0,255,125,.9));
+    }
+}
+
+@keyframes starTwinkle {
+    0%, 100% {
+        opacity: .25;
+        transform: scale(.75) rotate(-10deg);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15) rotate(10deg);
+    }
+}
+
+/* Mobile sizing */
+@media (max-width: 480px) {
+    .toast {
+        top: 12px;
+        right: 10px;
+        width: calc(100vw - 25px);
+        gap: 8px;
+        padding-left: 10px;
+    }
+
+    #toastMessage {
+        font-size: 10px;
+    }
+
+    #flight-odd {
+        font-size: 15px;
+    }
+
+    #act {
+        flex-basis: 112px;
+        min-height: 42px;
+    }
+
+    #betMetricValue {
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+.footer {
+    padding: 15px 10px;
+    color: #64737b;
+    font-size: 8px;
+    text-align: center;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+/* TABLETS */
+
+@media (max-width: 760px) {
+
+    .topbar {
+        padding: 9px 2%;
+        gap: 8px;
+    }
+
+    .brand {
+        gap: 5px;
+    }
+
+    .platform-brand {
+        font-size: 20px;
+    }
+
+    .main {
+        width: 98%;
+        grid-template-columns: minmax(0,1fr);
+
+        grid-template-areas:
+            "heading"
+            "ticker"
+            "stage"
+            "status"
+            "bets"
+            "history"
+            "notice";
+
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .game-stage {
+        min-height: 250px;
+    }
+
+    .history {
+        min-height: 72px;
+        max-height: 150px;
+
+        flex-direction: row;
+        align-items: center;
+
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-radius: 10px;
+    }
+
+    .history-chip {
+        width: auto;
+        min-width: max-content;
+        text-align: center;
+    }
+
+    .top {
+        grid-template-columns: repeat(6,minmax(0,1fr));
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .top span {
+        padding: 7px 2px;
+        font-size: 10px;
+    }
+
+    .top span:nth-child(n+6) {
+        display: none;
+    }
+
+    .bet-panel {
+        padding: 10px;
+    }
+
+    .partner-splash {
+        top: 13%;
+        width: min(220px,82%);
+        gap: 6px;
+    }
+
+    .partner-ufc {
+        font-size: 34px;
+    }
+
+    .partner-aviator {
+        font-size: 16px;
+    }
+
+    .partner-caption {
+        font-size: 9px;
+    }
+
+    .partner-spribe {
+        padding: 7px 12px 5px;
+        font-size: 13px;
+    }
+
+    .plane {
+        width: 92px;
+        height: 62px;
+    }
+}
+
+/* PHONES */
+
+@media (max-width: 600px) {
+
+    .topbar {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .brand {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .game-heading {
+        gap: 6px;
+    }
+
+    .game-heading h2 {
+        font-size: 16px;
+    }
+
+    .game-heading .account-controls {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .balance-input {
+        width: 75px;
+        min-width: 65px;
+        font-size: 11px;
+    }
+
+    .currency-menu-button {
+        min-width: 85px;
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .betting-area {
+        grid-template-columns: minmax(0,1fr);
+        grid-template-rows: auto auto;
+        gap: 10px;
+    }
+
+    .bet-panel {
+        padding: 12px;
+    }
+
+    .bet-panel .grid {
+        grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    }
+
+    .bet-panel .action-button {
+        height: 100px;
+        min-height: 100px;
+    }
+
+    .toast {
+        top: 12px;
+        right: 12px;
+        left: 12px;
+
+        width: auto;
+        min-width: 0;
+        max-width: none;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 430px) {
+
+    .top {
+        grid-template-columns: repeat(5,minmax(0,1fr));
+    }
+
+    .top span:nth-child(n+5) {
+        display: none;
+    }
+
+    .game-stage {
+        min-height: 225px;
+    }
+
+    .multiplier {
+        font-size: 40px;
+    }
+
+    .game-heading h2 {
+        font-size: 16px;
+    }
+
+    .game-heading .balance-input {
+        width: 70px;
+        min-width: 60px;
+        font-size: 10px;
+    }
+
+    .bet-panel .grid {
+        grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+        gap: 6px;
+    }
+
+    .bet-panel {
+        padding: 10px;
+    }
+
+    .stake-adjust-btn {
+        width: 26px;
+        min-width: 26px;
+        font-size: 18px;
+    }
+
+    .stake-input {
+        font-size: 11px;
+    }
+
+    .quick-amounts {
+        gap: 3px;
+    }
+
+    .quick-amounts button {
+        padding: 6px 2px;
+        font-size: 9px;
+    }
+
+    .bet-panel .action-button {
+        height: 100px;
+        min-height: 100px;
+        padding: 8px 3px;
+        font-size: 11px;
+    }
+
+    .bet-panel .action-button .bet-summary strong {
+        font-size: 10px;
+    }
+
+    #toastMessage {
+        font-size: 11px;
+    }
+
+    #act {
+        min-width: 75px;
+        padding: 6px !important;
+        font-size: 9px;
+    }
+
+    #betMetricValue {
+        font-size: 11px;
+    }
+}
+
+/* VERY NARROW PHONES */
+
+@media (max-width: 350px) {
+
+    .top {
+        grid-template-columns: repeat(4,minmax(0,1fr));
+        gap: 4px;
+        padding: 6px;
+    }
+
+    .top span:nth-child(n+4) {
+        display: none;
+    }
+
+    .top span {
+        padding: 6px 1px;
+        font-size: 9px;
+    }
+
+    .game-heading h2 {
+        font-size: 14px;
+    }
+
+    .bet-panel .grid {
+        grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+    }
+
+    .stake-adjust-btn {
+        width: 22px;
+        min-width: 22px;
+        font-size: 16px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* ==========================================
+   MOBILE LAYOUT CORRECTIONS
+========================================== */
+
+@media (max-width: 760px) {
+
+    .main {
+        width: 98%;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "heading"
+            "ticker"
+            "stage"
+            "bets"
+            "history"
+            "notice";
+        gap: 6px;
+        margin-top: 7px;
+    }
+
+    .game-heading {
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .game-title {
+        font-size: 17px;
+    }
+
+    .account-controls {
+        gap: 5px;
+    }
+
+    .game-stage {
+        min-height: 190px;
+    }
+
+    .betting-area {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .bet-panel {
+        padding: 7px 9px;
+        border-radius: 11px;
+    }
+
+    .panel-title {
+        width: 55%;
+        margin-bottom: 5px;
+        padding: 2px 4px;
+        font-size: 9px;
+    }
+
+    .panel-title span {
+        padding: 3px;
+    }
+
+    .bet-panel .grid {
+        gap: 6px;
+    }
+
+    .stake-row {
+        margin-bottom: 5px;
+        gap: 4px;
+    }
+
+    .stake-adjust-btn {
+        width: 25px;
+        min-width: 25px;
+        font-size: 17px;
+    }
+
+    .stake-input {
+        min-height: 26px;
+        font-size: 11px;
+    }
+
+    .quick-amounts {
+        gap: 3px;
+        margin-bottom: 0;
+        padding: 2px;
+    }
+
+    .quick-amounts button {
+        min-height: 20px;
+        padding: 3px 2px;
+        font-size: 9px;
+    }
+
+    .bet-panel .action-button {
+        height: 76px;
+        min-height: 76px;
+        padding: 5px;
+        gap: 3px;
+        font-size: 11px;
+    }
+
+    .bet-panel .action-button .bet-summary {
+        padding: 2px;
+        font-size: 10px;
+    }
+
+    .bet-panel .action-button .bet-summary strong {
+        font-size: 11px;
+    }
+
+    /* History becomes a full-width vertical panel */
+    .history {
+        width: 100%;
+        min-width: 0;
+        min-height: 230px;
+        max-height: 300px;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: hidden;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .history-grid {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .history-player {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .no-bg {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .columns {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .column-item {
+        width: 100%;
+        min-height: 32px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .account-controls {
+        gap: 4px;
+    }
+
+    .balance-input {
+        width: 65px;
+        min-width: 55px;
+        font-size: 10px;
+    }
+
+    .currency-menu-button {
+        min-width: 75px;
+        padding: 7px 6px;
+        font-size: 9px;
+    }
+
+    .header-menu-icon {
+        width: 30px;
+        height: 32px;
+    }
+
+    .game-title {
+        font-size: 15px;
+    }
+
+    .bet-panel .action-button {
+        height: 70px;
+        min-height: 70px;
+    }
+
+    .history {
+        min-height: 215px;
+    }
+}
+
+/* ==========================================
+   DESKTOP HISTORY HEIGHT CONTROL
+========================================== */
+
+@media (min-width: 761px) {
+    .main {
+        align-items: start;
+    }
+
+    .history {
+        height: 600px;
+        min-height: 0;
+        max-height: calc(100vh - 180px);
+        align-self: start;
+    }
+
+    .history .columns {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+}
+
+
 
 </style>
 
@@ -1834,7 +2499,6 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 
 <header class="topbar">
     <div class="brand">
-        <div class="brand-icon"><img src="icons/aviator.svg"/></div>
         <span class="platform-brand" id="platformBrand" style="font-size: 20px;">1win</span>
         <!--<span class="brand-game">AVIATOR</span>-->
         <select class="platform-theme-select" id="platformTheme" aria-label="Choose platform theme">
@@ -1849,62 +2513,71 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 </header>
 
 <main class="main">
-    <div class="game-heading">
-    <h2 style="font-weight: bolder; font-size: 22px; font-style: italic;">
-        AVIATOR
-    </h2>
 
-    <div class="account-controls">
-       
-        <input class="balance-input" id="balanceInput" type="number"
-               min="0" step="any" value="200000"
-               aria-label="Editable virtual balance">
-		
-		
-    </div> 
-	
-		
-	<select class="currency-select" id="currencySelect" aria-label="Display currency" hidden>
-		<option value="NGN">₦ NGN</option>
-		<option value="USD">$ USD</option>
-		<option value="GBP">£ GBP</option>
-		<option value="GHS">GH₵ GHS</option>
-		<option value="ZAR">R ZAR</option>
-		<option value="UGX">UGX</option>
-		<option value="BWP">BWP</option>
-		<option value="CFA">CFA</option>
-		<option value="ARS">ARS</option>
-		<option value="INR">INR</option>
-	</select>
+		<div class="game-heading">
 
-	<div class="currency-dropdown">
-		<button
-			type="button"
-			class="currency-menu-button"
-			id="currencyMenuButton"
-			aria-expanded="false"
-			aria-controls="currencyMenu"
-		>
-			₦ NGN
-			<i class="fas fa-chevron-down"></i>
-		</button>
+			<h2 class="game-title">AVIATOR</h2>
 
-		<div class="currency-menu" id="currencyMenu">
-			<button type="button" data-currency="NGN">₦ NGN</button>
-			<button type="button" data-currency="USD">$ USD</button>
-			<button type="button" data-currency="GBP">£ GBP</button>
-			<button type="button" data-currency="GHS">GH₵ GHS</button>
-			<button type="button" data-currency="ZAR">R ZAR</button>
-			<button type="button" data-currency="UGX">UGX</button>
-			<button type="button" data-currency="BWP">BWP</button>
-			<button type="button" data-currency="CFA">CFA</button>
-			<button type="button" data-currency="ARS">ARS</button>
-			<button type="button" data-currency="INR">INR</button>
+			<div class="account-controls">
+
+				<input class="balance-input"
+					   id="balanceInput"
+					   type="number"
+					   min="0"
+					   step="any"
+					   value="200000"
+					   aria-label="Editable virtual balance">
+
+				<select class="currency-select"
+						id="currencySelect"
+						aria-label="Display currency"
+						hidden>
+					<option value="NGN">₦ NGN</option>
+					<option value="USD">$ USD</option>
+					<option value="GBP">£ GBP</option>
+					<option value="GHS">GH₵ GHS</option>
+					<option value="ZAR">R ZAR</option>
+					<option value="UGX">UGX</option>
+					<option value="BWP">BWP</option>
+					<option value="CFA">CFA</option>
+					<option value="ARS">ARS</option>
+					<option value="INR">INR</option>
+				</select>
+
+				<div class="currency-dropdown">
+					<button type="button"
+							class="currency-menu-button"
+							id="currencyMenuButton"
+							aria-expanded="false"
+							aria-controls="currencyMenu">
+						₦ NGN
+						<i class="fas fa-chevron-down"></i>
+					</button>
+
+					<div class="currency-menu" id="currencyMenu">
+						<button type="button" data-currency="NGN">₦ NGN</button>
+						<button type="button" data-currency="USD">$ USD</button>
+						<button type="button" data-currency="GBP">£ GBP</button>
+						<button type="button" data-currency="GHS">GH₵ GHS</button>
+						<button type="button" data-currency="ZAR">R ZAR</button>
+						<button type="button" data-currency="UGX">UGX</button>
+						<button type="button" data-currency="BWP">BWP</button>
+						<button type="button" data-currency="CFA">CFA</button>
+						<button type="button" data-currency="ARS">ARS</button>
+						<button type="button" data-currency="INR">INR</button>
+					</div>
+				</div>
+
+				<!-- Decorative icon only: no click action -->
+				<div class="header-menu-icon" aria-hidden="true">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+
+			</div>
 		</div>
-	</div>
 
-
-	</div>
 
 	<div class="top" id="oddsTicker">
 		<span class="color-blue">1.31x</span>
@@ -1920,9 +2593,68 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
 	</div>
 
 
-    <div class="history" id="history">
-        <span class="history-chip">ROUND HISTORY</span>
-    </div>
+			
+		<div class="history" id="history">
+
+			<!-- HISTORY TABS -->
+			<div class="history-grid">
+				<button type="button" class="history-top-item selected"
+						data-history-tab="all">All Bets</button>
+
+				<button type="button" class="history-top-item"
+						data-history-tab="previous">Previous</button>
+
+				<button type="button" class="history-top-item"
+						data-history-tab="top">Top</button>
+			</div>
+
+			<!-- PLAYER SUMMARY -->
+			<div class="history-player">
+
+				<div class="history-player-left">
+
+					<div class="history-avatar-stack">
+						<img src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+						<img src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+						<img src="https://randomuser.me/api/portraits/men/75.jpg" alt="">
+					</div>
+
+					<div class="history-bet-count">
+						<strong id="historyBetCount">297/297</strong>
+						<span>Bets</span>
+					</div>
+
+				</div>
+
+				<div class="history-player-right">
+					<strong class="amount-bold" id="historyTotalWin">0.00</strong>
+					<span class="amount-text">
+						Total win <span id="historyCurrency">NGN</span>
+					</span>
+				</div>
+
+			</div>
+
+			<div class="space-rule"></div>
+
+			<!-- COLUMN HEADINGS -->
+			<div class="no-bg">
+				<span>Player</span>
+				<span>Bet <span class="historyCurrencyLabel">NGN</span></span>
+				<span>X</span>
+				<span>Win <span class="historyCurrencyLabel">NGN</span></span>
+			</div>
+
+			<!-- GENERATED PLAYER ROWS -->
+			<div class="columns" id="historyRows">
+
+				<div class="history-loading">Loading players...</div>
+
+			</div>
+
+		</div>
+
+
 
     <section class="game-stage">
 
@@ -1939,7 +2671,7 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
             <div class="partner-lockup">
                 <span class="partner-ufc">UFC</span>
                 <span class="partner-divider"></span>
-                <span class="partner-aviator"><img style="width: 45px; height: 45px;" src="icons/aviator.svg"/>Aviator</span>
+                <span class="partner-aviator"><img style="width: 45px; height: 45px;" src="icons/icon.png"/>Aviator</span>
             </div>
 			
 			
@@ -1951,7 +2683,7 @@ body { background: radial-gradient(ellipse at 50% 0%, #102c38 0%, #05070b 58%); 
         </div>
 
         <div class="plane" id="plane">
-            <img src="icons/aviator.svg"/>
+            <img src="icons/icon.png"/>
         </div>
 
         <div class="flight-content">
